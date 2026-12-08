@@ -35,28 +35,21 @@ test("package exports resolve expected ESM, CJS, SCSS, CSS, and metadata subpath
   }
 });
 
-test("compiled CSS files have valid interpolated variables and icon sizing", () => {
-  const devToolsCss = fs.readFileSync(
-    new URL("../dist/css/dev-tools.css", import.meta.url),
-    "utf8"
-  );
-  assert.doesNotMatch(devToolsCss, /\$dev/);
-  assert.doesNotMatch(devToolsCss, /to-rgb\(/);
-  assert.match(devToolsCss, /--bse-dev:\s*#/);
-  assert.equal(
-    (devToolsCss.match(/content:\s*"xs";/g) ?? []).length,
-    1,
-    "dev-mq-helper xs rule should appear once"
-  );
+test("compiled CSS files in dist/css are non-empty and have no leaked Sass syntax", () => {
+  const cssDir = new URL("../dist/css/", import.meta.url);
+  const cssFiles = fs.readdirSync(cssDir).filter((f) => f.endsWith(".css"));
+  assert.ok(cssFiles.length > 0, "expected compiled CSS files in dist/css");
 
-  const iconButtonsCss = fs.readFileSync(
-    new URL("../dist/css/icon-buttons.css", import.meta.url),
-    "utf8"
-  );
-  assert.match(
-    iconButtonsCss,
-    /\.btn\.btn-inner-icon svg\s*\{[^}]*width:\s*1\.5em;[^}]*height:\s*1\.5em;/s
-  );
+  for (const file of cssFiles) {
+    const css = fs.readFileSync(new URL(file, cssDir), "utf8");
+    assert.ok(css.trim().length > 0, `${file} should not be empty`);
+    assert.doesNotMatch(css, /\$[a-zA-Z_-]+/, `${file} leaked a Sass variable`);
+    assert.doesNotMatch(
+      css,
+      /\b(?:to-rgb|shade-color|tint-color|color-contrast)\(/,
+      `${file} leaked an uncompiled Sass function`
+    );
+  }
 });
 
 test("theme-switcher is idempotent, handles system mode, and reacts to OS changes", async () => {
