@@ -5,10 +5,10 @@ $dev-note-text: "Dev Note" !default;
 $dev-toolbar-height: $spacer !default;
 
 :root {
-  --#{$bse-prefix}dev: $dev;
-  --#{$bse-prefix}dev-rgb: to-rgb($dev);
-  --#{$bse-prefix}dev-secondary: $dev-secondary;
-  --#{$bse-prefix}dev-secondary-rgb: to-rgb($dev-secondary);
+  --#{$bse-prefix}dev: #{$dev};
+  --#{$bse-prefix}dev-rgb: #{to-rgb($dev)};
+  --#{$bse-prefix}dev-secondary: #{$dev-secondary};
+  --#{$bse-prefix}dev-secondary-rgb: #{to-rgb($dev-secondary)};
 }
 
 .dev-note {
@@ -39,7 +39,6 @@ $dev-toolbar-height: $spacer !default;
 
 .dev-mq-helper {
   &::before {
-    content: "xs";
     text-transform: uppercase;
     width: 2.5em;
     height: 2.5em;

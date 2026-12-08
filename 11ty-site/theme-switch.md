@@ -31,19 +31,27 @@ $icon-color-dark: $body-color !default;
 #### Browser
 
 ```html
-<script src="dist/js/bootstrap-extensions.min.js" />
+<script src="dist/js/bootstrap-extensions.min.js"></script>
 ```
 
 #### ESM
 
 ```js
+// Full bundle
 import { themeSwitcher } from "@ngblaylock/bootstrap-extensions";
+
+// Standalone
+import * as themeSwitcher from "@ngblaylock/bootstrap-extensions/theme-switcher";
 ```
 
 #### CJS
 
 ```js
+// Full bundle
 const { themeSwitcher } = require('@ngblaylock/bootstrap-extensions');
+
+// Standalone
+const themeSwitcher = require('@ngblaylock/bootstrap-extensions/theme-switcher');
 ```
 
 ### CDN
@@ -53,7 +61,7 @@ const { themeSwitcher } = require('@ngblaylock/bootstrap-extensions');
   rel="stylesheet"
   href="https://cdn.jsdelivr.net/npm/@ngblaylock/bootstrap-extensions@{{pkg.version}}/dist/css/theme-switch.min.css"
 />
-<script src="https://cdn.jsdelivr.net/npm/@ngblaylock/bootstrap-extensions@{{pkg.version}}/dist/js/theme-switcher/theme-switcher.min.js" />
+<script src="https://cdn.jsdelivr.net/npm/@ngblaylock/bootstrap-extensions@{{pkg.version}}/dist/js/theme-switcher/theme-switcher.min.js"></script>
 ```
 
 ## Usage
@@ -96,14 +104,14 @@ You can also use JavaScript if you want to handle changing themes your own way.
 
 ### API
 
-| Method                             | Description                                                                                                   |
-| ---------------------------------- | ------------------------------------------------------------------------------------------------------------- |
-| `initTheme()`                      | Initializes the theme. This is done once loaded in the browser, but can be called on command, like during HMR |
-| `getStoredTheme()`                 | Gets the currently stored theme (if any)                                                                      |
-| `toggleTheme(undefined\|string[])` | Toggles the theme. Pass in an array of themes to toggle in specific orders.                                   |
-| `setTheme(string)`                 | Sets the theme to the theme passed in                                                                         |
+| Method                             | Description                                                                                                       |
+| ---------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| `initTheme()`                      | Initializes the theme (safe to call multiple times, e.g., on HMR or SPA mount, to sync newly rendered switches)   |
+| `getStoredTheme()`                 | Gets the currently stored theme (if any)                                                                          |
+| `toggleTheme((string\|null)[])`    | Toggles the theme. Pass in an array of themes to toggle in specific orders (including `'system'` or `null`).      |
+| `setTheme(string)`                 | Sets the theme to the theme passed in. Pass `'system'` or omit/falsy to follow the OS preference.                 |
 
-<div class="alert alert-info">Note that the "System" theme is treated as a falsy value. If no theme is set it defaults to the system theme.</div>
+<div class="alert alert-info">Note that <code>"system"</code> or any falsy value (<code>null</code>, <code>""</code>, <code>undefined</code>) selects the system theme, which also updates automatically when the OS color scheme changes.</div>
 
 {% include "examples/theme-switch-js.njk" %}
 

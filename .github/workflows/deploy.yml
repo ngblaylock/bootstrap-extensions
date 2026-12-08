@@ -1,4 +1,4 @@
-# Sample workflow for building and deploying a VitePress site to GitHub Pages
+# Build and deploy the Eleventy documentation site to GitHub Pages
 #
 name: Build and Deploy Documentation
 
@@ -35,7 +35,7 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 24
           cache: npm # or pnpm / yarn
       - name: Setup Pages
         uses: actions/configure-pages@v4
@@ -43,6 +43,8 @@ jobs:
         run: npm ci # or pnpm install / yarn install / bun install
       - name: Build with 11ty
         run: npm run build
+      - name: Run tests
+        run: npm test
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:

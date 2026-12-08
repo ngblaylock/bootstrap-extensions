@@ -112,3 +112,4 @@ favicon for your dev site and the standard favicon for production.
 - `--bse-dev-rgb`
 - `--bse-dev-secondary`
 - `--bse-dev-secondary-rgb`
+- `--bse-dev-note-title`

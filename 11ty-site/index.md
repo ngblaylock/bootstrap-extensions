@@ -19,15 +19,38 @@ This project supports [Bootstrap 5](https://getbootstrap.com/).
   rel="stylesheet"
   href="https://cdn.jsdelivr.net/npm/@ngblaylock/bootstrap-extensions@{{pkg.version}}/dist/css/bootstrap-extensions.min.css"
 />
-<script
-  src="https://cdn.jsdelivr.net/npm/@ngblaylock/bootstrap-extensions@{{pkg.version}}/dist/js/bootstrap-extensions.min.js"
-/>
+<script src="https://cdn.jsdelivr.net/npm/@ngblaylock/bootstrap-extensions@{{pkg.version}}/dist/js/bootstrap-extensions.min.js"></script>
 ```
 
 ### NPM
 
 ```bash
 npm install @ngblaylock/bootstrap-extensions@{{pkg.version}} --save-dev --save-exact
+```
+
+#### Sass
+
+```scss
+@import "node_modules/@ngblaylock/bootstrap-extensions/src/scss/bootstrap-extensions.scss";
+```
+
+#### CSS
+
+```html
+<link
+  rel="stylesheet"
+  href="node_modules/@ngblaylock/bootstrap-extensions/dist/css/bootstrap-extensions.min.css"
+/>
+```
+
+#### JS
+
+```js
+// ESM
+import { themeSwitcher } from "@ngblaylock/bootstrap-extensions";
+
+// CJS
+const { themeSwitcher } = require("@ngblaylock/bootstrap-extensions");
 ```
 
 You can also pick and choose which extension you want to include, so you don't have to include everything. See the extension pages for details.

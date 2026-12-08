@@ -5,9 +5,9 @@
   gap: 0.625em;
 }
 .btn.btn-inner-icon svg {
-  align-items: center;
   fill: currentColor;
   display: inline-block;
+  width: 1.5em;
   height: 1.5em;
   transform: scale(0.8);
   margin: 0 -0.25em;

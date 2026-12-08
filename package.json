@@ -1,6 +1,6 @@
 {
   "name": "@ngblaylock/bootstrap-extensions",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Commonly used code to extend or modify Bootstrap 5",
   "repository": "github:ngblaylock/bootstrap-extensions",
   "sass": "src/scss/bootstrap-extensions.scss",
@@ -8,32 +8,65 @@
   "main": "dist/js/bootstrap-extensions.min.js",
   "module": "dist/js/bootstrap-extensions.min.mjs",
   "types": "types/bootstrap-extensions.d.ts",
+  "files": [
+    "dist",
+    "src",
+    "types",
+    "llms.txt"
+  ],
   "exports": {
-    "require": "./dist/js/bootstrap-extensions.min.cjs",
-    "import": "./dist/js/bootstrap-extensions.min.mjs",
-    "types": "./types/bootstrap-extensions.d.ts"
+    ".": {
+      "types": "./types/bootstrap-extensions.d.ts",
+      "sass": "./src/scss/bootstrap-extensions.scss",
+      "style": "./dist/css/bootstrap-extensions.min.css",
+      "import": "./dist/js/bootstrap-extensions.min.mjs",
+      "require": "./dist/js/bootstrap-extensions.min.cjs"
+    },
+    "./theme-switcher": {
+      "types": "./types/theme-switcher.d.ts",
+      "import": "./dist/js/theme-switcher/theme-switcher.min.mjs",
+      "require": "./dist/js/theme-switcher/theme-switcher.min.cjs"
+    },
+    "./scss": "./src/scss/bootstrap-extensions.scss",
+    "./scss/*": "./src/scss/*.scss",
+    "./src/scss/*": "./src/scss/*",
+    "./css": "./dist/css/bootstrap-extensions.min.css",
+    "./css/*": "./dist/css/*",
+    "./dist/css/*": "./dist/css/*",
+    "./dist/js/*": "./dist/js/*",
+    "./llms.txt": "./llms.txt",
+    "./package.json": "./package.json"
   },
   "type": "module",
   "scripts": {
     "clean": "rm -rf docs && rm -rf dist && rm -rf bootstrap-extensions",
     "build": "npm run clean && npm run scss:build && npm run js:build && tsc && npx @11ty/eleventy",
-    "dev": "npm run clean && npm run scss:watch & npm run js:watch & npx @11ty/eleventy --serve",
+    "dev": "npm run clean && npm run scss:build && npm run js:build && (trap 'kill 0' INT TERM EXIT; npm run scss:watch & npm run js:watch & npx @11ty/eleventy --serve; wait)",
     "stage": "npm run build && mv docs bootstrap-extensions",
     "scss:build": "node ./build-sass.js",
     "scss:watch": "node ./build-sass.js -w",
     "js:build": "rollup -c",
-    "js:watch": "rollup -c -w"
+    "js:watch": "rollup -c -w",
+    "test": "node --test"
   },
   "keywords": [
     "Bootstrap 5"
   ],
   "author": "ngblaylock",
   "license": "ISC",
+  "peerDependencies": {
+    "bootstrap": "^5.3.0"
+  },
+  "peerDependenciesMeta": {
+    "bootstrap": {
+      "optional": true
+    }
+  },
   "devDependencies": {
     "@11ty/eleventy": "^3.1.1",
     "@11ty/eleventy-plugin-syntaxhighlight": "^5.0.0",
     "@rollup/plugin-terser": "^0.4.4",
-    "@types/node": "^20.12.7",
+    "@types/node": "^24.19.4",
     "bootstrap": "^5.3.3",
     "chokidar": "^3.6.0",
     "eleventy-plugin-helmet": "^0.2.2",
