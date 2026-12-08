@@ -79,7 +79,6 @@ npm run stage       # Build and move docs/ to bootstrap-extensions/ to test path
 - **`docs/` is gitignored** — never commit built Eleventy output; GitHub Actions builds and deploys it automatically.
 - **Explicit SCSS list in `build-sass.js`** — adding a partial in `src/scss/` and importing it in `bootstrap-extensions.scss` will not emit a standalone CSS file unless it is also added to `filesToConvert` in [`build-sass.js`](build-sass.js).
 - **Bootstrap SCSS is auto-prepended** — `build-sass.js` prepends Bootstrap's core SCSS files (`functions`, `variables`, `variables-dark`, `maps`, `mixins`, `utilities`) via legacy `@import` for every entry with `includePrefix: true`. Do not re-import Bootstrap inside `src/scss/` partials.
-- **Outdated names in `documentation/Topics/Development.md`** — that file references `npm run sass:build` and a `pages` directory; the actual script is `npm run scss:build` and the Eleventy input directory is `11ty-site/`.
 - **Pre-1.0 versioning (`v0.x.x`)** — avoid breaking changes where possible.
 
 ## Agent Behavior

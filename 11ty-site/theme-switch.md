@@ -31,7 +31,7 @@ $icon-color-dark: $body-color !default;
 #### Browser
 
 ```html
-<script src="dist/js/bootstrap-extensions.min.js" />
+<script src="dist/js/bootstrap-extensions.min.js"></script>
 ```
 
 #### ESM
@@ -53,7 +53,7 @@ const { themeSwitcher } = require('@ngblaylock/bootstrap-extensions');
   rel="stylesheet"
   href="https://cdn.jsdelivr.net/npm/@ngblaylock/bootstrap-extensions@{{pkg.version}}/dist/css/theme-switch.min.css"
 />
-<script src="https://cdn.jsdelivr.net/npm/@ngblaylock/bootstrap-extensions@{{pkg.version}}/dist/js/theme-switcher/theme-switcher.min.js" />
+<script src="https://cdn.jsdelivr.net/npm/@ngblaylock/bootstrap-extensions@{{pkg.version}}/dist/js/theme-switcher/theme-switcher.min.js"></script>
 ```
 
 ## Usage

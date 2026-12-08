@@ -21,7 +21,7 @@ This approach can be especially helpful on text-heavy pages, where overly wide c
 ```html
 <link
   rel="stylesheet"
-  href="https://cdn.jsdelivr.net/npm/@ngblaylock/bootstrap-extensions@0.2.0/dist/css/container-max-widths.min.css"
+  href="https://cdn.jsdelivr.net/npm/@ngblaylock/bootstrap-extensions@{{pkg.version}}/dist/css/container-max-widths.min.css"
 />
 ```
 
@@ -34,7 +34,7 @@ Using max widths requires either a `.container`, `.container-fluid`, or `.contai
 | `.container-max-sm`  | 540px               |
 | `.container-max-md`  | 720px               |
 | `.container-max-lg`  | 960px               |
-| `.container-max-xs`  | 1140px              |
+| `.container-max-xl`  | 1140px              |
 | `.container-max-xxl` | 1320px              |
 
 <!-- Button trigger modal -->

@@ -8,11 +8,11 @@ TLDR; Just run `npm run dev` and it does everything.
 
 ### Sass
 
-Source Sass files are written directly in the `src` directory. The only files that you should be writing are the `.scss` files. To generate the CSS run `npm run sass:build` or you can run `npm run sass:watch` to watch for changes.
+Source Sass files are written directly in the `src/scss` directory. The only files that you should be writing are the `.scss` files. To generate the CSS run `npm run scss:build` or you can run `npm run scss:watch` to watch for changes.
 
 ### JavaScript & Types
 
-This project is built in JavaScript, not TypeScript. Do this in the `src/js` directory. The `bootstrap-extensions.js` file should have all the extensions imported into it, so nothing should be directly written within that file.
+This project is built in JavaScript, not TypeScript. Do this in the `src/js` directory. The `bootstrap-extensions.js` file should have all the extensions imported into it, so nothing should be directly written within that file. To bundle the JS files with Rollup run `npm run js:build` or `npm run js:watch`.
 
 TypeScript is not fully ignored. When you run `npm run build` it does create the types for each file automatically, so you don't need to write them yourself.
 
@@ -20,4 +20,6 @@ TypeScript is not fully ignored. When you run `npm run build` it does create the
 
 ## 11ty Documentation Site
 
-This project uses 11ty for the documentation is handled in the `pages` directory. Run this with `npm run dev` to start development. This will also run `npm run sass:watch` behind the scenes.
+This project uses 11ty for the documentation, which is handled in the `11ty-site` directory. Run `npm run dev` to start development; this will also run `npm run scss:watch` and `npm run js:watch` behind the scenes.
+
+When adding or updating extensions, remember to also keep `llms.txt` in sync with the documentation.
