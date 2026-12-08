@@ -131,10 +131,10 @@ Accessible checkbox styled as a sun / moon / system icon toggle, synced with `<h
 
 **JavaScript API (`themeSwitcher`)**:
 
-- `initTheme()` — applies the stored/system theme and attaches the delegated click handler for `[data-bse-theme-switch]`. Auto-runs in browser UMD builds; call manually in ESM/SPA apps.
+- `initTheme()` — applies the stored/system theme, syncs switches, and registers listeners. Auto-runs when loaded in browser environments (UMD and ESM), and is idempotent — safe to call again (e.g., on SPA mount or HMR) to sync newly rendered switches without duplicating listeners.
 - `getStoredTheme()` — returns `'light' | 'dark' | null` (`null` represents system preference).
-- `setTheme(theme?)` — sets `'light'` or `'dark'`, or clears stored override and applies system preference when falsy/omitted.
-- `toggleTheme(order?)` — advances to the next theme in `order` (default `["light", "dark", null]`).
+- `setTheme(theme?)` — accepts `'light'`, `'dark'`, `'system'`, custom theme names, or falsy/`null` to clear the stored override and follow OS `prefers-color-scheme` (including live OS changes).
+- `toggleTheme(order?)` — advances to the next theme in `order` (`(string | null)[]`, including `'system'`; default `["light", "dark", null]`).
 
 ---
 
