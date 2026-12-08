@@ -30,6 +30,8 @@ Project reference for AI agents working on `@ngblaylock/bootstrap-extensions` �
 | `types/`                           | Auto-generated TypeScript declarations (tracked in git; do not edit manually)    |
 | `documentation/`                   | Internal project overview, acceptance criteria, and dev/deploy notes             |
 | `llms.txt`                         | Consumer-facing AI usage reference (published to npm; keep synced with extensions) |
+| `test/package.test.js`             | Zero-dependency `node:test` suite verifying exports, CSS output, and `theme-switcher` |
+| `.github/workflows/ci.yml`         | PR CI workflow running `npm run build` and `npm test` on Node 24                 |
 | `.github/workflows/deploy.yml`     | GitHub Actions workflow building and deploying `docs/` to GitHub Pages on `main` |
 
 ## Architecture & Conventions
@@ -80,6 +82,10 @@ npm test            # Run package exports, CSS output, and theme-switcher tests
 - **`docs/` is gitignored** — never commit built Eleventy output; GitHub Actions builds and deploys it automatically.
 - **Explicit SCSS list in `build-sass.js`** — adding a partial in `src/scss/` and importing it in `bootstrap-extensions.scss` will not emit a standalone CSS file unless it is also added to `filesToConvert` in [`build-sass.js`](build-sass.js).
 - **Bootstrap SCSS is auto-prepended** — `build-sass.js` prepends Bootstrap's core SCSS files (`functions`, `variables`, `variables-dark`, `maps`, `mixins`, `utilities`) via legacy `@import` for every entry with `includePrefix: true`. Do not re-import Bootstrap inside `src/scss/` partials.
+- **Stop `npm run dev` before switching branches** — `scss:watch` and `js:watch` rebuild `dist/` when `git checkout` updates `src/`, which can leave dirty `dist/` files and block `git pull`.
+- **Don't put Nunjucks `{% ... %}` inside HTML `style="..."` attributes** in `11ty-site/` — VS Code's CSS validator flags it (`at-rule or selector expected`). Conditionally wrap the entire `style="..."` attribute or toggle a Bootstrap class instead.
+- **Published files are controlled by `"files"` in [`package.json`](package.json)** (there is no `.npmignore`) — any new top-level consumer file must be added to `"files"`, and any new importable subpath must be added to `"exports"`.
+- **Interactive `npm publish`** — local `npm publish` requires interactive browser auth / 2FA (and does not add npm provenance); agents can handle PR/CI/merge/GitHub Release, while the user runs `npm publish` directly.
 - **Pre-1.0 versioning (`v0.x.x`)** — avoid breaking changes where possible.
 
 ## Agent Behavior
