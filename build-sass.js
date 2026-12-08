@@ -8,6 +8,9 @@ import { fileURLToPath } from "url";
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
+const isWatch =
+  process.argv.includes("-w") || process.argv.includes("--watch");
+
 const filesToConvert = [
   {
     inputFilePath: "./src/scss/bootstrap-extensions.scss",
@@ -65,47 +68,47 @@ const filesToConvert = [
   },
 ];
 
-const convertFile = ({ inputFilePath, outputDir, styles, includePrefix }) => {
-  styles.forEach((style) => {
-    const prefixContent = includePrefix
-      ? `
+const prefixContent = `
 @import "./node_modules/bootstrap/scss/functions";
 @import "./node_modules/bootstrap/scss/variables";
 @import "./node_modules/bootstrap/scss/variables-dark";
 @import "./node_modules/bootstrap/scss/maps";
 @import "./node_modules/bootstrap/scss/mixins";
 @import "./node_modules/bootstrap/scss/utilities";
-`
-      : "";
+`;
 
-    sass.render(
-      {
-        data: `${prefixContent}\n@import '${inputFilePath}';`,
-        outputStyle: style,
-      },
-      (err, result) => {
-        if (err) {
-          console.error(err);
-        } else {
-          let outputFileName = path.basename(inputFilePath);
-          outputFileName = outputFileName.startsWith("_")
-            ? outputFileName.slice(1)
-            : outputFileName;
-          outputFileName =
-            style === "compressed"
-              ? outputFileName.replace(".scss", ".min.css")
-              : outputFileName.replace(".scss", ".css");
+const convertFile = ({ inputFilePath, outputDir, styles, includePrefix }) => {
+  styles.forEach((style) => {
+    try {
+      const result = includePrefix
+        ? sass.compileString(`${prefixContent}\n@import '${inputFilePath}';`, {
+            style,
+            loadPaths: [__dirname],
+          })
+        : sass.compile(inputFilePath, { style });
 
-          if (!fs.existsSync(outputDir)) {
-            fs.mkdirSync(outputDir, { recursive: true });
-          }
+      let outputFileName = path.basename(inputFilePath);
+      outputFileName = outputFileName.startsWith("_")
+        ? outputFileName.slice(1)
+        : outputFileName;
+      outputFileName =
+        style === "compressed"
+          ? outputFileName.replace(".scss", ".min.css")
+          : outputFileName.replace(".scss", ".css");
 
-          const outputPath = path.join(outputDir, outputFileName);
-          fs.writeFileSync(outputPath, result.css.toString());
-          console.log(`Converted ${inputFilePath} to ${outputPath}`);
-        }
+      if (!fs.existsSync(outputDir)) {
+        fs.mkdirSync(outputDir, { recursive: true });
       }
-    );
+
+      const outputPath = path.join(outputDir, outputFileName);
+      fs.writeFileSync(outputPath, result.css);
+      console.log(`Converted ${inputFilePath} to ${outputPath}`);
+    } catch (err) {
+      console.error(err);
+      if (!isWatch) {
+        process.exitCode = 1;
+      }
+    }
   });
 };
 
@@ -122,7 +125,7 @@ const watchSass = () => {
 };
 
 // Main
-if (process.argv.includes("-w") || process.argv.includes("--watch")) {
+if (isWatch) {
   console.log("Watching Sass Changes...");
   buildSass();
   watchSass();

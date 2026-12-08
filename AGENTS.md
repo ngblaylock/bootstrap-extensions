@@ -9,7 +9,7 @@ Project reference for AI agents working on `@ngblaylock/bootstrap-extensions` â€
 - **Target**: Bootstrap 5 (`^5.3.3`) â€” no Bootstrap 4 or earlier support
 - **SCSS / CSS**: Sass (`sass`) compiled via custom Node script [`build-sass.js`](build-sass.js) into expanded and minified CSS in `dist/css/` (and site CSS in `docs/css/`)
 - **JavaScript & Types**: Vanilla ES Modules (`"type": "module"`) bundled with **Rollup** ([`rollup.config.js`](rollup.config.js)) to CJS, ESM, and UMD (unminified + minified with `@rollup/plugin-terser`). TypeScript (`tsc`) is used solely to emit `.d.ts` files from JSDoc-annotated JS in `src/js/` into `types/` (`emitDeclarationOnly: true`).
-- **Documentation Site**: **Eleventy (11ty) v3** (Nunjucks + Markdown, Alpine.js, Prism syntax highlighting) in `11ty-site/`, built to `docs/` (gitignored) and deployed to GitHub Pages via [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) (Node 20)
+- **Documentation Site**: **Eleventy (11ty) v3** (Nunjucks + Markdown, Alpine.js, Prism syntax highlighting) in `11ty-site/`, built to `docs/` (gitignored) and deployed to GitHub Pages via [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) (Node 24)
 - **Distribution**: Published to npm as `@ngblaylock/bootstrap-extensions` (also available via jsDelivr CDN)
 
 ## Key Files
@@ -59,6 +59,7 @@ npm run scss:build  # Compile SCSS files via build-sass.js (or scss:watch)
 npm run js:build    # Bundle JS files via Rollup (or js:watch)
 npm run clean       # Remove docs/, dist/, and bootstrap-extensions/
 npm run stage       # Build and move docs/ to bootstrap-extensions/ to test pathPrefix
+npm test            # Run package exports, CSS output, and theme-switcher tests
 ```
 
 ## Deploy & Release
@@ -68,7 +69,7 @@ npm run stage       # Build and move docs/ to bootstrap-extensions/ to test path
 
 ### Pre-Release Review Checklist
 
-- **Build & Types**: Run `npm run build` and verify zero Sass, Rollup, TypeScript (`tsc`), or Eleventy errors, and that `dist/` and `types/` reflect all changes.
+- **Build & Types**: Run `npm run build` and `npm test`, and verify zero Sass, Rollup, TypeScript (`tsc`), or Eleventy errors, and that `dist/` and `types/` reflect all changes.
 - **Docs & Preview**: Verify new or updated extensions are documented in `11ty-site/` and [`llms.txt`](llms.txt), and tested in both Default Bootstrap and Custom Sass modes, as well as light and dark themes.
 - **Version & Metadata**: Confirm `version` in [`package.json`](package.json) (and `package-lock.json`) is updated and the copyright year in [`LICENSE`](LICENSE) is current.
 - **Git & Publish**: Ensure all intended changes (including rebuilt `dist/` and `types/`) are committed on `main`, create a GitHub release, and run `npm publish`.

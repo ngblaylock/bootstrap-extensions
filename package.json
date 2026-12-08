@@ -41,12 +41,13 @@
   "scripts": {
     "clean": "rm -rf docs && rm -rf dist && rm -rf bootstrap-extensions",
     "build": "npm run clean && npm run scss:build && npm run js:build && tsc && npx @11ty/eleventy",
-    "dev": "npm run clean && npm run scss:watch & npm run js:watch & npx @11ty/eleventy --serve",
+    "dev": "npm run clean && npm run scss:build && npm run js:build && (trap 'kill 0' INT TERM EXIT; npm run scss:watch & npm run js:watch & npx @11ty/eleventy --serve; wait)",
     "stage": "npm run build && mv docs bootstrap-extensions",
     "scss:build": "node ./build-sass.js",
     "scss:watch": "node ./build-sass.js -w",
     "js:build": "rollup -c",
-    "js:watch": "rollup -c -w"
+    "js:watch": "rollup -c -w",
+    "test": "node --test"
   },
   "keywords": [
     "Bootstrap 5"
@@ -65,7 +66,7 @@
     "@11ty/eleventy": "^3.1.1",
     "@11ty/eleventy-plugin-syntaxhighlight": "^5.0.0",
     "@rollup/plugin-terser": "^0.4.4",
-    "@types/node": "^20.12.7",
+    "@types/node": "^24.19.4",
     "bootstrap": "^5.3.3",
     "chokidar": "^3.6.0",
     "eleventy-plugin-helmet": "^0.2.2",

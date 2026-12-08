@@ -1,3 +1,5 @@
+@use "sass:string";
+
 $bse-prefix: "bse-" !default;
 $base-1-light: $body-bg !default;
 $base-2-light: shade-color($base-1-light, 3%) !default;
@@ -107,7 +109,7 @@ $base-variants: "1", "2", "3", "4", "i1", "i2", "i3", "i4";
   }
   .text-bg-base-#{$i} {
     background: var(--#{$bse-prefix}base-#{$i}) !important;
-    @if str-index($i, "i") == null {
+    @if string.index($i, "i") == null {
       color: var(--#{$bse-prefix}base-i1) !important;
     } @else {
       color: var(--#{$bse-prefix}base-1) !important;
@@ -128,7 +130,7 @@ $base-variants: "1", "2", "3", "4", "i1", "i2", "i3", "i4";
 
   $btn-base-color: var(--#{$bse-prefix}base-1);
   $btn-base-outline-rgb: var(--#{$bse-prefix}base-#{$i}-rgb);
-  @if str-index($i, "i") == null {
+  @if string.index($i, "i") == null {
     $btn-base-color: var(--#{$bse-prefix}base-i1);
   }
   @if $i == "1" {
