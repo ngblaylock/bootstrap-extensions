@@ -51,6 +51,7 @@ Project reference for AI agents working on `@ngblaylock/bootstrap-extensions` â€
   - Pages in `11ty-site/` automatically inherit `layout: bootstrap-5` and `tags: extension` from [`11ty-site/11ty-site.json`](11ty-site/11ty-site.json) and appear alphabetically in the sidebar nav (`sortByTitle`). Set `eleventyExcludeFromCollections: true` for non-extension pages (like `index.md`).
   - The docs site includes a **CSS Type** toggle (Default Bootstrap CDN + `bootstrap-extensions.min.css` vs. Custom Sass via `11ty-site/_scss/site.scss`) and a light/dark **Theme Switch** (`data-bse-theme-switch`). Visual changes should work in both CSS modes and both themes.
   - Use `{{pkg.version}}` in CDN/install examples so documentation stays in sync with `package.json`.
+- **Testing (`test/package.test.js`)**: Keep tests focused on package `"exports"`, JS behavior, and generic build invariants (e.g., no leaked Sass syntax in `dist/css/`) rather than brittle per-rule CSS text assertions.
 
 ## Dev & Build
 
