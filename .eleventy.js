@@ -7,6 +7,7 @@ export default function (eleventyConfig) {
   // Passthrough File Copy
   eleventyConfig.addPassthroughCopy({ "dist/**/*.min.css": "/css" });
   eleventyConfig.addPassthroughCopy({ "11ty-site/_assets": "/" });
+  eleventyConfig.addPassthroughCopy({ "llms.txt": "/llms.txt" });
 
   // Plugins
   eleventyConfig.addPlugin(syntaxHighlight);
