@@ -12,17 +12,18 @@ This file is the usage reference for projects **consuming** `@ngblaylock/bootstr
 Import **after** Bootstrap's core (`functions`, `variables`, `variables-dark`, `maps`, `mixins`, `utilities`) or after full Bootstrap:
 
 ```scss
-// Full bundle
-@import "@ngblaylock/bootstrap-extensions/src/scss/bootstrap-extensions.scss";
+// Full bundle (shorthand or full path)
+@import "@ngblaylock/bootstrap-extensions/scss";
+// or: @import "@ngblaylock/bootstrap-extensions/src/scss/bootstrap-extensions.scss";
 
-// Or individual partials
-@import "@ngblaylock/bootstrap-extensions/src/scss/_base-theme.scss";
-@import "@ngblaylock/bootstrap-extensions/src/scss/_btn-contrast.scss";
-@import "@ngblaylock/bootstrap-extensions/src/scss/_container-max-widths.scss";
-@import "@ngblaylock/bootstrap-extensions/src/scss/_dev-tools.scss";
-@import "@ngblaylock/bootstrap-extensions/src/scss/_icon-buttons.scss";
-@import "@ngblaylock/bootstrap-extensions/src/scss/_slim-select-bse.scss";
-@import "@ngblaylock/bootstrap-extensions/src/scss/_theme-switch.scss";
+// Individual partials (shorthand @ngblaylock/bootstrap-extensions/scss/_<name> or full path)
+@import "@ngblaylock/bootstrap-extensions/scss/_base-theme";
+@import "@ngblaylock/bootstrap-extensions/scss/_btn-contrast";
+@import "@ngblaylock/bootstrap-extensions/scss/_container-max-widths";
+@import "@ngblaylock/bootstrap-extensions/scss/_dev-tools";
+@import "@ngblaylock/bootstrap-extensions/scss/_icon-buttons";
+@import "@ngblaylock/bootstrap-extensions/scss/_slim-select-bse";
+@import "@ngblaylock/bootstrap-extensions/scss/_theme-switch";
 ```
 
 Override `!default` Sass variables **before** importing the partial(s).
@@ -31,13 +32,13 @@ Override `!default` Sass variables **before** importing the partial(s).
 
 Load after Bootstrap 5 CSS:
 
-- Full bundle: `dist/css/bootstrap-extensions.min.css` (or `.css`)
-- Individual files in `dist/css/`: `base-theme.min.css`, `btn-contrast.min.css`, `container-max-widths.min.css`, `dev-tools.min.css`, `icon-buttons.min.css`, `slim-select-bse.min.css`, `theme-switch.min.css`
+- **Full bundle**: `@ngblaylock/bootstrap-extensions/css` (or `dist/css/bootstrap-extensions.min.css` / `.css`)
+- **Individual files** (`@ngblaylock/bootstrap-extensions/css/<file>` or `dist/css/<file>`): `base-theme.min.css`, `btn-contrast.min.css`, `container-max-widths.min.css`, `dev-tools.min.css`, `icon-buttons.min.css`, `slim-select-bse.min.css`, `theme-switch.min.css`
 
 ### JavaScript
 
-- **ESM**: `import { themeSwitcher } from "@ngblaylock/bootstrap-extensions";`
-- **CJS**: `const { themeSwitcher } = require("@ngblaylock/bootstrap-extensions");`
+- **ESM**: `import { themeSwitcher } from "@ngblaylock/bootstrap-extensions";` (or standalone: `import * as themeSwitcher from "@ngblaylock/bootstrap-extensions/theme-switcher";`)
+- **CJS**: `const { themeSwitcher } = require("@ngblaylock/bootstrap-extensions");` (or standalone: `const themeSwitcher = require("@ngblaylock/bootstrap-extensions/theme-switcher");`)
 - **Browser UMD (full bundle)**: `dist/js/bootstrap-extensions.min.js` (global `bse`, auto-initializes theme switcher)
 - **Browser UMD (standalone)**: `dist/js/theme-switcher/theme-switcher.min.js` (global `themeSwitcher`, auto-initializes)
 - **Types**: `types/bootstrap-extensions.d.ts`, `types/theme-switcher.d.ts`

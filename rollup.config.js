@@ -45,6 +45,24 @@ export default [
     input: `src/js/theme-switcher.js`,
     output: [
       {
+        file: `dist/js/theme-switcher/theme-switcher.cjs`,
+        format: "cjs",
+      },
+      {
+        file: `dist/js/theme-switcher/theme-switcher.min.cjs`,
+        format: "cjs",
+        plugins: [terser()],
+      },
+      {
+        file: `dist/js/theme-switcher/theme-switcher.mjs`,
+        format: "es",
+      },
+      {
+        file: `dist/js/theme-switcher/theme-switcher.min.mjs`,
+        format: "es",
+        plugins: [terser()],
+      },
+      {
         file: `dist/js/theme-switcher/theme-switcher.js`,
         name: "themeSwitcher",
         format: "umd",

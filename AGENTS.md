@@ -43,7 +43,7 @@ Project reference for AI agents working on `@ngblaylock/bootstrap-extensions` â€
 - **Adding a JS Extension**:
   1. Write plain JavaScript with JSDoc annotations in `src/js/<name>.js` (this project is written in JS, not TS).
   2. Re-export it from [`src/js/bootstrap-extensions.js`](src/js/bootstrap-extensions.js) â€” do not write implementation code directly in the barrel file.
-  3. Add a standalone UMD bundle in [`rollup.config.js`](rollup.config.js) if it should also be loadable individually via CDN.
+  3. Add standalone CJS, ESM, and UMD bundles in [`rollup.config.js`](rollup.config.js) and a subpath entry in [`package.json`](package.json) `"exports"` if it should also be loadable individually.
   4. Document its API in `11ty-site/` and [`llms.txt`](llms.txt).
 - **Documentation Site (`11ty-site/`)**:
   - Pages in `11ty-site/` automatically inherit `layout: bootstrap-5` and `tags: extension` from [`11ty-site/11ty-site.json`](11ty-site/11ty-site.json) and appear alphabetically in the sidebar nav (`sortByTitle`). Set `eleventyExcludeFromCollections: true` for non-extension pages (like `index.md`).

@@ -37,13 +37,21 @@ $icon-color-dark: $body-color !default;
 #### ESM
 
 ```js
+// Full bundle
 import { themeSwitcher } from "@ngblaylock/bootstrap-extensions";
+
+// Standalone
+import * as themeSwitcher from "@ngblaylock/bootstrap-extensions/theme-switcher";
 ```
 
 #### CJS
 
 ```js
+// Full bundle
 const { themeSwitcher } = require('@ngblaylock/bootstrap-extensions');
+
+// Standalone
+const themeSwitcher = require('@ngblaylock/bootstrap-extensions/theme-switcher');
 ```
 
 ### CDN

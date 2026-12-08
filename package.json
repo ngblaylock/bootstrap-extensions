@@ -8,10 +8,34 @@
   "main": "dist/js/bootstrap-extensions.min.js",
   "module": "dist/js/bootstrap-extensions.min.mjs",
   "types": "types/bootstrap-extensions.d.ts",
+  "files": [
+    "dist",
+    "src",
+    "types",
+    "llms.txt"
+  ],
   "exports": {
-    "require": "./dist/js/bootstrap-extensions.min.cjs",
-    "import": "./dist/js/bootstrap-extensions.min.mjs",
-    "types": "./types/bootstrap-extensions.d.ts"
+    ".": {
+      "types": "./types/bootstrap-extensions.d.ts",
+      "sass": "./src/scss/bootstrap-extensions.scss",
+      "style": "./dist/css/bootstrap-extensions.min.css",
+      "import": "./dist/js/bootstrap-extensions.min.mjs",
+      "require": "./dist/js/bootstrap-extensions.min.cjs"
+    },
+    "./theme-switcher": {
+      "types": "./types/theme-switcher.d.ts",
+      "import": "./dist/js/theme-switcher/theme-switcher.min.mjs",
+      "require": "./dist/js/theme-switcher/theme-switcher.min.cjs"
+    },
+    "./scss": "./src/scss/bootstrap-extensions.scss",
+    "./scss/*": "./src/scss/*.scss",
+    "./src/scss/*": "./src/scss/*",
+    "./css": "./dist/css/bootstrap-extensions.min.css",
+    "./css/*": "./dist/css/*",
+    "./dist/css/*": "./dist/css/*",
+    "./dist/js/*": "./dist/js/*",
+    "./llms.txt": "./llms.txt",
+    "./package.json": "./package.json"
   },
   "type": "module",
   "scripts": {
@@ -29,6 +53,14 @@
   ],
   "author": "ngblaylock",
   "license": "ISC",
+  "peerDependencies": {
+    "bootstrap": "^5.3.0"
+  },
+  "peerDependenciesMeta": {
+    "bootstrap": {
+      "optional": true
+    }
+  },
   "devDependencies": {
     "@11ty/eleventy": "^3.1.1",
     "@11ty/eleventy-plugin-syntaxhighlight": "^5.0.0",
