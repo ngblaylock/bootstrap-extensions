@@ -32,7 +32,6 @@
 }
 
 .dev-mq-helper::before {
-  content: "xs";
   text-transform: uppercase;
   width: 2.5em;
   height: 2.5em;

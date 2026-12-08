@@ -309,7 +309,7 @@
 
         path {
           fill: none;
-          stroke: black;
+          stroke: $dropdown-color;
           stroke-width: 10;
           stroke-linecap: round;
           stroke-linejoin: round;
@@ -502,7 +502,7 @@
       }
 
       &.ss-disabled {
-        color: $dropdown-dark-link-disabled-color;
+        color: $dropdown-link-disabled-color;
       }
 
       // Sub div wrapper for highlighting text
@@ -530,11 +530,6 @@
     .ss-main {
       --#{$prefix}form-select-bg-img: #{escape-svg($form-select-indicator-dark)};
       .ss-deselect {
-        filter: $btn-close-white-filter;
-      }
-    }
-    .ss-search {
-      .ss-addable {
         filter: $btn-close-white-filter;
       }
     }
