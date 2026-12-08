@@ -4,7 +4,7 @@
 .eleventy.js
 build-sass.js
 docs
-_DOCUMENTATION_
+documentation
 bootstrap-extensions
 rollup.config.js
 package.json
