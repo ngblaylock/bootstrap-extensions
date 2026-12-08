@@ -1,6 +1,6 @@
 # Folder Structure
 
-- .github: Workflows for building and deploying the docs site to GitHub Pages
+- .github: Workflows for PR CI and building/deploying the docs site to GitHub Pages
 - .vscode: VS Code Settings
 - 11ty-site: Docs working files
 - AGENTS.md: AI agent guidelines for developing this repo (excluded from npm)
@@ -12,4 +12,5 @@
 - node_modules: for node packages
 - rollup.config.js: Rollup configuration for bundling JS extensions
 - src: Development files for NPM
+- test: Zero-dependency Node tests (`npm test`) verifying exports, CSS output, and JS behavior
 - types: Type definitions for NPM (auto created)

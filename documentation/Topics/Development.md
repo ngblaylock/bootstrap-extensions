@@ -23,3 +23,9 @@ TypeScript is not fully ignored. When you run `npm run build` it does create the
 This project uses 11ty for the documentation, which is handled in the `11ty-site` directory. Run `npm run dev` to start development; this will also run `npm run scss:watch` and `npm run js:watch` behind the scenes.
 
 When adding or updating extensions, remember to also keep `llms.txt` in sync with the documentation.
+
+---
+
+## Testing
+
+Run `npm test` to execute the zero-dependency `node --test` suite in `test/`, which verifies package `"exports"` resolution, compiled CSS integrity, and `theme-switcher` runtime behavior.

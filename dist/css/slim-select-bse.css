@@ -62,9 +62,13 @@
 }
 .ss-main.ss-disabled {
   background-color: var(--bs-secondary-bg);
+  pointer-events: none;
 }
 .ss-main.ss-disabled .ss-deselect {
   display: none;
+}
+.ss-main.ss-disabled .ss-values .ss-value .ss-value-delete {
+  cursor: default;
 }
 .ss-main .ss-values {
   display: inline-flex;
@@ -414,6 +418,7 @@
 }
 .ss-content .ss-list .ss-option.ss-disabled {
   color: var(--bs-tertiary-color);
+  pointer-events: none;
 }
 .ss-content .ss-list .ss-option .ss-search-highlight {
   display: inline-block;
