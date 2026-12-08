@@ -1,0 +1,162 @@
+# @ngblaylock/bootstrap-extensions
+
+> SCSS, CSS, and JavaScript extensions for **Bootstrap 5** (`^5.3.3`).
+> Docs: https://ngblaylock.github.io/bootstrap-extensions/
+
+This file is the usage reference for projects **consuming** `@ngblaylock/bootstrap-extensions`.
+
+## Importing
+
+### Sass (recommended for custom Bootstrap themes)
+
+Import **after** Bootstrap's core (`functions`, `variables`, `variables-dark`, `maps`, `mixins`, `utilities`) or after full Bootstrap:
+
+```scss
+// Full bundle
+@import "@ngblaylock/bootstrap-extensions/src/scss/bootstrap-extensions.scss";
+
+// Or individual partials
+@import "@ngblaylock/bootstrap-extensions/src/scss/_base-theme.scss";
+@import "@ngblaylock/bootstrap-extensions/src/scss/_btn-contrast.scss";
+@import "@ngblaylock/bootstrap-extensions/src/scss/_container-max-widths.scss";
+@import "@ngblaylock/bootstrap-extensions/src/scss/_dev-tools.scss";
+@import "@ngblaylock/bootstrap-extensions/src/scss/_icon-buttons.scss";
+@import "@ngblaylock/bootstrap-extensions/src/scss/_slim-select-bse.scss";
+@import "@ngblaylock/bootstrap-extensions/src/scss/_theme-switch.scss";
+```
+
+Override `!default` Sass variables **before** importing the partial(s).
+
+### Prebuilt CSS (Default Bootstrap / CDN)
+
+Load after Bootstrap 5 CSS:
+
+- Full bundle: `dist/css/bootstrap-extensions.min.css` (or `.css`)
+- Individual files in `dist/css/`: `base-theme.min.css`, `btn-contrast.min.css`, `container-max-widths.min.css`, `dev-tools.min.css`, `icon-buttons.min.css`, `slim-select-bse.min.css`, `theme-switch.min.css`
+
+### JavaScript
+
+- **ESM**: `import { themeSwitcher } from "@ngblaylock/bootstrap-extensions";`
+- **CJS**: `const { themeSwitcher } = require("@ngblaylock/bootstrap-extensions");`
+- **Browser UMD (full bundle)**: `dist/js/bootstrap-extensions.min.js` (global `bse`, auto-initializes theme switcher)
+- **Browser UMD (standalone)**: `dist/js/theme-switcher/theme-switcher.min.js` (global `themeSwitcher`, auto-initializes)
+- **Types**: `types/bootstrap-extensions.d.ts`, `types/theme-switcher.d.ts`
+
+---
+
+## Extensions
+
+### 1. Base Theme (`_base-theme.scss`)
+
+Theme-aware neutral scale that flips automatically between `[data-bs-theme="light"]` and `[data-bs-theme="dark"]`:
+
+- `base-1`..`base-4`: Steps starting from `$body-bg` (light) / `$body-bg-dark` (dark).
+- `base-i1`..`base-i4`: Inverse steps starting from `$body-color` (light) / `$body-color-dark` (dark).
+
+**Utility & component classes** (where `*` is `base-1`..`base-4` or `base-i1`..`base-i4`):
+
+- `.bg-*` — background color
+- `.text-*` — text color
+- `.text-bg-*` — background + automatic contrasting text (`base-i1` on `base-1..4`, `base-1` on `base-i1..i4`)
+- `.link-*`, `.link-underline-*` — link color (with hover) and underline color
+- `.border-*` — border color
+- `.btn-*`, `.btn-outline-*` — theme-aware buttons (enabled by default via `$enable-btn-base: true`)
+
+**CSS variables**: `--bse-base-{1..4,i1..i4}`, `--bse-base-{...}-rgb`, `--bse-base-{...}-hover`, `--bse-base-{...}-active`.
+
+**Sass variables**: `$bse-prefix` (`"bse-"`), `$base-{1..4,i1..i4}-light`, `$base-{1..4,i1..i4}-dark`, `$enable-btn-base` (`true`).
+
+---
+
+### 2. Contrast Button (`_btn-contrast.scss`)
+
+Theme-aware buttons built from `$body-color` (light) and `$body-color-dark` (dark), avoiding invisible `.btn-outline-dark` / `.btn-outline-light` buttons across themes:
+
+- `.btn.btn-contrast` — filled contrast button
+- `.btn.btn-outline-contrast` — outlined contrast button
+
+*(Note: If already using Base Theme, `.btn-base-i1` / `.btn-outline-base-i1` provide similar behavior.)*
+
+---
+
+### 3. Container Max Widths (`_container-max-widths.scss`)
+
+Caps a container's `max-width` at a chosen breakpoint so it stops growing on larger viewports. Must be paired with `.container`, `.container-fluid`, or `.container-<breakpoint>`:
+
+| Class                | Max Width (default Bootstrap 5) |
+| -------------------- | ------------------------------- |
+| `.container-max-sm`  | `540px`                         |
+| `.container-max-md`  | `720px`                         |
+| `.container-max-lg`  | `960px`                         |
+| `.container-max-xl`  | `1140px`                        |
+| `.container-max-xxl` | `1320px`                        |
+
+```html
+<div class="container container-max-md">...</div>
+```
+
+---
+
+### 4. Icon Buttons (`_icon-buttons.scss`)
+
+Keeps buttons with 1:1 `<svg>` icons (e.g., Material Design Icons) the exact same height as standard text-only buttons:
+
+- `.btn.btn-icon` — circular (`$border-radius-pill`) 1:1 icon-only button
+- `.btn.btn-inner-icon` — button containing text + `<svg>` icon (works with icon before or after text; uses `inline-flex` with `0.625em` gap)
+
+```html
+<button class="btn btn-primary btn-icon"><svg>...</svg></button>
+<button class="btn btn-primary btn-inner-icon"><svg>...</svg> Save</button>
+```
+
+---
+
+### 5. Theme Switch (`_theme-switch.scss` + `themeSwitcher` JS)
+
+Accessible checkbox styled as a sun / moon / system icon toggle, synced with `<html data-bs-theme="...">` and `localStorage` (`bseTheme`).
+
+**HTML**:
+
+```html
+<!-- Default cycle: light -> dark -> system -->
+<input type="checkbox" class="theme-switch" data-bse-theme-switch />
+
+<!-- Custom cycle order (e.g., omit system) -->
+<input type="checkbox" class="theme-switch" data-bse-theme-switch="dark,light" />
+```
+
+- **Fixed-surface variants**: Add `.theme-switch-light` (light icons on dark backgrounds) or `.theme-switch-dark` (dark icons on light backgrounds) when placing the switch on a non-themed surface.
+- **CSS variables**: `--bse-theme-switch-size`, `--bse-theme-switch-bg-rgb`, `--bse-light-theme-icon`, `--bse-dark-theme-icon`, `--bse-system-theme-icon`.
+- **Sass variables**: `$bse-prefix`, `$theme-switch-size`, `$theme-switch-bg-opacity`, `$theme-switch-bg-hover-opacity`, `$theme-switch-bg-focus-opacity`, `$icon-color-light`, `$icon-color-dark`.
+
+**JavaScript API (`themeSwitcher`)**:
+
+- `initTheme()` — applies the stored/system theme and attaches the delegated click handler for `[data-bse-theme-switch]`. Auto-runs in browser UMD builds; call manually in ESM/SPA apps.
+- `getStoredTheme()` — returns `'light' | 'dark' | null` (`null` represents system preference).
+- `setTheme(theme?)` — sets `'light'` or `'dark'`, or clears stored override and applies system preference when falsy/omitted.
+- `toggleTheme(order?)` — advances to the next theme in `order` (default `["light", "dark", null]`).
+
+---
+
+### 6. Development Tools (`_dev-tools.scss`)
+
+Styling-only helpers intended strictly for local/dev builds (your app must conditionally render them outside production):
+
+- **Dev Note**: `<div class="dev-note">...</div>` — red callout card; override header label via `style="--bse-dev-note-title: 'Custom Title'"`.
+- **Dev Toolbar**:
+  - Static: `<div class="dev-toolbar"><div class="dev-toolbar-body">...</div></div>`
+  - Hover/focus-expandable: wrap in `<div class="dev-toolbar-collapse-container"><div class="dev-toolbar-collapse">...</div></div>`
+- **Media Query Helper**: `<div class="dev-mq-helper"></div>` — fixed bottom-right pill showing the active Bootstrap breakpoint (`xs`..`xxl`).
+
+**Sass variables**: `$bse-prefix`, `$dev` (`$red`), `$dev-secondary`, `$dev-note-text` (`"Dev Note"`), `$dev-toolbar-height` (`$spacer`).
+
+---
+
+### 7. Slim Select Styles (`_slim-select-bse.scss`)
+
+Bootstrap 5.3 theme (light + dark mode) for **Slim Select v3.2.0** (`slim-select`).
+
+- Install/load Slim Select's JS yourself, and load this stylesheet **instead of** Slim Select's default CSS.
+- **Notes**:
+  - Dropdown `.ss-content` uses `z-index: 10000` (override if needed for Bootstrap z-index layering).
+  - Disabled `.ss-main.ss-disabled` elements remain keyboard-focusable in Slim Select unless you set `tabindex="-1"` via JS.
