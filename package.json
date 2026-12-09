@@ -27,6 +27,31 @@
       "import": "./dist/js/theme-switcher/theme-switcher.min.mjs",
       "require": "./dist/js/theme-switcher/theme-switcher.min.cjs"
     },
+    "./svelte": {
+      "types": "./dist/svelte/index.d.ts",
+      "svelte": "./dist/svelte/index.js",
+      "default": "./dist/svelte/index.js"
+    },
+    "./svelte/types": {
+      "types": "./dist/svelte/types.d.ts",
+      "import": "./dist/svelte/types.js",
+      "default": "./dist/svelte/types.js"
+    },
+    "./svelte/*.svelte": {
+      "types": "./dist/svelte/*.svelte.d.ts",
+      "svelte": "./dist/svelte/*.svelte",
+      "default": "./dist/svelte/*.svelte"
+    },
+    "./svelte/*": {
+      "types": "./dist/svelte/*/index.d.ts",
+      "svelte": "./dist/svelte/*/index.js",
+      "default": "./dist/svelte/*/index.js"
+    },
+    "./vite": {
+      "types": "./dist/vite/index.d.ts",
+      "import": "./dist/vite/index.js",
+      "default": "./dist/vite/index.js"
+    },
     "./scss": "./src/scss/bootstrap-extensions.scss",
     "./scss/*": "./src/scss/*.scss",
     "./src/scss/*": "./src/scss/*",
@@ -39,14 +64,19 @@
   },
   "type": "module",
   "scripts": {
-    "clean": "rm -rf docs && rm -rf dist && rm -rf bootstrap-extensions",
-    "build": "npm run clean && npm run scss:build && npm run js:build && tsc && npx @11ty/eleventy",
+    "clean": "rm -rf docs dist bootstrap-extensions .svelte-kit",
+    "build": "npm run clean && npm run scss:build && npm run js:build && npm run types:js && npm run svelte:build && npm run vite:build && npx @11ty/eleventy",
     "dev": "npm run clean && npm run scss:build && npm run js:build && (trap 'kill 0' INT TERM EXIT; npm run scss:watch & npm run js:watch & npx @11ty/eleventy --serve; wait)",
     "stage": "npm run build && mv docs bootstrap-extensions",
     "scss:build": "node ./build-sass.js",
     "scss:watch": "node ./build-sass.js -w",
     "js:build": "rollup -c",
     "js:watch": "rollup -c -w",
+    "types:js": "tsc -p tsconfig.js.json",
+    "svelte:build": "svelte-package --input src/svelte --output dist/svelte --tsconfig tsconfig.svelte.json",
+    "svelte:watch": "svelte-package --input src/svelte --output dist/svelte --tsconfig tsconfig.svelte.json --watch",
+    "vite:build": "tsc -p tsconfig.vite.json",
+    "check": "svelte-check --tsconfig ./tsconfig.svelte.json && tsc -p tsconfig.vite.json --noEmit && tsc -p tsconfig.js.json --noEmit",
     "test": "node --test"
   },
   "keywords": [
@@ -55,24 +85,47 @@
   "author": "ngblaylock",
   "license": "ISC",
   "peerDependencies": {
-    "bootstrap": "^5.3.0"
+    "@iconify/svelte": "^5.0.0",
+    "@winkintel/bootstrap-svelte": "^2.0.0",
+    "bootstrap": "^5.3.0",
+    "svelte": "^5.0.0",
+    "vite": "^5.0.0 || ^6.0.0 || ^7.0.0 || ^8.0.0"
   },
   "peerDependenciesMeta": {
+    "@iconify/svelte": {
+      "optional": true
+    },
+    "@winkintel/bootstrap-svelte": {
+      "optional": true
+    },
     "bootstrap": {
+      "optional": true
+    },
+    "svelte": {
+      "optional": true
+    },
+    "vite": {
       "optional": true
     }
   },
   "devDependencies": {
     "@11ty/eleventy": "^3.1.1",
     "@11ty/eleventy-plugin-syntaxhighlight": "^5.0.0",
+    "@iconify/svelte": "^5.2.5",
     "@rollup/plugin-terser": "^0.4.4",
+    "@sveltejs/package": "^3.0.3",
+    "@sveltejs/vite-plugin-svelte": "^7.3.3",
     "@types/node": "^24.19.4",
+    "@winkintel/bootstrap-svelte": "^2.4.2",
     "bootstrap": "^5.3.3",
     "chokidar": "^3.6.0",
     "eleventy-plugin-helmet": "^0.2.2",
     "markdown-it-link-attributes": "^4.0.1",
     "rollup": "^4.19.0",
     "sass": "^1.75.0",
-    "typescript": "^5.6.3"
+    "svelte": "^5.60.2",
+    "svelte-check": "^4.7.9",
+    "typescript": "^6.0.3",
+    "vite": "^8.4.2"
   }
 }

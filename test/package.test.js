@@ -18,6 +18,9 @@ test("package exports resolve expected ESM, CJS, SCSS, CSS, and metadata subpath
   const subpaths = [
     "@ngblaylock/bootstrap-extensions",
     "@ngblaylock/bootstrap-extensions/theme-switcher",
+    "@ngblaylock/bootstrap-extensions/svelte",
+    "@ngblaylock/bootstrap-extensions/svelte/types",
+    "@ngblaylock/bootstrap-extensions/vite",
     "@ngblaylock/bootstrap-extensions/scss",
     "@ngblaylock/bootstrap-extensions/scss/_icon-buttons",
     "@ngblaylock/bootstrap-extensions/src/scss/bootstrap-extensions.scss",
@@ -32,6 +35,28 @@ test("package exports resolve expected ESM, CJS, SCSS, CSS, and metadata subpath
 
   for (const sp of subpaths) {
     assert.ok(require.resolve(sp), `failed to resolve ${sp}`);
+  }
+
+  const viteMod = await import("@ngblaylock/bootstrap-extensions/vite");
+  assert.equal(
+    typeof viteMod.autoImportComponents,
+    "function",
+    "vite export should expose autoImportComponents",
+  );
+  assert.equal(
+    viteMod.autoImportComponents().name,
+    "bse-auto-import-components",
+  );
+
+  for (const dtsPath of [
+    "../dist/svelte/index.d.ts",
+    "../dist/svelte/types.d.ts",
+    "../dist/vite/index.d.ts",
+  ]) {
+    assert.ok(
+      fs.existsSync(new URL(dtsPath, import.meta.url)),
+      `expected declaration file ${dtsPath}`,
+    );
   }
 });
 
@@ -165,4 +190,23 @@ test("theme-switcher is idempotent, handles system mode, and reacts to OS change
   assert.equal(themeSwitcher.getStoredTheme(), "dark");
   onClick({ target: switchEl });
   assert.equal(themeSwitcher.getStoredTheme(), null);
+});
+
+test("src/svelte avoids SvelteKit $app/env and $app/environment imports", () => {
+  const svelteDir = new URL("../src/svelte/", import.meta.url);
+  const files = fs.readdirSync(svelteDir, {
+    recursive: true,
+    withFileTypes: true,
+  });
+
+  for (const entry of files) {
+    if (!entry.isFile()) continue;
+    const filePath = `${entry.parentPath ?? svelteDir.pathname}/${entry.name}`;
+    const content = fs.readFileSync(filePath, "utf8");
+    assert.doesNotMatch(
+      content,
+      /\$app\/env(?:ironment)?/,
+      `${entry.name} should use import.meta.env.DEV instead of $app/env or $app/environment`,
+    );
+  }
 });
