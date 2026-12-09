@@ -40,7 +40,7 @@ jobs:
       - name: Setup Pages
         uses: actions/configure-pages@v6
       - name: Install dependencies
-        run: npm ci && npm --prefix svelte-site ci # or pnpm install / yarn install / bun install
+        run: npm ci && npm --prefix user-documentation/svelte-site ci # or pnpm install / yarn install / bun install
       - name: Build with 11ty
         run: npm run build
       - name: Run tests
@@ -48,7 +48,7 @@ jobs:
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5
         with:
-          path: docs
+          path: user-documentation/11ty-site/.11ty
 
   # Deployment job
   deploy:

@@ -277,7 +277,18 @@
                 />
                 <span class="h6 m-0">Bootstrap Extensions</span>
               </a>
-              <span class="d-none d-md-inline text-body-secondary small">{{ title }}</span>
+              <nav aria-label="breadcrumb" class="d-none d-md-block">
+                <ol class="breadcrumb mb-0 small">
+                  {% if page.url == '/' %}
+                  <li class="breadcrumb-item active" aria-current="page">Vanilla Bootstrap</li>
+                  {% else %}
+                  <li class="breadcrumb-item">
+                    <a href="/" class="link-base-i2 text-decoration-none">Vanilla Bootstrap</a>
+                  </li>
+                  <li class="breadcrumb-item active" aria-current="page">{{ title }}</li>
+                  {% endif %}
+                </ol>
+              </nav>
             </div>
 
             <input

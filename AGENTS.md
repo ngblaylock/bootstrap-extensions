@@ -7,12 +7,12 @@ Project reference for AI agents working on `@ngblaylock/bootstrap-extensions` �
 ## Stack
 
 - **Target**: Bootstrap 5 (`^5.3.3`) — no Bootstrap 4 or earlier support
-- **SCSS / CSS**: Sass (`sass`) compiled via custom Node script [`build-sass.js`](build-sass.js) into expanded and minified CSS in `dist/css/` (and site CSS in `docs/css/`)
+- **SCSS / CSS**: Sass (`sass`) compiled via custom Node script [`build-sass.js`](build-sass.js) into expanded and minified CSS in `dist/css/` (and site CSS in `user-documentation/11ty-site/.11ty/css/`)
 - **JavaScript & Types**: Vanilla ES Modules (`"type": "module"`) bundled with **Rollup** ([`rollup.config.js`](rollup.config.js)) to CJS, ESM, and UMD (unminified + minified with `@rollup/plugin-terser`). TypeScript (`tsc -p tsconfig.js.json`) emits `.d.ts` files from JSDoc-annotated JS in `src/js/` into `types/`.
 - **Svelte 5 & Vite Plugin**: Svelte 5 components/types in `src/svelte/` are packaged via `@sveltejs/package` ([`vite.config.ts`](vite.config.ts), [`tsconfig.svelte.json`](tsconfig.svelte.json)) into `dist/svelte/`, and the Vite plugin in `src/vite/` is compiled via `tsc -p tsconfig.vite.json` into `dist/vite/`. All Svelte/Vite/Iconify peer dependencies are optional.
 - **Documentation Sites**:
-  - **Eleventy (11ty) v3** (Nunjucks + Markdown, Alpine.js, Prism syntax highlighting) in `11ty-site/`, built to `docs/` (gitignored) -> `/bootstrap-extensions/`.
-  - **SvelteKit 3** static docs site (`@sveltejs/adapter-static`) in `svelte-site/`, built to `docs/svelte/` (gitignored) -> `/bootstrap-extensions/svelte/`, consuming the local package end-to-end via `@ngblaylock/bootstrap-extensions/vite`. Deployed to GitHub Pages via [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) (Node 24).
+  - **Eleventy (11ty) v3** (Nunjucks + Markdown, Alpine.js, Prism syntax highlighting) in `user-documentation/11ty-site/`, built to `user-documentation/11ty-site/.11ty/` (gitignored) -> `/bootstrap-extensions/`.
+  - **SvelteKit 3** static docs site (`@sveltejs/adapter-static`) in `user-documentation/svelte-site/`, built to `user-documentation/11ty-site/.11ty/svelte/` (gitignored) -> `/bootstrap-extensions/svelte/`, consuming the local package end-to-end via `@ngblaylock/bootstrap-extensions/vite`. Deployed to GitHub Pages via [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) (Node 24).
 - **Distribution**: Published to npm as `@ngblaylock/bootstrap-extensions` (also available via jsDelivr CDN)
 
 ## Key Files
@@ -25,7 +25,7 @@ Project reference for AI agents working on `@ngblaylock/bootstrap-extensions` �
 | `src/js/bootstrap-extensions.js`   | Main JS barrel re-exporting all JS extensions (keep logic out of this file)      |
 | `src/js/theme-switcher.js`         | Theme switcher JS implementation (JSDoc-typed for `.d.ts` generation)            |
 | `build-sass.js`                    | Custom Sass compiler & watcher; explicitly lists every SCSS entry point          |
-| `rollup.config.js`                 | Rollup bundle config for `dist/js/` (CJS, ESM, UMD) and `docs/js/`               |
+| `rollup.config.js`                 | Rollup bundle config for `dist/js/` (CJS, ESM, UMD) and `user-documentation/11ty-site/.11ty/js/` |
 | `vite.config.ts`                   | Vite + `@sveltejs/vite-plugin-svelte` config (`vitePreprocess`) for `@sveltejs/package` |
 | `tsconfig.json`                    | Shared TypeScript 6 workspace config (`noEmit: true`) for IDE type checking      |
 | `tsconfig.js.json`                 | Emits `.d.ts` files from `src/js/**/*.js` into `types/` (`rootDir: "./src/js"`) |
@@ -33,16 +33,16 @@ Project reference for AI agents working on `@ngblaylock/bootstrap-extensions` �
 | `tsconfig.vite.json`               | Compiles `src/vite/**/*.ts` into `dist/vite/` (`.js` + `.d.ts`)                  |
 | `src/svelte/`                      | Svelte 5 components and widened Bootstrap Extension types (`dist/svelte/`)       |
 | `src/vite/`                        | Vite auto-import plugin source (`dist/vite/`)                                    |
-| `.eleventy.js`                     | Eleventy v3 config (`input: "11ty-site"`, `output: "docs"`, `pathPrefix`)        |
-| `11ty-site/`                       | Docs pages, Nunjucks layout/examples, and custom Sass preview (`_scss/site.scss`) |
-| `svelte-site/`                     | Dedicated SvelteKit static docs site for Svelte 5 components (`docs/svelte/`)    |
+| `.eleventy.js`                     | Eleventy v3 config (`input: "user-documentation/11ty-site"`, `output: "user-documentation/11ty-site/.11ty"`, `pathPrefix`) |
+| `user-documentation/11ty-site/`    | Docs pages, Nunjucks layout/examples, and custom Sass preview (`_scss/site.scss`) |
+| `user-documentation/svelte-site/`  | Dedicated SvelteKit static docs site for Svelte 5 components (`user-documentation/11ty-site/.11ty/svelte/`) |
 | `dist/`                            | Compiled CSS, JS, Svelte, and Vite package artifacts (tracked in git; generated by build) |
 | `types/`                           | Auto-generated TypeScript declarations (tracked in git; do not edit manually)    |
 | `documentation/`                   | Internal project overview, acceptance criteria, and dev/deploy notes             |
 | `llms.txt`                         | Consumer-facing AI usage reference (published to npm; keep synced with extensions) |
 | `test/`                            | Zero-dependency `node:test` suite (`package.test.js`, `vite-plugin.test.js`)   |
 | `.github/workflows/ci.yml`         | PR CI workflow running `npm run build`, `npm run check`, and `npm test` on Node 24 |
-| `.github/workflows/deploy.yml`     | GitHub Actions workflow building and deploying `docs/` to GitHub Pages on `main` |
+| `.github/workflows/deploy.yml`     | GitHub Actions workflow building and deploying `user-documentation/11ty-site/.11ty/` to GitHub Pages on `main` |
 
 ## Architecture & Conventions
 
@@ -61,50 +61,52 @@ Project reference for AI agents working on `@ngblaylock/bootstrap-extensions` �
   - Keep single-file components lean as a single `src/svelte/<Name>.svelte` file with a single `<script lang="ts">` block (and put shared exported types in `src/svelte/types.ts`); only use a subfolder with `index.ts` when a component needs sibling files (e.g., a store or subcomponents).
   - Never import `$app/env` or `$app/environment` (breaks SvelteKit 2/3 & plain Vite cross-compatibility) — use `import.meta.env.DEV` with an explicit `isShown` override prop.
   - Align prop names with `@winkintel/bootstrap-svelte` conventions (`is*`/`has*` for non-HTML booleans like `isShown`, `isCollapsible`, `isSticky`, `hasMqHelper`; `colorVariant` for Bootstrap palettes vs. `colorScheme` for `'light' | 'dark'`; `*Breakpoint` for breakpoints; `elementRef = $bindable(null)`).
-- **Documentation Sites (`11ty-site/` & `svelte-site/`)**:
-  - Pages in `11ty-site/` automatically inherit `layout: bootstrap-5` and `tags: extension` from [`11ty-site/11ty-site.json`](11ty-site/11ty-site.json) and appear alphabetically in the sidebar nav (`sortByTitle`). Set `eleventyExcludeFromCollections: true` for non-extension pages (like `index.md`).
-  - `svelte-site/` uses SvelteKit 3 (`#lib/*` Node subpath `"imports"` in `svelte-site/package.json` instead of `$lib/*`), `asset(...)` without leading slashes, and `NAV_ITEMS` in [`svelte-site/src/routes/+layout.svelte`](svelte-site/src/routes/+layout.svelte). Keep the shared sticky independently-scrolling sidebar layout and Vanilla/Svelte switcher dropdown in sync between `11ty-site/_layouts/bootstrap-5.njk` and `svelte-site/src/routes/+layout.svelte`.
+- **Documentation Sites (`user-documentation/`)**:
+  - Pages in `user-documentation/11ty-site/` automatically inherit `layout: bootstrap-5` and `tags: extension` from [`11ty-site.json`](user-documentation/11ty-site/11ty-site.json) and appear alphabetically in the sidebar nav (`sortByTitle`). Set `eleventyExcludeFromCollections: true` for non-extension pages (like `index.md`).
+  - `user-documentation/svelte-site/` uses SvelteKit 3 (`#lib/*` Node subpath `"imports"` in `user-documentation/svelte-site/package.json` instead of `$lib/*`), `asset(...)` without leading slashes, and `NAV_ITEMS` in [`+layout.svelte`](user-documentation/svelte-site/src/routes/+layout.svelte). Keep the shared sticky independently-scrolling sidebar layout and Vanilla Bootstrap / Svelte 5 switcher dropdown in sync between `user-documentation/11ty-site/_layouts/bootstrap-5.njk` and `user-documentation/svelte-site/src/routes/+layout.svelte`.
   - Both docs sites include a **CSS Type** toggle (Default Bootstrap + `bootstrap-extensions` CSS vs. Custom Sass) and a light/dark **Theme Switch** (`data-bse-theme-switch`). Visual changes should work in both CSS modes and both themes.
   - Use `{{pkg.version}}` (Eleventy) and `__BSE_VERSION__` (SvelteKit) in CDN/install examples so documentation stays in sync with `package.json`.
 - **Testing (`test/package.test.js`)**: Keep tests focused on package `"exports"`, JS behavior, and generic build invariants (e.g., no leaked Sass syntax in `dist/css/`) rather than brittle per-rule CSS text assertions.
 
 ## Dev & Build
 
+Use the **`🧰 DEV`** VS Code task for local development (runs Sass, JS, and Svelte watchers + 11ty and SvelteKit dev servers in dedicated panels), and **`🛑 Stop Dev`** before switching branches.
+
 ```bash
-npm run dev          # Clean, watch SCSS & JS, and serve the 11ty docs site locally
 npm run build        # Full clean build: SCSS -> Rollup JS -> JS types -> Svelte -> Vite -> 11ty + SvelteKit docs
 npm run scss:build   # Compile SCSS files via build-sass.js (or scss:watch)
 npm run js:build     # Bundle JS files via Rollup (or js:watch)
 npm run types:js     # Emit .d.ts declarations for src/js/ into types/
 npm run svelte:build # Package src/svelte/ -> dist/svelte/ (or svelte:watch)
 npm run vite:build   # Compile src/vite/ -> dist/vite/
-npm run svelte-site:build # Build static SvelteKit docs into docs/svelte/ (or svelte-site:dev)
+npm run svelte-site:build # Build static SvelteKit docs into user-documentation/11ty-site/.11ty/svelte/ (or svelte-site:dev)
 npm run check        # Run svelte-check + tsc --noEmit + svelte-site type check
-npm run clean        # Remove docs/, dist/, bootstrap-extensions/, and .svelte-kit/
-npm run stage        # Build and move docs/ to bootstrap-extensions/ to test pathPrefix
+npm run clean        # Remove user-documentation/11ty-site/.11ty/, dist/, bootstrap-extensions/, and .svelte-kit/
+npm run stage        # Build and move user-documentation/11ty-site/.11ty/ to bootstrap-extensions/ to test pathPrefix
 npm test             # Run package exports, CSS output, Svelte invariants, and theme-switcher tests
 ```
 
 ## Deploy & Release
 
 - **Documentation Site**: Automatically built and deployed to GitHub Pages by [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) on pushes to `main`.
-- **npm Package**: Published manually with `npm publish` after building and merging to `main`.
+- **npm Package**: Published with `./deploy.sh` (or the **`🚀 Deploy`** VS Code task) after building and merging to `main`.
+- **VS Code Tasks**: [`.vscode/tasks.json`](.vscode/tasks.json) provides `🧰 DEV` (Sass/JS/Svelte watchers + 11ty & SvelteKit dev servers), `🛑 Stop Dev`, `🧪 Build & Test`, and `🚀 Deploy`.
 
 ### Pre-Release Review Checklist
 
 - **Build & Types**: Run `npm run build`, `npm run check`, and `npm test`, and verify zero Sass, Rollup, TypeScript (`tsc`), `svelte-check`, or Eleventy errors, and that `dist/` and `types/` reflect all changes.
-- **Docs & Preview**: Verify new or updated extensions are documented in `11ty-site/` and [`llms.txt`](llms.txt), and tested in both Default Bootstrap and Custom Sass modes, as well as light and dark themes.
+- **Docs & Preview**: Verify new or updated extensions are documented in `user-documentation/11ty-site/`, `user-documentation/svelte-site/`, and [`llms.txt`](llms.txt), and tested in both Default Bootstrap and Custom Sass modes, as well as light and dark themes.
 - **Version & Metadata**: Confirm `version` in [`package.json`](package.json) (and `package-lock.json`) is updated and the copyright year in [`LICENSE`](LICENSE) is current.
 - **Git & Publish**: Ensure all intended changes (including rebuilt `dist/` and `types/`) are committed on `main`, create a GitHub release, and run `npm publish`.
 
 ## Gotchas
 
 - **Do not hand-edit `dist/` or `types/`** — both are generated by `npm run build` (`dist/` is wiped on `npm run clean`, and `types/` is regenerated by `tsc`), yet both are tracked in git.
-- **`docs/` is gitignored** — never commit built Eleventy output; GitHub Actions builds and deploys it automatically.
+- **`user-documentation/11ty-site/.11ty/` is gitignored** — never commit built Eleventy/SvelteKit output; GitHub Actions builds and deploys it automatically.
 - **Explicit SCSS list in `build-sass.js`** — adding a partial in `src/scss/` and importing it in `bootstrap-extensions.scss` will not emit a standalone CSS file unless it is also added to `filesToConvert` in [`build-sass.js`](build-sass.js).
 - **Bootstrap SCSS is auto-prepended** — `build-sass.js` prepends Bootstrap's core SCSS files (`functions`, `variables`, `variables-dark`, `maps`, `mixins`, `utilities`) via legacy `@import` for every entry with `includePrefix: true`. Do not re-import Bootstrap inside `src/scss/` partials.
-- **Stop `npm run dev` before switching branches** — `scss:watch` and `js:watch` rebuild `dist/` when `git checkout` updates `src/`, which can leave dirty `dist/` files and block `git pull`.
-- **Don't put Nunjucks `{% ... %}` inside HTML `style="..."` attributes** in `11ty-site/` — VS Code's CSS validator flags it (`at-rule or selector expected`). Conditionally wrap the entire `style="..."` attribute or toggle a Bootstrap class instead.
+- **Stop `🧰 DEV` before switching branches** — run **`🛑 Stop Dev`** so `scss:watch`, `js:watch`, and `svelte:watch` don't rebuild `dist/` when `git checkout` updates `src/`, which can leave dirty `dist/` files and block `git pull`.
+- **Don't put Nunjucks `{% ... %}` inside HTML `style="..."` attributes** in `user-documentation/11ty-site/` — VS Code's CSS validator flags it (`at-rule or selector expected`). Conditionally wrap the entire `style="..."` attribute or toggle a Bootstrap class instead.
 - **Published files are controlled by `"files"` in [`package.json`](package.json)** (there is no `.npmignore`) — any new top-level consumer file must be added to `"files"`, and any new importable subpath must be added to `"exports"`.
 - **Interactive `npm publish`** — local `npm publish` requires interactive browser auth / 2FA (and does not add npm provenance); agents can handle PR/CI/merge/GitHub Release, while the user runs `npm publish` directly.
 - **Pre-1.0 versioning (`v0.x.x`)** — avoid breaking changes where possible.

@@ -15,7 +15,7 @@
   },
   "dependencies": {
     "@iconify/svelte": "^5.2.5",
-    "@ngblaylock/bootstrap-extensions": "file:..",
+    "@ngblaylock/bootstrap-extensions": "file:../..",
     "@winkintel/bootstrap-svelte": "^2.4.2",
     "bootstrap": "^5.3.3",
     "shiki": "^4.6.1"

@@ -67,8 +67,8 @@ const filesToConvert = [
     includePrefix: true,
   },
   {
-    inputFilePath: "./11ty-site/_scss/site.scss",
-    outputDir: "./docs/css",
+    inputFilePath: "./user-documentation/11ty-site/_scss/site.scss",
+    outputDir: "./user-documentation/11ty-site/.11ty/css",
     styles: ["compressed"],
     includePrefix: false,
   },
@@ -123,7 +123,10 @@ const buildSass = () => {
 };
 
 const watchSass = () => {
-  const watcher = chokidar.watch(["./src/scss", "./11ty-site/_scss"]);
+  const watcher = chokidar.watch([
+    "./src/scss",
+    "./user-documentation/11ty-site/_scss",
+  ]);
   watcher.on("change", () => {
     console.log("Change detected in SCSS files. Rebuilding...");
     buildSass();

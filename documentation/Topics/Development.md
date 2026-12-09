@@ -1,6 +1,6 @@
 # Development
 
-TLDR; Just run `npm run dev` and it does everything.
+TLDR; Run the **`🧰 DEV`** VS Code task to start all watchers and docs servers (and **`🛑 Stop Dev`** before switching branches).
 
 ---
 
@@ -26,9 +26,14 @@ TypeScript is not fully ignored. Running `npm run types:js` (`tsc -p tsconfig.js
 
 ---
 
-## 11ty Documentation Site
+## Documentation Sites (`user-documentation/`)
 
-This project uses 11ty for the documentation, which is handled in the `11ty-site` directory. Run `npm run dev` to start development; this will also run `npm run scss:watch` and `npm run js:watch` behind the scenes.
+Documentation lives in `user-documentation/`:
+
+- `user-documentation/11ty-site/` (Eleventy v3 -> `user-documentation/11ty-site/.11ty/`)
+- `user-documentation/svelte-site/` (SvelteKit 3 -> `user-documentation/11ty-site/.11ty/svelte/`)
+
+Use the **`🧰 DEV`** VS Code task to run all watchers and local docs servers together, and **`🛑 Stop Dev`** before switching branches.
 
 When adding or updating extensions, remember to also keep `llms.txt` in sync with the documentation.
 

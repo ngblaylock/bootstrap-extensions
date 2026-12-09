@@ -62,6 +62,10 @@
     }
     return current === resolved || current.startsWith(`${resolved}/`);
   }
+
+  let activeNavItem = $derived(
+    NAV_ITEMS.find((item) => isActiveRoute(item.href)),
+  );
 </script>
 
 <svelte:window
@@ -318,7 +322,20 @@
             />
             <span class="h6 m-0">Bootstrap Extensions</span>
           </a>
-          <span class="d-none d-md-inline text-body-secondary small">Svelte 5 Docs</span>
+          <nav aria-label="breadcrumb" class="d-none d-md-block">
+            <ol class="breadcrumb mb-0 small">
+              {#if !activeNavItem || activeNavItem.href === "/"}
+                <li class="breadcrumb-item active" aria-current="page">Svelte 5</li>
+              {:else}
+                <li class="breadcrumb-item">
+                  <a href={resolve("/")} class="link-base-i2 text-decoration-none">Svelte 5</a>
+                </li>
+                <li class="breadcrumb-item active" aria-current="page">
+                  {activeNavItem.label}
+                </li>
+              {/if}
+            </ol>
+          </nav>
         </div>
 
         <BE.ThemeSwitch

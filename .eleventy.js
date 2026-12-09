@@ -6,7 +6,7 @@ import mdAttrs from "markdown-it-link-attributes";
 export default function (eleventyConfig) {
   // Passthrough File Copy
   eleventyConfig.addPassthroughCopy({ "dist/**/*.min.css": "/css" });
-  eleventyConfig.addPassthroughCopy({ "11ty-site/_assets": "/" });
+  eleventyConfig.addPassthroughCopy({ "user-documentation/11ty-site/_assets": "/" });
   eleventyConfig.addPassthroughCopy({ "llms.txt": "/llms.txt" });
 
   // Plugins
@@ -37,10 +37,10 @@ export default function (eleventyConfig) {
   return {
     pathPrefix: "/bootstrap-extensions/",
     dir: {
-      input: "11ty-site",
+      input: "user-documentation/11ty-site",
       includes: "_includes",
       layouts: "_layouts",
-      output: "docs",
+      output: "user-documentation/11ty-site/.11ty",
     },
   };
 }

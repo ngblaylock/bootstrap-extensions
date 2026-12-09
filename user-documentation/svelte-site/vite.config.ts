@@ -6,7 +6,7 @@ import { autoImportComponents } from "@ngblaylock/bootstrap-extensions/vite";
 import fs from "node:fs";
 
 const rootPkg = JSON.parse(
-  fs.readFileSync(new URL("../package.json", import.meta.url), "utf-8"),
+  fs.readFileSync(new URL("../../package.json", import.meta.url), "utf-8"),
 );
 
 export default defineConfig(({ mode }) => ({
@@ -30,8 +30,8 @@ export default defineConfig(({ mode }) => ({
         base: mode === "development" ? "" : "/bootstrap-extensions/svelte",
       },
       adapter: adapterStatic({
-        pages: "../docs/svelte",
-        assets: "../docs/svelte",
+        pages: "../11ty-site/.11ty/svelte",
+        assets: "../11ty-site/.11ty/svelte",
         fallback: undefined,
         precompress: false,
         strict: true,
