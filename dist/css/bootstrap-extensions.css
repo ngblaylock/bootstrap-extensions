@@ -1319,3 +1319,51 @@ input.theme-switch[type=checkbox]:indeterminate {
 [data-bs-theme=dark] .ss-main .ss-deselect {
   filter: invert(1) grayscale(100%) brightness(200%);
 }
+
+@keyframes bse-btn-loading-border {
+  to {
+    transform: rotate(360deg) /* rtl:ignore */;
+  }
+}
+@keyframes bse-btn-loading-grow {
+  0% {
+    transform: scale(0);
+  }
+  50% {
+    opacity: 1;
+    transform: none;
+  }
+}
+.btn[data-bse-loading]:not([data-bse-loading=false]) {
+  position: relative;
+  pointer-events: none;
+  opacity: var(--bs-btn-disabled-opacity);
+  color: transparent;
+  color: color-mix(in srgb, var(--bs-btn-color) var(--bse-btn-loading-text-opacity, 20%), transparent);
+}
+.btn[data-bse-loading]:not([data-bse-loading=false]) > img {
+  opacity: var(--bse-btn-loading-text-opacity, 20%);
+}
+.btn[data-bse-loading]:not([data-bse-loading=false])::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: var(--bse-btn-loading-spinner-size, 1em);
+  height: var(--bse-btn-loading-spinner-size, 1em);
+  border: var(--bse-btn-loading-spinner-border-width, 0.2em) solid var(--bs-btn-color);
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: var(--bse-btn-loading-spinner-speed, 0.75s) linear infinite bse-btn-loading-border;
+}
+.btn[data-bse-loading]:not([data-bse-loading=false])[data-bse-loading=grow]::after {
+  border: 0;
+  background-color: var(--bs-btn-color);
+  opacity: 0;
+  animation-name: bse-btn-loading-grow;
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn[data-bse-loading]:not([data-bse-loading=false])::after {
+    --bse-btn-loading-spinner-speed: 1.5s;
+  }
+}

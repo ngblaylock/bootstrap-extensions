@@ -19,6 +19,7 @@ Import **after** Bootstrap's core (`functions`, `variables`, `variables-dark`, `
 // Individual partials (shorthand @ngblaylock/bootstrap-extensions/scss/_<name> or full path)
 @import "@ngblaylock/bootstrap-extensions/scss/_base-theme";
 @import "@ngblaylock/bootstrap-extensions/scss/_btn-contrast";
+@import "@ngblaylock/bootstrap-extensions/scss/_btn-loading";
 @import "@ngblaylock/bootstrap-extensions/scss/_container-max-widths";
 @import "@ngblaylock/bootstrap-extensions/scss/_dev-tools";
 @import "@ngblaylock/bootstrap-extensions/scss/_icon-buttons";
@@ -33,7 +34,7 @@ Override `!default` Sass variables **before** importing the partial(s).
 Load after Bootstrap 5 CSS:
 
 - **Full bundle**: `@ngblaylock/bootstrap-extensions/css` (or `dist/css/bootstrap-extensions.min.css` / `.css`)
-- **Individual files** (`@ngblaylock/bootstrap-extensions/css/<file>` or `dist/css/<file>`): `base-theme.min.css`, `btn-contrast.min.css`, `container-max-widths.min.css`, `dev-tools.min.css`, `icon-buttons.min.css`, `slim-select-bse.min.css`, `theme-switch.min.css`
+- **Individual files** (`@ngblaylock/bootstrap-extensions/css/<file>` or `dist/css/<file>`): `base-theme.min.css`, `btn-contrast.min.css`, `btn-loading.min.css`, `container-max-widths.min.css`, `dev-tools.min.css`, `icon-buttons.min.css`, `slim-select-bse.min.css`, `theme-switch.min.css`
 
 ### JavaScript
 
@@ -161,3 +162,15 @@ Bootstrap 5.3 theme (light + dark mode) for **Slim Select v3.2.0** (`slim-select
 - **Notes**:
   - Dropdown `.ss-content` uses `z-index: 10000` (override if needed for Bootstrap z-index layering).
   - Disabled `.ss-main.ss-disabled` elements remain keyboard-focusable in Slim Select unless you set `tabindex="-1"` via JS.
+
+---
+
+### 8. Loading Button (`_btn-loading.scss`)
+
+Overlays a centered Bootstrap 5 spinner (`border` or `grow`) on any `.btn` while preserving its exact width and height:
+
+- Trigger with `data-bse-loading`, `data-bse-loading="true"`, or `data-bse-loading="border"` for the rotating border spinner (default), or `data-bse-loading="grow"` for the growing circle spinner (`data-bse-loading="false"` or removing the attribute turns it off).
+- Pair with `disabled` and `aria-busy="true"` for keyboard/screen-reader accessibility.
+- Automatically inherits the button's `--bs-btn-color` across `.btn-*`, `.btn-outline-*`, `.btn-base-*`, and `.btn-contrast` in light/dark themes.
+- **CSS variables**: `--bse-btn-loading-text-opacity` (percentage, e.g. `20%` or `0%`), `--bse-btn-loading-spinner-size`, `--bse-btn-loading-spinner-border-width`, `--bse-btn-loading-spinner-speed`.
+- **Sass variables**: `$bse-prefix`, `$btn-loading-text-opacity` (`20%`), `$btn-loading-spinner-size` (`1em`), `$btn-loading-spinner-border-width` (`$spinner-border-width-sm`), `$btn-loading-spinner-speed` (`$spinner-animation-speed`).

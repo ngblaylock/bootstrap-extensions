@@ -3,10 +3,11 @@
     "allowJs": true,
     "declaration": true,
     "emitDeclarationOnly": true,
+    "rootDir": "./src/js",
     "outDir": "./types",
     "skipLibCheck": true,
-    "strict": true,
+    "strict": true
   },
-  "include": ["src/**/*.js"],
+  "include": ["src/js/**/*.js"],
   "exclude": ["node_modules"]
 }

@@ -61,6 +61,12 @@ const filesToConvert = [
     includePrefix: true,
   },
   {
+    inputFilePath: "./src/scss/_btn-loading.scss",
+    outputDir: "./dist/css",
+    styles: ["expanded", "compressed"],
+    includePrefix: true,
+  },
+  {
     inputFilePath: "./11ty-site/_scss/site.scss",
     outputDir: "./docs/css",
     styles: ["compressed"],
