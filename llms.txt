@@ -44,6 +44,17 @@ Load after Bootstrap 5 CSS:
 - **Browser UMD (standalone)**: `dist/js/theme-switcher/theme-switcher.min.js` (global `themeSwitcher`, auto-initializes)
 - **Types**: `types/bootstrap-extensions.d.ts`, `types/theme-switcher.d.ts`
 
+### Svelte 5 & Vite Plugin (Optional)
+
+Optional peer dependencies when using Svelte/Vite features: `svelte` (`^5`), `@winkintel/bootstrap-svelte` (`^2`), `@iconify/svelte` (`^5`), and `vite`.
+
+- **All Svelte components & types**: `import { Button, Container } from "@ngblaylock/bootstrap-extensions/svelte";`
+- **Per-component subpath imports (tree-shaken)**:
+  - `import Button from "@ngblaylock/bootstrap-extensions/svelte/Button.svelte";`
+  - `import Container from "@ngblaylock/bootstrap-extensions/svelte/Container.svelte";`
+- **Shared types**: `import type { BseBaseVariant, BseButtonVariant, BseMaxBreakpoint, BseButtonLoading } from "@ngblaylock/bootstrap-extensions/svelte/types";`
+- **Vite auto-import plugin**: `import { autoImportComponents } from "@ngblaylock/bootstrap-extensions/vite";`
+
 ---
 
 ## Extensions
@@ -174,3 +185,32 @@ Overlays a centered Bootstrap 5 spinner (`border` or `grow`) on any `.btn` while
 - Automatically inherits the button's `--bs-btn-color` across `.btn-*`, `.btn-outline-*`, `.btn-base-*`, and `.btn-contrast` in light/dark themes.
 - **CSS variables**: `--bse-btn-loading-text-opacity` (percentage, e.g. `20%` or `0%`), `--bse-btn-loading-spinner-size`, `--bse-btn-loading-spinner-border-width`, `--bse-btn-loading-spinner-speed`.
 - **Sass variables**: `$bse-prefix`, `$btn-loading-text-opacity` (`20%`), `$btn-loading-spinner-size` (`1em`), `$btn-loading-spinner-border-width` (`$spinner-border-width-sm`), `$btn-loading-spinner-speed` (`$spinner-animation-speed`).
+
+---
+
+## Svelte 5 Components & Vite Plugin
+
+### Auto-Import Vite Plugin (`@ngblaylock/bootstrap-extensions/vite`)
+
+Configures ambient global prefixes (`B.*` for `@winkintel/bootstrap-svelte`, `BE.*` for `@ngblaylock/bootstrap-extensions/svelte`, plus local components under `src/lib/components/global`), generates `src/auto-imports.d.ts`, rewrites `BE.*` to per-component subpath imports, widens `B.*` color props (`WidenColorVariants<T>`) for BSE/custom themes, and injects compile-time `defaults` before `{...spread}` attributes while merging `class`:
+
+```ts
+// vite.config.ts
+import { autoImportComponents } from "@ngblaylock/bootstrap-extensions/vite";
+
+autoImportComponents({
+  defaults: {
+    "B.Badge": { isPill: true },
+    "B.Card.Root": { class: "shadow-sm" },
+    "BE.Button": { colorVariant: "secondary" },
+  },
+});
+```
+
+- **Options**: `bootstrapPrefix` (`"B" | false`), `extensionsPrefix` (`"BE" | false`), `globalDir` (`"src/lib/components/global" | false`), `globalImportPrefix` (`"$lib/components/global"`), `dts` (`"src/auto-imports.d.ts" | false`), `defaults`.
+
+### Extended Wrappers
+
+- **`Button` (`BE.Button`, `Button.svelte`)**: Wraps `@winkintel/bootstrap-svelte`'s `Button` with widened `colorVariant` (`BseButtonVariant`), `@iconify/svelte` icons via `icon` (`.btn-icon` when icon-only) or `iconLeft` / `iconRight` (`.btn-inner-icon`), and `loading?: boolean | "border" | "grow"` (sets `data-bse-loading`, `disabled`, and `aria-busy="true"`).
+- **`Container` (`BE.Container`, `Container.svelte`)**: Wraps `@winkintel/bootstrap-svelte`'s `Container` and adds `max?: BseMaxBreakpoint` (`"sm" | "md" | "lg" | "xl" | "xxl" | (string & {})`) mapping to `.container-max-<bp>`.
+- **Widened Types (`./svelte/types`)**: `BseBaseScale`, `BsColorVariant`, `BseBaseVariant`, `BseButtonVariant`, `BseMaxBreakpoint`, `BseButtonLoading`.

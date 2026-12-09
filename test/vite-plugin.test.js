@@ -72,6 +72,16 @@ test("scans @winkintel/bootstrap-svelte, mock dist/svelte subpaths, and nested g
     "@winkintel/bootstrap-svelte",
   );
 
+  const realExtensions = scanBseComponents(repoRoot);
+  assert.equal(
+    realExtensions.get("Button")?.from,
+    "@ngblaylock/bootstrap-extensions/svelte/Button.svelte",
+  );
+  assert.equal(
+    realExtensions.get("Container")?.from,
+    "@ngblaylock/bootstrap-extensions/svelte/Container.svelte",
+  );
+
   const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "bse-scan-test-"));
   try {
     // Mock dist/svelte with folder component, namespace export, and flat .svelte component
@@ -323,7 +333,10 @@ test("injects compile-time defaults before spread with explicit overrides and cl
 });
 
 test("generated auto-imports.d.ts widens B.* color variants and validates via TypeScript compiler", () => {
-  const components = createMockComponents();
+  const components = {
+    ...createMockComponents(),
+    extensions: scanBseComponents(repoRoot),
+  };
   const options = resolveOptions();
   const dtsContent = generateDeclarationContent(components, options);
 
@@ -331,6 +344,7 @@ test("generated auto-imports.d.ts widens B.* color variants and validates via Ty
   assert.match(dtsContent, /readonly Button: WidenColorVariants</);
   assert.match(dtsContent, /readonly Card: WidenColorVariants</);
   assert.match(dtsContent, /const BE: \{/);
+  assert.match(dtsContent, /readonly Container: typeof import\('@ngblaylock\/bootstrap-extensions\/svelte\/Container\.svelte'\)\.default;/);
   assert.match(dtsContent, /const AdminCard:/);
 
   const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "bse-dts-check-"));
@@ -378,13 +392,22 @@ type CardRootProps = ComponentProps<typeof B.Card.Root>;
 const cardProps: CardRootProps = { class: 'shadow-sm' };
 void cardProps;
 
-// Typed defaults config accepts widened B.* props and multiple compound components
+// Real BE.Button and BE.Container types
+BE.Button(internals, { colorVariant: 'base-4', icon: 'mdi:check' });
+BE.Button(internals, { iconLeft: 'mdi:content-save', loading: true });
+BE.Button(internals, { iconRight: 'mdi:arrow-right', loading: 'grow', href: '/about' });
+BE.Button(internals, { type: 'submit', value: 'Go', colorVariant: 'outline-base-i1' });
+BE.Container(internals, { max: 'md', isFluid: true, breakpoint: 'lg', elementType: 'main' });
+
+// Typed defaults config accepts widened B.* and BE.* props across compound components
 autoImportComponents({
   defaults: {
     'B.Badge': { isPill: true, colorVariant: 'base-3' },
     'B.Button': { size: 'sm', colorVariant: 'contrast' },
     'B.Card.Root': { class: 'shadow-sm' },
     'B.ListGroup.Item': { colorVariant: 'base-i2', isActive: true },
+    'BE.Button': { colorVariant: 'secondary', loading: 'grow' },
+    'BE.Container': { max: 'lg' },
   },
 });
 `,
@@ -395,8 +418,10 @@ autoImportComponents({
       invalidCheckFile,
       `import type { ComponentInternals } from 'svelte';
 declare const internals: ComponentInternals;
-// Invalid size literal should STILL fail TS check
+// Invalid size/loading/elementType literals should STILL fail TS check
 B.Button(internals, { size: 'invalid-size' });
+BE.Button(internals, { loading: 'invalid' as unknown as 'invalid' });
+BE.Container(internals, { elementType: 'table' });
 `,
       "utf8",
     );
@@ -429,9 +454,10 @@ B.Button(internals, { size: 'invalid-size' });
       invalidProgram,
       invalidProgram.getSourceFile(invalidCheckFile),
     );
-    assert.ok(
-      invalidDiags.length > 0,
-      "expected TypeScript error for invalid B.Button size prop",
+    assert.equal(
+      invalidDiags.length,
+      3,
+      "expected 3 TypeScript errors for invalid B.Button/BE.Button/BE.Container props",
     );
   } finally {
     fs.rmSync(tmpDir, { recursive: true, force: true });

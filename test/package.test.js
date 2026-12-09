@@ -20,6 +20,8 @@ test("package exports resolve expected ESM, CJS, SCSS, CSS, and metadata subpath
     "@ngblaylock/bootstrap-extensions/theme-switcher",
     "@ngblaylock/bootstrap-extensions/svelte",
     "@ngblaylock/bootstrap-extensions/svelte/types",
+    "@ngblaylock/bootstrap-extensions/svelte/Button.svelte",
+    "@ngblaylock/bootstrap-extensions/svelte/Container.svelte",
     "@ngblaylock/bootstrap-extensions/vite",
     "@ngblaylock/bootstrap-extensions/scss",
     "@ngblaylock/bootstrap-extensions/scss/_icon-buttons",
@@ -51,6 +53,8 @@ test("package exports resolve expected ESM, CJS, SCSS, CSS, and metadata subpath
   for (const dtsPath of [
     "../dist/svelte/index.d.ts",
     "../dist/svelte/types.d.ts",
+    "../dist/svelte/Button.svelte.d.ts",
+    "../dist/svelte/Container.svelte.d.ts",
     "../dist/vite/index.d.ts",
   ]) {
     assert.ok(
