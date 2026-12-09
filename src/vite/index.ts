@@ -1,17 +1,90 @@
+import path from "node:path";
 import type { Plugin } from "vite";
+import { writeDeclarationFile } from "./dts.js";
+import { resolveOptions, scanAllComponents } from "./scan.js";
+import { transformSvelteCode } from "./transform.js";
+import type {
+  AutoImportComponentsOptions,
+  ResolvedAutoImportOptions,
+  ScannedComponents,
+} from "./types.js";
 
-export interface AutoImportComponentsOptions {
-  /** Global default props keyed by component name (e.g., `'B.Badge'`, `'BE.Button'`). */
-  defaults?: Record<string, Record<string, unknown>>;
-}
+export type {
+  AutoImportComponentsOptions,
+  ComponentDefaults,
+  ComponentSource,
+  ResolvedAutoImportOptions,
+  ScannedComponents,
+  TypedComponentDefaults,
+} from "./types.js";
+
+export { generateDeclarationContent, writeDeclarationFile } from "./dts.js";
+export {
+  resolveOptions,
+  scanAllComponents,
+  scanBootstrapComponents,
+  scanBseComponents,
+  scanGlobalComponents,
+  toPascalCase,
+} from "./scan.js";
+export { isAlreadyDeclaredOrImported, transformSvelteCode } from "./transform.js";
 
 /**
- * Vite plugin for auto-importing Bootstrap Svelte (`B.*`) and Bootstrap Extensions (`BE.*`) components.
+ * Vite plugin for auto-importing `@winkintel/bootstrap-svelte` (`B.*`),
+ * `@ngblaylock/bootstrap-extensions/svelte` (`BE.*` via per-component subpaths),
+ * and local global Svelte components, with widened color variant types and
+ * compile-time default prop injection.
  */
 export function autoImportComponents(
-  _options: AutoImportComponentsOptions = {},
+  options: AutoImportComponentsOptions = {},
 ): Plugin {
+  const resolved: ResolvedAutoImportOptions = resolveOptions(options);
+  let projectRoot = process.cwd();
+  let components: ScannedComponents = {
+    bootstrap: new Map(),
+    extensions: new Map(),
+    globals: new Map(),
+  };
+
   return {
     name: "bse-auto-import-components",
+    enforce: "pre",
+
+    configResolved(config) {
+      projectRoot = config.root;
+      components = scanAllComponents(projectRoot, resolved);
+      writeDeclarationFile(projectRoot, components, resolved);
+    },
+
+    configureServer(server) {
+      if (resolved.globalDir === false) return;
+      const globalDirPath = path.normalize(
+        path.resolve(projectRoot, resolved.globalDir),
+      );
+
+      const refreshOnGlobalChange = (file: string) => {
+        const normalized = path.normalize(file);
+        if (
+          (normalized.startsWith(globalDirPath + path.sep) ||
+            normalized === globalDirPath) &&
+          normalized.endsWith(".svelte")
+        ) {
+          components = scanAllComponents(projectRoot, resolved);
+          writeDeclarationFile(projectRoot, components, resolved);
+        }
+      };
+
+      server.watcher.on("add", refreshOnGlobalChange);
+      server.watcher.on("unlink", refreshOnGlobalChange);
+    },
+
+    transform(code, id) {
+      const cleanId = id.split("?")[0];
+      if (!cleanId.endsWith(".svelte") || cleanId.includes("node_modules")) {
+        return;
+      }
+
+      return transformSvelteCode(code, cleanId, components, resolved);
+    },
   };
 }
