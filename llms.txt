@@ -46,16 +46,18 @@ Load after Bootstrap 5 CSS:
 
 ### Svelte 5 & Vite Plugin (Optional)
 
-Optional peer dependencies when using Svelte/Vite features: `svelte` (`^5`), `@winkintel/bootstrap-svelte` (`^2`), `@iconify/svelte` (`^5`), and `vite`.
+Optional peer dependencies when using Svelte/Vite features: `svelte` (`^5`), `@winkintel/bootstrap-svelte` (`^2`), `@iconify/svelte` (`^5`), `shiki` (`^3 || ^4`, optional for `Debug`), and `vite`.
 
-- **All Svelte components & types**: `import { Button, Container, ThemeSwitch, DevToolbar, DevNote, DevMqHelper } from "@ngblaylock/bootstrap-extensions/svelte";`
+- **All Svelte components & types**: `import { Button, Container, Debug, Toaster, toast$, toasts$, ThemeSwitch, DevToolbar, DevNote, DevMqHelper } from "@ngblaylock/bootstrap-extensions/svelte";`
 - **Per-component subpath imports (tree-shaken)**:
   - `import Button from "@ngblaylock/bootstrap-extensions/svelte/Button.svelte";`
   - `import Container from "@ngblaylock/bootstrap-extensions/svelte/Container.svelte";`
+  - `import Debug from "@ngblaylock/bootstrap-extensions/svelte/Debug.svelte";`
   - `import ThemeSwitch from "@ngblaylock/bootstrap-extensions/svelte/ThemeSwitch.svelte";`
   - `import DevToolbar from "@ngblaylock/bootstrap-extensions/svelte/DevToolbar.svelte";`
   - `import DevNote from "@ngblaylock/bootstrap-extensions/svelte/DevNote.svelte";`
   - `import DevMqHelper from "@ngblaylock/bootstrap-extensions/svelte/DevMqHelper.svelte";`
+  - `import { Toaster, toast$, toasts$ } from "@ngblaylock/bootstrap-extensions/svelte/Toaster";`
 - **Shared types**: `import type { BseBaseVariant, BseButtonVariant, BseMaxBreakpoint, BseButtonLoading } from "@ngblaylock/bootstrap-extensions/svelte/types";`
 - **Vite auto-import plugin**: `import { autoImportComponents } from "@ngblaylock/bootstrap-extensions/vite";`
 
@@ -225,3 +227,8 @@ autoImportComponents({
 - **`Button` (`BE.Button`, `Button.svelte`)**: Wraps `@winkintel/bootstrap-svelte`'s `Button` with widened `colorVariant` (`BseButtonVariant`), `@iconify/svelte` icons via `icon` (`.btn-icon` when icon-only) or `iconLeft` / `iconRight` (`.btn-inner-icon`), and `loading?: boolean | "border" | "grow"` (sets `data-bse-loading`, `disabled`, and `aria-busy="true"`).
 - **`Container` (`BE.Container`, `Container.svelte`)**: Wraps `@winkintel/bootstrap-svelte`'s `Container` and adds `maxBreakpoint?: BseMaxBreakpoint` (`"sm" | "md" | "lg" | "xl" | "xxl" | (string & {})`) mapping to `.container-max-<bp>`.
 - **Widened Types (`./svelte/types`)**: `BseBaseScale`, `BsColorVariant`, `BseBaseVariant`, `BseButtonVariant`, `BseMaxBreakpoint`, `BseButtonLoading`.
+
+### App Utilities
+
+- **`Debug` (`BE.Debug`, `Debug.svelte`)**: Monospace Bootstrap card displaying `title` (default `"Debug"`), a `typeof`/`array(len)`/`null` badge, and a scrollable (`maxHeight`, default `"300px"`) JSON preview highlighted with **Shiki** (`shikiTheme` and `darkShikiTheme`, defaulting to dual `"github-light"` / `"github-dark"` synced with `[data-bs-theme="dark"]`), handling `undefined`, `BigInt`, functions, symbols, and circular references and controlled by `isShown` (defaults to `import.meta.env.DEV`).
+- **`Toaster` + `toast$` (`BE.Toaster`, `./svelte/Toaster`)**: Svelte 5 runes reactive toast queue (`toasts$`) + helper API (`toast$.success()`, `.warning()`, `.danger()`, `.info()`, `.show(variant, message, options?)`, `.dismiss(id)`, `.clear()`) paired with a `<Toast.Container>` wrapper over `@winkintel/bootstrap-svelte`.

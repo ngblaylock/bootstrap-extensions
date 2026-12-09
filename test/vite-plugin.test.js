@@ -97,6 +97,15 @@ test("scans @winkintel/bootstrap-svelte, mock dist/svelte subpaths, and nested g
     realExtensions.get("DevMqHelper")?.from,
     "@ngblaylock/bootstrap-extensions/svelte/DevMqHelper.svelte",
   );
+  assert.equal(
+    realExtensions.get("Debug")?.from,
+    "@ngblaylock/bootstrap-extensions/svelte/Debug.svelte",
+  );
+  assert.equal(
+    realExtensions.get("Toaster")?.from,
+    "@ngblaylock/bootstrap-extensions/svelte/Toaster",
+  );
+  assert.equal(realExtensions.get("Toaster")?.importKind, "named");
 
   const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "bse-scan-test-"));
   try {
@@ -388,6 +397,7 @@ test("generated auto-imports.d.ts widens B.* color variants and validates via Ty
       validCheckFile,
       `import type { ComponentInternals, ComponentProps } from 'svelte';
 import { autoImportComponents } from '@ngblaylock/bootstrap-extensions/vite';
+import { toast$, toasts$ } from '@ngblaylock/bootstrap-extensions/svelte/Toaster';
 
 declare const internals: ComponentInternals;
 
@@ -427,6 +437,23 @@ BE.DevToolbar(internals, {
   links: [{ label: 'Repo', href: 'https://github.com', icon: 'mdi:github' }],
 });
 
+// Shared app utilities (Debug & Toaster / toast$)
+BE.Debug(internals, {
+  data: { hello: 'world' },
+  title: 'Payload',
+  maxHeight: '240px',
+  shikiTheme: 'github-light',
+  darkShikiTheme: 'material-theme',
+  isShown: true,
+});
+BE.Toaster(internals, { placement: 'top-end', isFixed: true });
+const id = toast$.success('Saved', { title: 'Done', delay: 3000, isDismissible: true });
+toast$.danger('Failed', { doAutohide: false });
+toast$.show('base-4', 'Custom variant');
+toast$.dismiss(id);
+toast$.clear();
+void toasts$;
+
 // Typed defaults config accepts widened B.* and BE.* props across compound components
 autoImportComponents({
   defaults: {
@@ -438,6 +465,8 @@ autoImportComponents({
     'BE.Container': { maxBreakpoint: 'lg' },
     'BE.ThemeSwitch': { colorScheme: 'light', order: ['light', 'dark'] },
     'BE.DevToolbar': { isCollapsible: false, hasMqHelper: false },
+    'BE.Debug': { maxHeight: '400px', shikiTheme: 'github-light', darkShikiTheme: 'material-theme', isShown: false },
+    'BE.Toaster': { placement: 'bottom-start' },
   },
 });
 `,
