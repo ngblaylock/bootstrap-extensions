@@ -22,6 +22,10 @@ test("package exports resolve expected ESM, CJS, SCSS, CSS, and metadata subpath
     "@ngblaylock/bootstrap-extensions/svelte/types",
     "@ngblaylock/bootstrap-extensions/svelte/Button.svelte",
     "@ngblaylock/bootstrap-extensions/svelte/Container.svelte",
+    "@ngblaylock/bootstrap-extensions/svelte/DevMqHelper.svelte",
+    "@ngblaylock/bootstrap-extensions/svelte/DevNote.svelte",
+    "@ngblaylock/bootstrap-extensions/svelte/DevToolbar.svelte",
+    "@ngblaylock/bootstrap-extensions/svelte/ThemeSwitch.svelte",
     "@ngblaylock/bootstrap-extensions/vite",
     "@ngblaylock/bootstrap-extensions/scss",
     "@ngblaylock/bootstrap-extensions/scss/_icon-buttons",
@@ -55,6 +59,10 @@ test("package exports resolve expected ESM, CJS, SCSS, CSS, and metadata subpath
     "../dist/svelte/types.d.ts",
     "../dist/svelte/Button.svelte.d.ts",
     "../dist/svelte/Container.svelte.d.ts",
+    "../dist/svelte/DevMqHelper.svelte.d.ts",
+    "../dist/svelte/DevNote.svelte.d.ts",
+    "../dist/svelte/DevToolbar.svelte.d.ts",
+    "../dist/svelte/ThemeSwitch.svelte.d.ts",
     "../dist/vite/index.d.ts",
   ]) {
     assert.ok(

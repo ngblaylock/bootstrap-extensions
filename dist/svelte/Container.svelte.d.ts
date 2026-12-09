@@ -1,9 +1,9 @@
-import type { ContainerRootProps } from "@winkintel/bootstrap-svelte";
+import { type ContainerRootProps } from "@winkintel/bootstrap-svelte";
 import type { BseMaxBreakpoint } from "./types.js";
-export type BseContainerProps = ContainerRootProps & {
+type Props = ContainerRootProps & {
     /** Caps container max-width at the given breakpoint (`container-max-<bp>`). */
-    max?: BseMaxBreakpoint;
+    maxBreakpoint?: BseMaxBreakpoint;
 };
-declare const Container: import("svelte").Component<BseContainerProps, {}, "elementRef">;
+declare const Container: import("svelte").Component<Props, {}, "elementRef">;
 type Container = ReturnType<typeof Container>;
 export default Container;

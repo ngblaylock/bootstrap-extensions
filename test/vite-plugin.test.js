@@ -81,6 +81,22 @@ test("scans @winkintel/bootstrap-svelte, mock dist/svelte subpaths, and nested g
     realExtensions.get("Container")?.from,
     "@ngblaylock/bootstrap-extensions/svelte/Container.svelte",
   );
+  assert.equal(
+    realExtensions.get("ThemeSwitch")?.from,
+    "@ngblaylock/bootstrap-extensions/svelte/ThemeSwitch.svelte",
+  );
+  assert.equal(
+    realExtensions.get("DevToolbar")?.from,
+    "@ngblaylock/bootstrap-extensions/svelte/DevToolbar.svelte",
+  );
+  assert.equal(
+    realExtensions.get("DevNote")?.from,
+    "@ngblaylock/bootstrap-extensions/svelte/DevNote.svelte",
+  );
+  assert.equal(
+    realExtensions.get("DevMqHelper")?.from,
+    "@ngblaylock/bootstrap-extensions/svelte/DevMqHelper.svelte",
+  );
 
   const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "bse-scan-test-"));
   try {
@@ -397,7 +413,19 @@ BE.Button(internals, { colorVariant: 'base-4', icon: 'mdi:check' });
 BE.Button(internals, { iconLeft: 'mdi:content-save', loading: true });
 BE.Button(internals, { iconRight: 'mdi:arrow-right', loading: 'grow', href: '/about' });
 BE.Button(internals, { type: 'submit', value: 'Go', colorVariant: 'outline-base-i1' });
-BE.Container(internals, { max: 'md', isFluid: true, breakpoint: 'lg', elementType: 'main' });
+BE.Container(internals, { maxBreakpoint: 'md', isFluid: true, breakpoint: 'lg', elementType: 'main' });
+
+// Real core BSE components (ThemeSwitch, DevToolbar, DevNote, DevMqHelper)
+BE.ThemeSwitch(internals, { order: ['dark', 'light'], colorScheme: 'light' });
+BE.ThemeSwitch(internals, { colorScheme: 'auto' });
+BE.DevNote(internals, { title: 'TODO', icon: 'mdi:tools', isShown: false });
+BE.DevMqHelper(internals, { isShown: true });
+BE.DevToolbar(internals, {
+  title: 'Dev',
+  isCollapsible: true,
+  hasMqHelper: true,
+  links: [{ label: 'Repo', href: 'https://github.com', icon: 'mdi:github' }],
+});
 
 // Typed defaults config accepts widened B.* and BE.* props across compound components
 autoImportComponents({
@@ -407,7 +435,9 @@ autoImportComponents({
     'B.Card.Root': { class: 'shadow-sm' },
     'B.ListGroup.Item': { colorVariant: 'base-i2', isActive: true },
     'BE.Button': { colorVariant: 'secondary', loading: 'grow' },
-    'BE.Container': { max: 'lg' },
+    'BE.Container': { maxBreakpoint: 'lg' },
+    'BE.ThemeSwitch': { colorScheme: 'light', order: ['light', 'dark'] },
+    'BE.DevToolbar': { isCollapsible: false, hasMqHelper: false },
   },
 });
 `,

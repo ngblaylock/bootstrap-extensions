@@ -1,25 +1,27 @@
-<script lang="ts" module>
-  import type { ContainerRootProps } from "@winkintel/bootstrap-svelte";
+<script lang="ts">
+  import {
+    Container as BsContainer,
+    type ContainerRootProps,
+  } from "@winkintel/bootstrap-svelte";
   import type { BseMaxBreakpoint } from "./types.js";
 
-  export type BseContainerProps = ContainerRootProps & {
+  type Props = ContainerRootProps & {
     /** Caps container max-width at the given breakpoint (`container-max-<bp>`). */
-    max?: BseMaxBreakpoint;
+    maxBreakpoint?: BseMaxBreakpoint;
   };
-</script>
-
-<script lang="ts">
-  import { Container as BsContainer } from "@winkintel/bootstrap-svelte";
 
   let {
     children,
     class: className,
     elementRef = $bindable(null),
-    max,
+    maxBreakpoint,
     ...restOfProps
-  }: BseContainerProps = $props();
+  }: Props = $props();
 
-  let mergedClass = $derived([max && `container-max-${max}`, className]);
+  let mergedClass = $derived([
+    maxBreakpoint && `container-max-${maxBreakpoint}`,
+    className,
+  ]);
 </script>
 
 <BsContainer bind:elementRef class={mergedClass} {...restOfProps}>

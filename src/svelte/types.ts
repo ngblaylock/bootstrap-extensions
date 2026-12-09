@@ -1,3 +1,5 @@
+import type { IconifyIcon } from "@iconify/svelte";
+
 export type BseBaseScale =
   | "base-1"
   | "base-2"
@@ -37,3 +39,14 @@ export type BseButtonVariant =
 export type BseMaxBreakpoint = "sm" | "md" | "lg" | "xl" | "xxl" | (string & {});
 
 export type BseButtonLoading = boolean | "border" | "grow";
+
+export type BseIcon = string | IconifyIcon;
+
+export interface DevToolbarLink {
+  label: string;
+  href: string;
+  icon?: BseIcon;
+  target?: string;
+  rel?: string;
+  colorVariant?: BseButtonVariant;
+}

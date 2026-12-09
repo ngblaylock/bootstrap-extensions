@@ -48,10 +48,14 @@ Load after Bootstrap 5 CSS:
 
 Optional peer dependencies when using Svelte/Vite features: `svelte` (`^5`), `@winkintel/bootstrap-svelte` (`^2`), `@iconify/svelte` (`^5`), and `vite`.
 
-- **All Svelte components & types**: `import { Button, Container } from "@ngblaylock/bootstrap-extensions/svelte";`
+- **All Svelte components & types**: `import { Button, Container, ThemeSwitch, DevToolbar, DevNote, DevMqHelper } from "@ngblaylock/bootstrap-extensions/svelte";`
 - **Per-component subpath imports (tree-shaken)**:
   - `import Button from "@ngblaylock/bootstrap-extensions/svelte/Button.svelte";`
   - `import Container from "@ngblaylock/bootstrap-extensions/svelte/Container.svelte";`
+  - `import ThemeSwitch from "@ngblaylock/bootstrap-extensions/svelte/ThemeSwitch.svelte";`
+  - `import DevToolbar from "@ngblaylock/bootstrap-extensions/svelte/DevToolbar.svelte";`
+  - `import DevNote from "@ngblaylock/bootstrap-extensions/svelte/DevNote.svelte";`
+  - `import DevMqHelper from "@ngblaylock/bootstrap-extensions/svelte/DevMqHelper.svelte";`
 - **Shared types**: `import type { BseBaseVariant, BseButtonVariant, BseMaxBreakpoint, BseButtonLoading } from "@ngblaylock/bootstrap-extensions/svelte/types";`
 - **Vite auto-import plugin**: `import { autoImportComponents } from "@ngblaylock/bootstrap-extensions/vite";`
 
@@ -209,8 +213,15 @@ autoImportComponents({
 
 - **Options**: `bootstrapPrefix` (`"B" | false`), `extensionsPrefix` (`"BE" | false`), `globalDir` (`"src/lib/components/global" | false`), `globalImportPrefix` (`"$lib/components/global"`), `dts` (`"src/auto-imports.d.ts" | false`), `defaults`.
 
+### Core BSE Components
+
+- **`ThemeSwitch` (`BE.ThemeSwitch`, `ThemeSwitch.svelte`)**: Renders `<input type="checkbox" class="theme-switch" />`, calls `themeSwitcher.initTheme()` safely inside `onMount()`, and accepts `order` (`string | (string | null)[]`) and `colorScheme` (`"auto" | "light" | "dark"`, default `"auto"`).
+- **`DevToolbar` (`BE.DevToolbar`, `DevToolbar.svelte`)**: Collapsible `.dev-toolbar-collapse-container` bar controlled by `isShown` (defaults to `import.meta.env.DEV`). Sets `--dev-toolbar-offset` (default `"16px"`), optionally includes `<DevMqHelper />` (`hasMqHelper`, default `true`), and accepts `title` (string or Snippet), `links` (`DevToolbarLink[]`), `isCollapsible`, `isSticky`, `zIndex`, and `children`.
+- **`DevNote` (`BE.DevNote`, `DevNote.svelte`)**: Renders `.dev-note` with `title` (`--bse-dev-note-title`), `@iconify/svelte` header `icon` (default `"mdi:tools"`, or `false`), and `isShown` (defaults to `import.meta.env.DEV`).
+- **`DevMqHelper` (`BE.DevMqHelper`, `DevMqHelper.svelte`)**: Renders `.dev-mq-helper` floating breakpoint pill, controlled by `isShown` (defaults to `import.meta.env.DEV`).
+
 ### Extended Wrappers
 
 - **`Button` (`BE.Button`, `Button.svelte`)**: Wraps `@winkintel/bootstrap-svelte`'s `Button` with widened `colorVariant` (`BseButtonVariant`), `@iconify/svelte` icons via `icon` (`.btn-icon` when icon-only) or `iconLeft` / `iconRight` (`.btn-inner-icon`), and `loading?: boolean | "border" | "grow"` (sets `data-bse-loading`, `disabled`, and `aria-busy="true"`).
-- **`Container` (`BE.Container`, `Container.svelte`)**: Wraps `@winkintel/bootstrap-svelte`'s `Container` and adds `max?: BseMaxBreakpoint` (`"sm" | "md" | "lg" | "xl" | "xxl" | (string & {})`) mapping to `.container-max-<bp>`.
+- **`Container` (`BE.Container`, `Container.svelte`)**: Wraps `@winkintel/bootstrap-svelte`'s `Container` and adds `maxBreakpoint?: BseMaxBreakpoint` (`"sm" | "md" | "lg" | "xl" | "xxl" | (string & {})`) mapping to `.container-max-<bp>`.
 - **Widened Types (`./svelte/types`)**: `BseBaseScale`, `BsColorVariant`, `BseBaseVariant`, `BseButtonVariant`, `BseMaxBreakpoint`, `BseButtonLoading`.

@@ -55,8 +55,9 @@ Project reference for AI agents working on `@ngblaylock/bootstrap-extensions` �
   3. Add standalone CJS, ESM, and UMD bundles in [`rollup.config.js`](rollup.config.js) and a subpath entry in [`package.json`](package.json) `"exports"` if it should also be loadable individually.
   4. Document its API in `11ty-site/` and [`llms.txt`](llms.txt).
 - **Svelte Components (`src/svelte/`)**:
-  - Keep single-file components lean as a single `src/svelte/<Name>.svelte` file (exporting prop types in `<script lang="ts" module>`); only use a subfolder with `index.ts` when a component needs sibling files (e.g., a store or subcomponents).
-  - Never import `$app/env` or `$app/environment` (breaks SvelteKit 2/3 & plain Vite cross-compatibility) — use `import.meta.env.DEV` with explicit override props (`show`/`showInProd`).
+  - Keep single-file components lean as a single `src/svelte/<Name>.svelte` file with a single `<script lang="ts">` block (and put shared exported types in `src/svelte/types.ts`); only use a subfolder with `index.ts` when a component needs sibling files (e.g., a store or subcomponents).
+  - Never import `$app/env` or `$app/environment` (breaks SvelteKit 2/3 & plain Vite cross-compatibility) — use `import.meta.env.DEV` with an explicit `isShown` override prop.
+  - Align prop names with `@winkintel/bootstrap-svelte` conventions (`is*`/`has*` for non-HTML booleans like `isShown`, `isCollapsible`, `isSticky`, `hasMqHelper`; `colorVariant` for Bootstrap palettes vs. `colorScheme` for `'light' | 'dark'`; `*Breakpoint` for breakpoints; `elementRef = $bindable(null)`).
 - **Documentation Site (`11ty-site/`)**:
   - Pages in `11ty-site/` automatically inherit `layout: bootstrap-5` and `tags: extension` from [`11ty-site/11ty-site.json`](11ty-site/11ty-site.json) and appear alphabetically in the sidebar nav (`sortByTitle`). Set `eleventyExcludeFromCollections: true` for non-extension pages (like `index.md`).
   - The docs site includes a **CSS Type** toggle (Default Bootstrap CDN + `bootstrap-extensions.min.css` vs. Custom Sass via `11ty-site/_scss/site.scss`) and a light/dark **Theme Switch** (`data-bse-theme-switch`). Visual changes should work in both CSS modes and both themes.

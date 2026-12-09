@@ -18,7 +18,7 @@ TypeScript is not fully ignored. Running `npm run types:js` (`tsc -p tsconfig.js
 
 ### Svelte 5 & Vite Plugin
 
-- **Svelte Components (`src/svelte/`)**: Keep single-file components lean as a single `src/svelte/<Name>.svelte` file (exporting prop types inside `<script lang="ts" module>`); only use a subfolder with `index.ts` when a component needs sibling files (such as stores or subcomponents). Re-export components and types in `src/svelte/index.ts`.
+- **Svelte Components (`src/svelte/`)**: Keep single-file components lean as a single `src/svelte/<Name>.svelte` file with a single `<script lang="ts">` block (put shared exported types in `src/svelte/types.ts`); only use a subfolder with `index.ts` when a component needs sibling files (such as stores or subcomponents). Re-export components and types in `src/svelte/index.ts`.
   - Run `npm run svelte:build` or `npm run svelte:watch` (`@sveltejs/package` + `vite.config.ts` + `tsconfig.svelte.json`) to emit JS and `.d.ts` files into `dist/svelte/`.
   - **SvelteKit 2/3 & Vite cross-compatibility**: Never import `$app/env` or `$app/environment` inside `src/svelte/`; use `import.meta.env.DEV` with explicit override props instead.
 - **Vite Plugin (`src/vite/`)**: Compiles via `npm run vite:build` (`tsc -p tsconfig.vite.json`) into `dist/vite/`.

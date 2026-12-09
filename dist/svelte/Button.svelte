@@ -1,16 +1,20 @@
-<script lang="ts" module>
-  import type { IconifyIcon } from "@iconify/svelte";
-  import type {
-    ButtonAsAnchorElement,
-    ButtonAsButtonElement,
-    ButtonAsInputElement,
-    ButtonSize,
+<script lang="ts">
+  import Icon from "@iconify/svelte";
+  import {
+    Button as BsButton,
+    type ButtonAsAnchorElement,
+    type ButtonAsButtonElement,
+    type ButtonAsInputElement,
+    type ButtonColorVariant,
+    type ButtonSize,
   } from "@winkintel/bootstrap-svelte";
-  import type { BseButtonLoading, BseButtonVariant } from "./types.js";
+  import type {
+    BseButtonLoading,
+    BseButtonVariant,
+    BseIcon,
+  } from "./types.js";
 
-  export type BseIcon = string | IconifyIcon;
-
-  export type BseButtonProps = (
+  type Props = (
     | ButtonAsAnchorElement
     | ButtonAsButtonElement
     | ButtonAsInputElement
@@ -28,14 +32,6 @@
     /** Loading overlay state via `data-bse-loading` (`true` / `'border'` / `'grow'`). Automatically sets `disabled` and `aria-busy="true"`. */
     loading?: BseButtonLoading;
   };
-</script>
-
-<script lang="ts">
-  import Icon from "@iconify/svelte";
-  import {
-    Button as BsButton,
-    type ButtonColorVariant,
-  } from "@winkintel/bootstrap-svelte";
 
   let {
     "aria-busy": ariaBusy,
@@ -50,7 +46,7 @@
     loading = false,
     value = $bindable(undefined),
     ...restOfProps
-  }: BseButtonProps = $props();
+  }: Props = $props();
 
   let isLoading = $derived(Boolean(loading));
   let loadingAttr = $derived(
