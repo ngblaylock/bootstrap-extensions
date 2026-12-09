@@ -16,7 +16,7 @@ export function resolveOptions(options = {}) {
         globalDir: options.globalDir === false
             ? false
             : (options.globalDir ?? "src/lib/components/global"),
-        globalImportPrefix: (options.globalImportPrefix ?? "$lib/components/global").replace(/\/+$/, ""),
+        globalImportPrefix: (options.globalImportPrefix ?? "#lib/components/global").replace(/\/+$/, ""),
         dts: options.dts === false ? false : (options.dts ?? "src/auto-imports.d.ts"),
         defaults: options.defaults ?? {},
     };
@@ -169,7 +169,7 @@ export function scanBseComponents(projectRoot, overrideDistDir) {
  * Recursively scans local global components (default `src/lib/components/global`) for `.svelte` files.
  * Relative path segments are converted to PascalCase: e.g. `admin/card-item.svelte` -> `AdminCardItem`.
  */
-export function scanGlobalComponents(projectRoot, globalDir = "src/lib/components/global", globalImportPrefix = "$lib/components/global") {
+export function scanGlobalComponents(projectRoot, globalDir = "src/lib/components/global", globalImportPrefix = "#lib/components/global") {
     const globalMap = new Map();
     if (globalDir === false)
         return globalMap;

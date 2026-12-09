@@ -1,11 +1,14 @@
 import { type BundledTheme } from "shiki";
 import type { HTMLAttributes } from "svelte/elements";
+import type { BseIcon } from "./types.js";
 type ShikiTheme = BundledTheme | (string & {});
 type Props = Omit<HTMLAttributes<HTMLDivElement>, "title"> & {
     /** Value to inspect and format. */
     data: unknown;
     /** Header label shown in the top-left of the card. */
     title?: string;
+    /** Leading Iconify icon inside the header bar, or `false` to hide it. */
+    icon?: BseIcon | false;
     /** Whether the card is rendered. Defaults to `import.meta.env.DEV`. */
     isShown?: boolean;
     /** Maximum height of the scrollable preview area. */

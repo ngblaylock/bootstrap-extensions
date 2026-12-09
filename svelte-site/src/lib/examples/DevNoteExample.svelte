@@ -1,0 +1,13 @@
+<div class="vstack gap-2">
+  <BE.DevNote isShown>
+    Default dev note guarded by <code>import.meta.env.DEV</code> (forced visible here with <code>isShown</code>).
+  </BE.DevNote>
+
+  <BE.DevNote isShown title="API Todo" icon="mdi:alert-circle-outline">
+    Custom title and icon rendered in the dev note header.
+  </BE.DevNote>
+
+  <BE.DevNote isShown title="Plain Header" icon={false} class="mb-0">
+    Pass <code>icon=&#123;false&#125;</code> to omit the icon cleanly.
+  </BE.DevNote>
+</div>

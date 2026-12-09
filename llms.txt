@@ -1,7 +1,7 @@
 # @ngblaylock/bootstrap-extensions
 
-> SCSS, CSS, and JavaScript extensions for **Bootstrap 5** (`^5.3.3`).
-> Docs: https://ngblaylock.github.io/bootstrap-extensions/
+> SCSS, CSS, JavaScript, and optional Svelte 5 extensions for **Bootstrap 5** (`^5.3.3`).
+> Docs: https://ngblaylock.github.io/bootstrap-extensions/ (Vanilla) | https://ngblaylock.github.io/bootstrap-extensions/svelte/ (Svelte 5)
 
 This file is the usage reference for projects **consuming** `@ngblaylock/bootstrap-extensions`.
 
@@ -146,7 +146,8 @@ Accessible checkbox styled as a sun / moon / system icon toggle, synced with `<h
 
 - **Fixed-surface variants**: Add `.theme-switch-light` (light icons on dark backgrounds) or `.theme-switch-dark` (dark icons on light backgrounds) when placing the switch on a non-themed surface.
 - **CSS variables**: `--bse-theme-switch-size`, `--bse-theme-switch-bg-rgb`, `--bse-light-theme-icon`, `--bse-dark-theme-icon`, `--bse-system-theme-icon`.
-- **Sass variables**: `$bse-prefix`, `$theme-switch-size`, `$theme-switch-bg-opacity`, `$theme-switch-bg-hover-opacity`, `$theme-switch-bg-focus-opacity`, `$icon-color-light`, `$icon-color-dark`.
+- **Sass variables**: `$bse-prefix`, `$theme-switch-size`, `$theme-switch-size-sm`, `$theme-switch-size-lg`, `$theme-switch-bg-opacity`, `$theme-switch-bg-hover-opacity`, `$theme-switch-bg-focus-opacity`, `$icon-color-light`, `$icon-color-dark`.
+- **Size modifiers**: `.theme-switch-sm`, `.theme-switch-lg`.
 
 **JavaScript API (`themeSwitcher`)**:
 
@@ -161,7 +162,7 @@ Accessible checkbox styled as a sun / moon / system icon toggle, synced with `<h
 
 Styling-only helpers intended strictly for local/dev builds (your app must conditionally render them outside production):
 
-- **Dev Note**: `<div class="dev-note">...</div>` — red callout card; override header label via `style="--bse-dev-note-title: 'Custom Title'"`.
+- **Dev Note**: `<div class="dev-note">...</div>` — callout card with a `--bse-dev-secondary` header, `--bse-dev` border, and `--bs-body-bg` body; override header label via `style="--bse-dev-note-title: 'Custom Title'"`.
 - **Dev Toolbar**:
   - Static: `<div class="dev-toolbar"><div class="dev-toolbar-body">...</div></div>`
   - Hover/focus-expandable: wrap in `<div class="dev-toolbar-collapse-container"><div class="dev-toolbar-collapse">...</div></div>`
@@ -213,11 +214,11 @@ autoImportComponents({
 });
 ```
 
-- **Options**: `bootstrapPrefix` (`"B" | false`), `extensionsPrefix` (`"BE" | false`), `globalDir` (`"src/lib/components/global" | false`), `globalImportPrefix` (`"$lib/components/global"`), `dts` (`"src/auto-imports.d.ts" | false`), `defaults`.
+- **Options**: `bootstrapPrefix` (`"B" | false`), `extensionsPrefix` (`"BE" | false`), `globalDir` (`"src/lib/components/global" | false`), `globalImportPrefix` (`"#lib/components/global"`, or `"$lib/components/global"` for SvelteKit 2), `dts` (`"src/auto-imports.d.ts" | false`), `defaults`.
 
 ### Core BSE Components
 
-- **`ThemeSwitch` (`BE.ThemeSwitch`, `ThemeSwitch.svelte`)**: Renders `<input type="checkbox" class="theme-switch" />`, calls `themeSwitcher.initTheme()` safely inside `onMount()`, and accepts `order` (`string | (string | null)[]`) and `colorScheme` (`"auto" | "light" | "dark"`, default `"auto"`).
+- **`ThemeSwitch` (`BE.ThemeSwitch`, `ThemeSwitch.svelte`)**: Renders `<input type="checkbox" class="theme-switch" />` by default, calls `themeSwitcher.initTheme()` safely inside `onMount()`, and accepts `order` (`string | (string | null)[]`), `colorScheme` (`"auto" | "light" | "dark"`, default `"auto"`), and `size` (`"sm" | "lg" | ""`). Optionally pass `icons` (`{ light?, dark?, system? }`, plus `colorVariant`) for a one-line `BE.Button` switcher, or a `children` snippet receiving `{ theme, resolvedTheme, toggle }`.
 - **`DevToolbar` (`BE.DevToolbar`, `DevToolbar.svelte`)**: Collapsible `.dev-toolbar-collapse-container` bar controlled by `isShown` (defaults to `import.meta.env.DEV`). Sets `--dev-toolbar-offset` (default `"16px"`), optionally includes `<DevMqHelper />` (`hasMqHelper`, default `true`), and accepts `title` (string or Snippet), `links` (`DevToolbarLink[]`), `isCollapsible`, `isSticky`, `zIndex`, and `children`.
 - **`DevNote` (`BE.DevNote`, `DevNote.svelte`)**: Renders `.dev-note` with `title` (`--bse-dev-note-title`), `@iconify/svelte` header `icon` (default `"mdi:tools"`, or `false`), and `isShown` (defaults to `import.meta.env.DEV`).
 - **`DevMqHelper` (`BE.DevMqHelper`, `DevMqHelper.svelte`)**: Renders `.dev-mq-helper` floating breakpoint pill, controlled by `isShown` (defaults to `import.meta.env.DEV`).
@@ -226,9 +227,9 @@ autoImportComponents({
 
 - **`Button` (`BE.Button`, `Button.svelte`)**: Wraps `@winkintel/bootstrap-svelte`'s `Button` with widened `colorVariant` (`BseButtonVariant`), `@iconify/svelte` icons via `icon` (`.btn-icon` when icon-only) or `iconLeft` / `iconRight` (`.btn-inner-icon`), and `loading?: boolean | "border" | "grow"` (sets `data-bse-loading`, `disabled`, and `aria-busy="true"`).
 - **`Container` (`BE.Container`, `Container.svelte`)**: Wraps `@winkintel/bootstrap-svelte`'s `Container` and adds `maxBreakpoint?: BseMaxBreakpoint` (`"sm" | "md" | "lg" | "xl" | "xxl" | (string & {})`) mapping to `.container-max-<bp>`.
-- **Widened Types (`./svelte/types`)**: `BseBaseScale`, `BsColorVariant`, `BseBaseVariant`, `BseButtonVariant`, `BseMaxBreakpoint`, `BseButtonLoading`.
+- **Widened Types (`./svelte/types`)**: `BseBaseScale`, `BsColorVariant`, `BseBaseVariant`, `BseButtonVariant`, `BseMaxBreakpoint`, `BseButtonLoading`, `BseIcon`, `DevToolbarLink`.
 
 ### App Utilities
 
-- **`Debug` (`BE.Debug`, `Debug.svelte`)**: Monospace Bootstrap card displaying `title` (default `"Debug"`), a `typeof`/`array(len)`/`null` badge, and a scrollable (`maxHeight`, default `"300px"`) JSON preview highlighted with **Shiki** (`shikiTheme` and `darkShikiTheme`, defaulting to dual `"github-light"` / `"github-dark"` synced with `[data-bs-theme="dark"]`), handling `undefined`, `BigInt`, functions, symbols, and circular references and controlled by `isShown` (defaults to `import.meta.env.DEV`).
+- **`Debug` (`BE.Debug`, `Debug.svelte`)**: Dev-themed callout card (`--bse-dev` border, `--bse-dev-secondary` header with `icon`, default `"mdi:bug-outline"` or `false`, `title`, and a `typeof`/`array(len)`/`null` badge) displaying a scrollable (`maxHeight`, default `"300px"`) JSON preview highlighted with **Shiki** (`shikiTheme` and `darkShikiTheme`, defaulting to dual `"github-light"` / `"github-dark"` synced with `[data-bs-theme="dark"]`), handling `undefined`, `BigInt`, functions, symbols, and circular references and controlled by `isShown` (defaults to `import.meta.env.DEV`).
 - **`Toaster` + `toast$` (`BE.Toaster`, `./svelte/Toaster`)**: Svelte 5 runes reactive toast queue (`toasts$`) + helper API (`toast$.success()`, `.warning()`, `.danger()`, `.info()`, `.show(variant, message, options?)`, `.dismiss(id)`, `.clear()`) paired with a `<Toast.Container>` wrapper over `@winkintel/bootstrap-svelte`.

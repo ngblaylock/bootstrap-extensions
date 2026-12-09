@@ -61,9 +61,11 @@
   .dev-note-icon {
     position: absolute;
     left: 0.9rem;
-    top: 0.45rem;
+    top: 0.5rem;
+    height: 1.5em;
     display: inline-flex;
     align-items: center;
+    color: #fff;
     font-size: 1.15rem;
     line-height: 1;
     pointer-events: none;

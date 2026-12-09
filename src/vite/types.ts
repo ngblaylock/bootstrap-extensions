@@ -115,7 +115,7 @@ export interface AutoImportComponentsOptions {
 
   /**
    * Import path prefix used when generating imports for local global components.
-   * @default "$lib/components/global"
+   * @default "#lib/components/global"
    */
   globalImportPrefix?: string;
 

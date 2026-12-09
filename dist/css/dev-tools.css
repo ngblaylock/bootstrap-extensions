@@ -8,8 +8,8 @@
 .dev-note {
   padding: 1rem 1rem;
   border-radius: 0.375rem;
-  background: #dc3545;
-  color: #fff;
+  background: var(--bs-body-bg);
+  color: var(--bs-body-color);
   position: relative;
   border: 1px solid #dc3545;
   margin-bottom: 1rem;

@@ -32,7 +32,7 @@ export function resolveOptions(
         ? false
         : (options.globalDir ?? "src/lib/components/global"),
     globalImportPrefix: (
-      options.globalImportPrefix ?? "$lib/components/global"
+      options.globalImportPrefix ?? "#lib/components/global"
     ).replace(/\/+$/, ""),
     dts: options.dts === false ? false : (options.dts ?? "src/auto-imports.d.ts"),
     defaults: options.defaults ?? {},
@@ -230,7 +230,7 @@ export function scanBseComponents(
 export function scanGlobalComponents(
   projectRoot: string,
   globalDir: string | false = "src/lib/components/global",
-  globalImportPrefix = "$lib/components/global",
+  globalImportPrefix = "#lib/components/global",
 ): Map<string, ComponentSource> {
   const globalMap = new Map<string, ComponentSource>();
   if (globalDir === false) return globalMap;

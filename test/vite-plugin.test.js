@@ -163,7 +163,7 @@ test("scans @winkintel/bootstrap-svelte, mock dist/svelte subpaths, and nested g
     );
     assert.equal(
       globals.get("AdminUserProfileCardItem")?.from,
-      "$lib/components/global/admin/user-profile/card-item.svelte",
+      "#lib/components/global/admin/user-profile/card-item.svelte",
     );
   } finally {
     fs.rmSync(tmpDir, { recursive: true, force: true });
@@ -553,6 +553,19 @@ test("autoImportComponents Vite plugin lifecycle writes auto-imports.d.ts and tr
       assert.ok(transformed && typeof transformed === "object");
       assert.match(transformed.code, /<B\.Badge isPill=\{true\} colorVariant="base-3">/);
       assert.match(transformed.code, /Badge as __bse_B_Badge/);
+
+      // Skips virtual style modules and ?raw imports
+      assert.equal(
+        plugin.transform(
+          `<B.Badge />`,
+          path.join(tmpDir, "src/App.svelte?svelte&type=style&lang.css"),
+        ),
+        undefined,
+      );
+      assert.equal(
+        plugin.transform(`<B.Badge />`, path.join(tmpDir, "src/App.svelte?raw")),
+        undefined,
+      );
 
       // Skips non-.svelte files and node_modules
       assert.equal(

@@ -16,7 +16,9 @@ This is a handy switch for changing themes from light mode to dark mode. It come
 Default Sass Variables:
 
 $bse-prefix: "bse-" !default;
-$theme-switch-size: $spacer * 2 !default;
+$theme-switch-size: calc(#{$btn-line-height * $btn-font-size + $btn-padding-y * 2} + (#{$btn-border-width} * 2)) !default;
+$theme-switch-size-sm: calc(#{$btn-line-height * $btn-font-size-sm + $btn-padding-y-sm * 2} + (#{$btn-border-width} * 2)) !default;
+$theme-switch-size-lg: calc(#{$btn-line-height * $btn-font-size-lg + $btn-padding-y-lg * 2} + (#{$btn-border-width} * 2)) !default;
 $theme-switch-bg-opacity: 0.06 !default;
 $theme-switch-bg-hover-opacity: 0.09 !default;
 $theme-switch-bg-focus-opacity: 0.12 !default;
@@ -84,6 +86,16 @@ You can also give `data-bse-theme-switch` a value to change the order, and/or on
 
 ```html
 {% include "examples/theme-switch-advanced.njk" %}
+```
+
+### Sizes
+
+Use `.theme-switch-sm` or `.theme-switch-lg` to match Bootstrap's `.btn-sm` and `.btn-lg` button heights.
+
+{% include "examples/theme-switch-sizes.njk" %}
+
+```html
+{% include "examples/theme-switch-sizes.njk" %}
 ```
 
 ### Variants

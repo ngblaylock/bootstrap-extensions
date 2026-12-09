@@ -1,6 +1,8 @@
 <script lang="ts">
+  import Icon from "@iconify/svelte";
   import { codeToHtml, type BundledTheme } from "shiki";
   import type { HTMLAttributes } from "svelte/elements";
+  import type { BseIcon } from "./types.js";
 
   type ShikiTheme = BundledTheme | (string & {});
 
@@ -9,6 +11,8 @@
     data: unknown;
     /** Header label shown in the top-left of the card. */
     title?: string;
+    /** Leading Iconify icon inside the header bar, or `false` to hide it. */
+    icon?: BseIcon | false;
     /** Whether the card is rendered. Defaults to `import.meta.env.DEV`. */
     isShown?: boolean;
     /** Maximum height of the scrollable preview area. */
@@ -26,6 +30,7 @@
     darkShikiTheme,
     data,
     elementRef = $bindable(null),
+    icon = "mdi:bug-outline",
     isShown = Boolean(import.meta.env?.DEV),
     maxHeight = "300px",
     shikiTheme,
@@ -68,6 +73,7 @@
         ? "null"
         : typeof data,
   );
+  let isDualTheme = $derived(!shikiTheme || Boolean(darkShikiTheme));
   let highlightedHtml = $state<string | null>(null);
 
   $effect(() => {
@@ -75,16 +81,15 @@
 
     let cancelled = false;
     const source = formatted;
-    const shikiOptions =
-      shikiTheme && !darkShikiTheme
-        ? { lang: "json" as const, theme: shikiTheme }
-        : {
-            lang: "json" as const,
-            themes: {
-              light: shikiTheme ?? "github-light",
-              dark: darkShikiTheme ?? "github-dark",
-            },
-          };
+    const shikiOptions = isDualTheme
+      ? {
+          lang: "json" as const,
+          themes: {
+            light: shikiTheme ?? "github-light",
+            dark: darkShikiTheme ?? "github-dark",
+          },
+        }
+      : { lang: "json" as const, theme: shikiTheme! };
 
     codeToHtml(source, shikiOptions)
       .then((html) => {
@@ -107,17 +112,20 @@
 {#if isShown}
   <div
     bind:this={elementRef}
-    class={["card mb-3 font-monospace small bse-debug", className]}
+    class={["bse-debug mb-3", className]}
     {...restOfProps}
   >
-    <div
-      class="card-header py-1 bg-body-secondary d-flex justify-content-between align-items-center"
-    >
-      <span>{title}</span>
-      <span class="badge text-bg-secondary">{typeLabel}</span>
+    <div class="bse-debug-header d-flex justify-content-between align-items-center gap-2">
+      <span class="d-inline-flex align-items-center gap-2 fw-bolder">
+        {#if icon}
+          <Icon {icon} class="bse-debug-icon" aria-hidden="true" />
+        {/if}
+        <span>{title}</span>
+      </span>
+      <span class="badge text-bg-light">{typeLabel}</span>
     </div>
     <div
-      class="card-body p-0 bse-debug-code"
+      class={["bse-debug-code font-monospace small", isDualTheme && "bse-debug-dual"]}
       style={`--bse-debug-max-height: ${maxHeight};`}
     >
       {#if highlightedHtml}
@@ -133,17 +141,35 @@
 {/if}
 
 <style>
+  .bse-debug {
+    border: 1px solid var(--bse-dev, var(--bs-danger));
+    border-radius: var(--bs-border-radius, 0.375rem);
+    background-color: var(--bs-body-bg);
+    color: var(--bs-body-color);
+    overflow: hidden;
+  }
+
+  .bse-debug-header {
+    background-color: var(--bse-dev-secondary, #751b24);
+    color: #fff;
+    padding: 0.5rem 1rem;
+    border-bottom: 1px dashed var(--bse-dev, var(--bs-danger));
+  }
+
+  .bse-debug-header :global(.bse-debug-icon) {
+    font-size: 1.15rem;
+  }
+
   .bse-debug-code :global(pre) {
     margin: 0;
     padding: 0.75rem 1rem;
     overflow: auto;
     max-height: var(--bse-debug-max-height, 300px);
-    border-radius: 0 0 var(--bs-card-inner-border-radius, 0.375rem)
-      var(--bs-card-inner-border-radius, 0.375rem);
+    border-radius: 0;
   }
 
-  :global([data-bs-theme="dark"]) .bse-debug-code :global(.shiki),
-  :global([data-bs-theme="dark"]) .bse-debug-code :global(.shiki span) {
+  :global([data-bs-theme="dark"]) .bse-debug-dual :global(.shiki),
+  :global([data-bs-theme="dark"]) .bse-debug-dual :global(.shiki span) {
     color: var(--shiki-dark) !important;
     background-color: var(--shiki-dark-bg) !important;
     font-style: var(--shiki-dark-font-style) !important;

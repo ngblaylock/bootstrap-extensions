@@ -1,6 +1,6 @@
 {
   "name": "@ngblaylock/bootstrap-extensions",
-  "version": "0.3.2",
+  "version": "0.4.0",
   "description": "Commonly used code to extend or modify Bootstrap 5",
   "repository": "github:ngblaylock/bootstrap-extensions",
   "sass": "src/scss/bootstrap-extensions.scss",
@@ -65,7 +65,7 @@
   "type": "module",
   "scripts": {
     "clean": "rm -rf docs dist bootstrap-extensions .svelte-kit",
-    "build": "npm run clean && npm run scss:build && npm run js:build && npm run types:js && npm run svelte:build && npm run vite:build && npx @11ty/eleventy",
+    "build": "npm run clean && npm run scss:build && npm run js:build && npm run types:js && npm run svelte:build && npm run vite:build && npx @11ty/eleventy && npm run svelte-site:build",
     "dev": "npm run clean && npm run scss:build && npm run js:build && (trap 'kill 0' INT TERM EXIT; npm run scss:watch & npm run js:watch & npx @11ty/eleventy --serve; wait)",
     "stage": "npm run build && mv docs bootstrap-extensions",
     "scss:build": "node ./build-sass.js",
@@ -76,7 +76,10 @@
     "svelte:build": "svelte-package --input src/svelte --output dist/svelte --tsconfig tsconfig.svelte.json",
     "svelte:watch": "svelte-package --input src/svelte --output dist/svelte --tsconfig tsconfig.svelte.json --watch",
     "vite:build": "tsc -p tsconfig.vite.json",
-    "check": "svelte-check --tsconfig ./tsconfig.svelte.json && tsc -p tsconfig.vite.json --noEmit && tsc -p tsconfig.js.json --noEmit",
+    "svelte-site:build": "npm --prefix svelte-site run build",
+    "svelte-site:dev": "npm --prefix svelte-site run dev",
+    "svelte-site:check": "npm --prefix svelte-site run check",
+    "check": "svelte-check --tsconfig ./tsconfig.svelte.json && tsc -p tsconfig.vite.json --noEmit && tsc -p tsconfig.js.json --noEmit && npm run svelte-site:check",
     "test": "node --test"
   },
   "keywords": [

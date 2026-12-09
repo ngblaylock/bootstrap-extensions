@@ -79,8 +79,17 @@ export function autoImportComponents(
     },
 
     transform(code, id) {
-      const cleanId = id.split("?")[0];
+      const [cleanId, rawQuery] = id.split("?");
       if (!cleanId.endsWith(".svelte") || cleanId.includes("node_modules")) {
+        return;
+      }
+      // Skip virtual modules (style blocks, ?raw, ?url, ?inline, ?worker) — not Svelte templates
+      if (
+        rawQuery &&
+        /(?:^|&)(?:raw|url|inline|worker|sharedworker|svelte)(?:=|&|$)/.test(
+          rawQuery,
+        )
+      ) {
         return;
       }
 
