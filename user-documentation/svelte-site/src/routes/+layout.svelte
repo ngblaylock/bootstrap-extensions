@@ -97,6 +97,7 @@
   />
   {#if cssType === "custom"}
     <link rel="stylesheet" href={customSiteCssUrl} />
+    <link rel="preload" as="style" href={bseCssUrl} />
   {:else}
     <link
       rel="stylesheet"
@@ -104,6 +105,7 @@
       crossorigin="anonymous"
     />
     <link rel="stylesheet" href={bseCssUrl} />
+    <link rel="preload" as="style" href={customSiteCssUrl} />
   {/if}
 </svelte:head>
 

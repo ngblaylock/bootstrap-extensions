@@ -68,7 +68,7 @@
     {
       "label": "🚧 SvelteKit Docs",
       "type": "shell",
-      "command": "[ -s \"$NVM_DIR/nvm.sh\" ] && . \"$NVM_DIR/nvm.sh\" && nvm use 24; npm run svelte-site:dev; code=$?; [ $code -eq 143 ] && exit 0 || exit $code",
+      "command": "[ -s \"$NVM_DIR/nvm.sh\" ] && . \"$NVM_DIR/nvm.sh\" && nvm use 24; while [ ! -s dist/css/bootstrap-extensions.min.css ] || [ ! -s dist/svelte/index.js ]; do sleep 0.5; done; npm run svelte-site:dev; code=$?; [ $code -eq 143 ] && exit 0 || exit $code",
       "isBackground": true,
       "presentation": {
         "panel": "dedicated",

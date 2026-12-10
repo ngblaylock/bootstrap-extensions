@@ -1,8 +1,8 @@
 <script lang="ts">
   const ICONS = {
-    light: "bi:sun-fill",
-    dark: "bi:moon-stars-fill",
-    system: "bi:circle-half",
+    light: "circum:brightness-up",
+    dark: "circum:dark",
+    system: "circum:desktop",
   } as const;
 </script>
 

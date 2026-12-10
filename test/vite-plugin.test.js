@@ -397,7 +397,7 @@ test("generated auto-imports.d.ts widens B.* color variants and validates via Ty
       validCheckFile,
       `import type { ComponentInternals, ComponentProps } from 'svelte';
 import { autoImportComponents } from '@ngblaylock/bootstrap-extensions/vite';
-import { toast$, toasts$ } from '@ngblaylock/bootstrap-extensions/svelte/Toaster';
+import { toaster$ } from '@ngblaylock/bootstrap-extensions/svelte/Toaster';
 
 declare const internals: ComponentInternals;
 
@@ -437,7 +437,7 @@ BE.DevToolbar(internals, {
   links: [{ label: 'Repo', href: 'https://github.com', icon: 'mdi:github' }],
 });
 
-// Shared app utilities (Debug & Toaster / toast$)
+// Shared app utilities (Debug & Toaster / toaster$)
 BE.Debug(internals, {
   data: { hello: 'world' },
   title: 'Payload',
@@ -447,12 +447,13 @@ BE.Debug(internals, {
   isShown: true,
 });
 BE.Toaster(internals, { placement: 'top-end', isFixed: true });
-const id = toast$.success('Saved', { title: 'Done', delay: 3000, isDismissible: true });
-toast$.danger('Failed', { doAutohide: false });
-toast$.show('base-4', 'Custom variant');
-toast$.dismiss(id);
-toast$.clear();
-void toasts$;
+const id = toaster$.add({ message: 'Saved', colorVariant: 'success', title: 'Done', delay: 3000, isDismissible: true });
+toaster$.add('Simple message');
+toaster$.danger('Failed', { doAutohide: false });
+toaster$.add({ message: 'Custom variant', colorVariant: 'base-4' });
+toaster$.dismiss(id);
+toaster$.clear();
+void toaster$.toasts;
 
 // Typed defaults config accepts widened B.* and BE.* props across compound components
 autoImportComponents({

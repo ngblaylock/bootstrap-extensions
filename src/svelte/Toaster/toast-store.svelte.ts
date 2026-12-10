@@ -1,8 +1,15 @@
 import type { BseBaseVariant } from "../types.js";
 
-export type ToastVariant = "success" | "warning" | "danger" | "info" | BseBaseVariant;
+export type ToastVariant =
+  | "success"
+  | "warning"
+  | "danger"
+  | "info"
+  | BseBaseVariant;
 
 export interface ToastOptions {
+  /** Bootstrap or BSE color variant (defaults to `"info"`). */
+  colorVariant?: ToastVariant;
   /** Custom toast header title (defaults to variant label such as `Success`, `Error`, `Warning`, or `Info`). */
   title?: string;
   /** Auto-hide delay in milliseconds (default `5000`). */
@@ -13,9 +20,14 @@ export interface ToastOptions {
   isDismissible?: boolean;
 }
 
+export interface ToastInput extends ToastOptions {
+  /** Body message displayed inside the toast. */
+  message: string;
+}
+
 export interface ToastItem {
   id: string;
-  variant: ToastVariant;
+  colorVariant: ToastVariant;
   message: string;
   title?: string;
   delay: number;
@@ -24,6 +36,7 @@ export interface ToastItem {
 }
 
 const DEFAULT_DELAY_MS = 5000;
+const DEFAULT_VARIANT: ToastVariant = "info";
 let fallbackCounter = 0;
 
 function createId(): string {
@@ -37,47 +50,54 @@ function createId(): string {
   return `bse-toast-${Date.now()}-${fallbackCounter}`;
 }
 
-export const toasts$ = $state<ToastItem[]>([]);
+const items = $state<ToastItem[]>([]);
 
-function addToast(
-  variant: ToastVariant,
-  message: string,
+function add(
+  input: string | ToastInput,
   options: ToastOptions = {},
 ): string {
+  const normalized: ToastInput =
+    typeof input === "string"
+      ? { message: input, ...options }
+      : { ...options, ...input };
+
   const id = createId();
-  toasts$.push({
+  items.push({
     id,
-    variant,
-    message,
-    title: options.title,
-    delay: options.delay ?? DEFAULT_DELAY_MS,
-    doAutohide: options.doAutohide ?? true,
-    isDismissible: options.isDismissible ?? true,
+    colorVariant: normalized.colorVariant ?? DEFAULT_VARIANT,
+    message: normalized.message,
+    title: normalized.title,
+    delay: normalized.delay ?? DEFAULT_DELAY_MS,
+    doAutohide: normalized.doAutohide ?? true,
+    isDismissible: normalized.isDismissible ?? true,
   });
   return id;
 }
 
 function dismiss(id: string): void {
-  const index = toasts$.findIndex((item) => item.id === id);
+  const index = items.findIndex((item) => item.id === id);
   if (index !== -1) {
-    toasts$.splice(index, 1);
+    items.splice(index, 1);
   }
 }
 
 function clear(): void {
-  toasts$.splice(0, toasts$.length);
+  items.splice(0, items.length);
 }
 
-export const toast$ = {
-  show: addToast,
-  success: (message: string, options?: ToastOptions) =>
-    addToast("success", message, options),
-  warning: (message: string, options?: ToastOptions) =>
-    addToast("warning", message, options),
-  danger: (message: string, options?: ToastOptions) =>
-    addToast("danger", message, options),
-  info: (message: string, options?: ToastOptions) =>
-    addToast("info", message, options),
+export const toaster$ = {
+  get toasts(): ToastItem[] {
+    return items;
+  },
+  add,
+  success: (message: string, options?: Omit<ToastOptions, "colorVariant">) =>
+    add(message, { ...options, colorVariant: "success" }),
+  warning: (message: string, options?: Omit<ToastOptions, "colorVariant">) =>
+    add(message, { ...options, colorVariant: "warning" }),
+  danger: (message: string, options?: Omit<ToastOptions, "colorVariant">) =>
+    add(message, { ...options, colorVariant: "danger" }),
+  info: (message: string, options?: Omit<ToastOptions, "colorVariant">) =>
+    add(message, { ...options, colorVariant: "info" }),
   dismiss,
   clear,
 };

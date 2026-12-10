@@ -1,4 +1,5 @@
 const DEFAULT_DELAY_MS = 5000;
+const DEFAULT_VARIANT = "info";
 let fallbackCounter = 0;
 function createId() {
     if (typeof crypto !== "undefined" &&
@@ -8,35 +9,41 @@ function createId() {
     fallbackCounter += 1;
     return `bse-toast-${Date.now()}-${fallbackCounter}`;
 }
-export const toasts$ = $state([]);
-function addToast(variant, message, options = {}) {
+const items = $state([]);
+function add(input, options = {}) {
+    const normalized = typeof input === "string"
+        ? { message: input, ...options }
+        : { ...options, ...input };
     const id = createId();
-    toasts$.push({
+    items.push({
         id,
-        variant,
-        message,
-        title: options.title,
-        delay: options.delay ?? DEFAULT_DELAY_MS,
-        doAutohide: options.doAutohide ?? true,
-        isDismissible: options.isDismissible ?? true,
+        colorVariant: normalized.colorVariant ?? DEFAULT_VARIANT,
+        message: normalized.message,
+        title: normalized.title,
+        delay: normalized.delay ?? DEFAULT_DELAY_MS,
+        doAutohide: normalized.doAutohide ?? true,
+        isDismissible: normalized.isDismissible ?? true,
     });
     return id;
 }
 function dismiss(id) {
-    const index = toasts$.findIndex((item) => item.id === id);
+    const index = items.findIndex((item) => item.id === id);
     if (index !== -1) {
-        toasts$.splice(index, 1);
+        items.splice(index, 1);
     }
 }
 function clear() {
-    toasts$.splice(0, toasts$.length);
+    items.splice(0, items.length);
 }
-export const toast$ = {
-    show: addToast,
-    success: (message, options) => addToast("success", message, options),
-    warning: (message, options) => addToast("warning", message, options),
-    danger: (message, options) => addToast("danger", message, options),
-    info: (message, options) => addToast("info", message, options),
+export const toaster$ = {
+    get toasts() {
+        return items;
+    },
+    add,
+    success: (message, options) => add(message, { ...options, colorVariant: "success" }),
+    warning: (message, options) => add(message, { ...options, colorVariant: "warning" }),
+    danger: (message, options) => add(message, { ...options, colorVariant: "danger" }),
+    info: (message, options) => add(message, { ...options, colorVariant: "info" }),
     dismiss,
     clear,
 };
