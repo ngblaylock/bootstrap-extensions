@@ -91,6 +91,46 @@ export type TypedComponentDefaults =
 export type ComponentDefaults = TypedComponentDefaults &
   Record<string, Record<string, unknown> | undefined>;
 
+export type TypeConfigList<T extends string | number = string> =
+  | readonly T[]
+  | {
+      /** Extra values added to Bootstrap's defaults. */
+      extend?: readonly T[];
+      /** Replace Bootstrap's defaults completely (or combine with `exclude`). */
+      replace?: readonly T[];
+      /** Default values to remove (matching Sass `map.remove(...)`). */
+      exclude?: readonly T[];
+    };
+
+export interface AutoImportTypesOptions {
+  /**
+   * Custom Bootstrap `$theme-colors` entries (extend, replace, or exclude defaults).
+   */
+  themeColors?: TypeConfigList<string>;
+
+  /**
+   * Custom Bootstrap `$grid-breakpoints` entries (extend, replace, or exclude defaults).
+   */
+  gridBreakpoints?: TypeConfigList<string>;
+
+  /**
+   * Custom Bootstrap `$spacers` keys (extend, replace, or exclude defaults).
+   */
+  spacers?: TypeConfigList<number | string>;
+
+  /**
+   * Custom Bootstrap `$grid-columns` count (e.g., `24`) or `{ extend, replace, exclude }`.
+   */
+  gridColumns?: number | TypeConfigList<number>;
+
+  /**
+   * Allow arbitrary strings/numbers (`(string & {})`) in widened props.
+   * Set `false` (default) for strict checking that catches typos.
+   * @default false
+   */
+  allowArbitrary?: boolean;
+}
+
 export interface AutoImportComponentsOptions {
   /**
    * Prefix for `@winkintel/bootstrap-svelte` components (e.g., `<B.Button>`).
@@ -130,6 +170,11 @@ export interface AutoImportComponentsOptions {
    * App-wide compile-time default props injected into matching `<B.*>` / `<BE.*>` tags.
    */
   defaults?: ComponentDefaults;
+
+  /**
+   * Opt-in Bootstrap & BSE type configuration for `B.*` and `BE.*` in `src/auto-imports.d.ts`.
+   */
+  types?: AutoImportTypesOptions;
 }
 
 export interface ResolvedAutoImportOptions {
@@ -139,4 +184,5 @@ export interface ResolvedAutoImportOptions {
   globalImportPrefix: string;
   dts: string | false;
   defaults: Record<string, Record<string, unknown> | undefined>;
+  types: AutoImportTypesOptions;
 }

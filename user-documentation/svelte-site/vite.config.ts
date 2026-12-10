@@ -11,7 +11,23 @@ const rootPkg = JSON.parse(
 
 export default defineConfig(({ mode }) => ({
   plugins: [
-    autoImportComponents(),
+    autoImportComponents({
+      types: {
+        themeColors: {
+          extend: [
+            "base-1",
+            "base-2",
+            "base-3",
+            "base-4",
+            "base-i1",
+            "base-i2",
+            "base-i3",
+            "base-i4",
+            "contrast",
+          ],
+        },
+      },
+    }),
     sveltekit({
       preprocess: [vitePreprocess()],
       prerender: {

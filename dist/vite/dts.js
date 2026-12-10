@@ -1,11 +1,191 @@
 import fs from "node:fs";
 import path from "node:path";
+const DEFAULT_THEME_COLORS = [
+    "primary",
+    "secondary",
+    "success",
+    "danger",
+    "warning",
+    "info",
+    "light",
+    "dark",
+];
+const DEFAULT_GRID_BREAKPOINTS = ["xs", "sm", "md", "lg", "xl", "xxl"];
+const DEFAULT_SPACERS = [0, 1, 2, 3, 4, 5];
+const DEFAULT_GRID_COLUMNS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
+function unique(items) {
+    return Array.from(new Set(items));
+}
+function resolveTypeList(defaults, config) {
+    if (!config) {
+        return {
+            added: [],
+            excluded: [],
+            finalValues: [...defaults],
+            hasChanges: false,
+        };
+    }
+    let base = defaults;
+    let extend = [];
+    let exclude = [];
+    if (Array.isArray(config)) {
+        extend = config;
+    }
+    else if (config && typeof config === "object") {
+        const listConfig = config;
+        if (listConfig.replace !== undefined) {
+            base = listConfig.replace;
+        }
+        extend = listConfig.extend ?? [];
+        exclude = listConfig.exclude ?? [];
+    }
+    const excludeSet = new Set(exclude);
+    const defaultSet = new Set(defaults);
+    const finalValues = unique([...base, ...extend]).filter((item) => !excludeSet.has(item));
+    const finalSet = new Set(finalValues);
+    const added = finalValues.filter((item) => !defaultSet.has(item));
+    const excluded = defaults.filter((item) => !finalSet.has(item));
+    return {
+        added,
+        excluded,
+        finalValues,
+        hasChanges: added.length > 0 || excluded.length > 0,
+    };
+}
+function resolveGridColumns(config) {
+    if (typeof config === "number") {
+        const count = Math.max(1, Math.floor(config));
+        const replace = Array.from({ length: count }, (_, i) => i + 1);
+        return resolveTypeList(DEFAULT_GRID_COLUMNS, { replace });
+    }
+    return resolveTypeList(DEFAULT_GRID_COLUMNS, config);
+}
+function formatLiteral(value) {
+    return typeof value === "number" ? String(value) : `'${value.replace(/'/g, "\\'")}'`;
+}
+function formatUnion(items, fallback = "never") {
+    return items.length === 0 ? fallback : items.join(" | ");
+}
+function formatLiteralUnion(values, fallback = "never") {
+    return formatUnion(values.map(formatLiteral), fallback);
+}
+function resolveTypesSummary(types = {}) {
+    const colors = resolveTypeList(DEFAULT_THEME_COLORS, types.themeColors);
+    const breakpoints = resolveTypeList(DEFAULT_GRID_BREAKPOINTS, types.gridBreakpoints);
+    const spacers = resolveTypeList(DEFAULT_SPACERS, types.spacers);
+    const gridColumns = resolveGridColumns(types.gridColumns);
+    const maxCol = gridColumns.finalValues.length > 0
+        ? Math.max(...gridColumns.finalValues)
+        : 12;
+    const offsets = Array.from({ length: Math.max(1, maxCol) }, (_, i) => i);
+    const allowArbitrary = Boolean(types.allowArbitrary);
+    const hasAnyBootstrapChanges = allowArbitrary ||
+        colors.hasChanges ||
+        breakpoints.hasChanges ||
+        spacers.hasChanges ||
+        gridColumns.hasChanges;
+    return {
+        allowArbitrary,
+        colors,
+        breakpoints,
+        spacers,
+        gridColumns,
+        offsets,
+        hasAnyBootstrapChanges,
+    };
+}
 function sortEntries(map) {
     return Array.from(map.values()).sort((a, b) => a.name.localeCompare(b.name));
 }
+function pushBootstrapTypeHelpers(lines, summary) {
+    const { allowArbitrary, colors, breakpoints, spacers, gridColumns, offsets } = summary;
+    lines.push("import type { Component as __BseSvelteComponent } from 'svelte';", "");
+    const hasColorTransform = allowArbitrary || colors.hasChanges;
+    const hasBreakpointTransform = allowArbitrary || breakpoints.hasChanges;
+    const hasColTransform = breakpoints.hasChanges || spacers.hasChanges || gridColumns.hasChanges;
+    if (hasColorTransform) {
+        const badgeAdded = [
+            ...colors.added.flatMap((c) => [`'text-bg-${c}'`, `'bg-${c}-subtle'`]),
+            ...(allowArbitrary
+                ? ["`text-bg-${string}`", "`bg-${string}-subtle`", "(string & {})"]
+                : []),
+        ];
+        const badgeRemoved = colors.excluded.flatMap((c) => [
+            `'text-bg-${c}'`,
+            `'bg-${c}-subtle'`,
+        ]);
+        const buttonAdded = [
+            ...colors.added.flatMap((c) => [`'${c}'`, `'outline-${c}'`]),
+            ...(allowArbitrary ? ["(string & {})"] : []),
+        ];
+        const buttonRemoved = colors.excluded.flatMap((c) => [
+            `'${c}'`,
+            `'outline-${c}'`,
+        ]);
+        const bareAdded = [
+            ...colors.added.map(formatLiteral),
+            ...(allowArbitrary ? ["(string & {})"] : []),
+        ];
+        const bareRemoved = colors.excluded.map(formatLiteral);
+        const bgAdded = [
+            ...colors.added.map((c) => `'bg-${c}'`),
+            ...(allowArbitrary ? ["`bg-${string}`", "(string & {})"] : []),
+        ];
+        const bgRemoved = colors.excluded.map((c) => `'bg-${c}'`);
+        const borderAdded = [
+            ...colors.added.flatMap((c) => [`'border-${c}'`, `'border-${c}-subtle'`]),
+            ...(allowArbitrary
+                ? ["`border-${string}`", "`border-${string}-subtle`", "(string & {})"]
+                : []),
+        ];
+        const borderRemoved = colors.excluded.flatMap((c) => [
+            `'border-${c}'`,
+            `'border-${c}-subtle'`,
+        ]);
+        const textAdded = [
+            ...colors.added.map((c) => `'text-${c}'`),
+            ...(allowArbitrary ? ["`text-${string}`", "(string & {})"] : []),
+        ];
+        const textRemoved = colors.excluded.map((c) => `'text-${c}'`);
+        lines.push(`type __BseTransformColorVariant<T> = 'text-bg-primary' extends NonNullable<T>`, `  ? Exclude<T, ${formatUnion(badgeRemoved)}> | ${formatUnion(badgeAdded)}`, `  : 'outline-primary' extends NonNullable<T>`, `    ? Exclude<T, ${formatUnion(buttonRemoved)}> | ${formatUnion(buttonAdded)}`, `    : Exclude<T, ${formatUnion(bareRemoved)}> | ${formatUnion(bareAdded)};`, "", `type __BseTransformBgVariant<T> = Exclude<T, ${formatUnion(bgRemoved)}> | ${formatUnion(bgAdded)};`, `type __BseTransformBorderVariant<T> = Exclude<T, ${formatUnion(borderRemoved)}> | ${formatUnion(borderAdded)};`, `type __BseTransformTextVariant<T> = Exclude<T, ${formatUnion(textRemoved)}> | ${formatUnion(textAdded)};`, "");
+    }
+    if (hasBreakpointTransform) {
+        const bpAdded = [
+            ...breakpoints.added.map(formatLiteral),
+            ...(allowArbitrary ? ["(string & {})"] : []),
+        ];
+        const bpRemoved = breakpoints.excluded.map(formatLiteral);
+        const bpDownAdded = [
+            ...breakpoints.added.map((b) => `'${b}-down'`),
+            ...(allowArbitrary ? ["`${string}-down`"] : []),
+        ];
+        const bpDownRemoved = breakpoints.excluded.map((b) => `'${b}-down'`);
+        lines.push(`type __BseTransformBreakpoint<T> = 'md' extends NonNullable<T>`, `  ? Exclude<T, ${formatUnion(bpRemoved)}> | ${formatUnion(bpAdded)}`, `  : 'md-down' extends NonNullable<T>`, `    ? Exclude<T, ${formatUnion(bpDownRemoved)}> | ${formatUnion(bpDownAdded)}`, `    : T;`, "");
+    }
+    if (hasColTransform) {
+        const bpUnion = formatLiteralUnion(breakpoints.finalValues);
+        const sizingUnion = formatLiteralUnion(gridColumns.finalValues);
+        const offsetUnion = formatLiteralUnion(offsets);
+        const orderUnion = formatLiteralUnion(spacers.finalValues);
+        lines.push(`type __BseColBreakpoints = ${bpUnion};`, `type __BseColSizingValue = ${sizingUnion} | 'auto';`, `type __BseColOffsetValue = ${offsetUnion};`, `type __BseColOrderValue = ${orderUnion} | 'first' | 'last';`, "", "type __BseTransformColProp<K, T> =", "  K extends 'sizing' ? 'auto' extends NonNullable<T> ? __BseColSizingValue | Partial<Record<__BseColBreakpoints, __BseColSizingValue | '*'>> | undefined : T", "  : K extends 'offset' ? 11 extends NonNullable<T> ? __BseColOffsetValue | Partial<Record<__BseColBreakpoints, __BseColOffsetValue>> | undefined : T", "  : K extends 'order' ? 'first' extends NonNullable<T> ? __BseColOrderValue | Partial<Record<__BseColBreakpoints, __BseColOrderValue>> | undefined : T", "  : T;", "");
+    }
+    // Transform a single prop field K: P[K] across enabled features
+    const transformExprParts = ["P[K]"];
+    if (hasColorTransform) {
+        lines.push("type __BseApplyColorProp<K, T> =", "  K extends 'colorVariant' ? __BseTransformColorVariant<T>", "  : K extends 'backgroundColorVariant' ? __BseTransformBgVariant<T>", "  : K extends 'borderColorVariant' ? __BseTransformBorderVariant<T>", "  : K extends 'textColorVariant' ? __BseTransformTextVariant<T>", "  : T;", "");
+        transformExprParts[0] = `__BseApplyColorProp<K, ${transformExprParts[0]}>`;
+    }
+    if (hasBreakpointTransform) {
+        transformExprParts[0] = `__BseTransformBreakpoint<${transformExprParts[0]}>`;
+    }
+    if (hasColTransform) {
+        transformExprParts[0] = `__BseTransformColProp<K, ${transformExprParts[0]}>`;
+    }
+    lines.push("type __BseWidenProps<P> = P extends unknown", "  ? {", `      [K in keyof P]: ${transformExprParts[0]};`, "    }", "  : never;", "", "type WidenBootstrapTypes<T> = T extends (", "  this: void,", "  internals: Parameters<__BseSvelteComponent>[0],", "  props: infer P,", ") => infer R", "  ? {", "      (this: void, internals: Parameters<__BseSvelteComponent>[0], props: __BseWidenProps<P>): Omit<R, '$set'> & {", "        $set?(props: Partial<__BseWidenProps<P>>): void;", "      };", "    } & Omit<T, '$set'>", "  : T extends Record<string, unknown>", "    ? { readonly [K in keyof T]: WidenBootstrapTypes<T[K]> }", "    : T;", "");
+}
 /**
  * Generates the contents of the ambient declaration file (e.g. `src/auto-imports.d.ts`)
- * with recursive `WidenColorVariants<T>` support on `B.*`, per-component types on `BE.*`,
+ * with configurable Bootstrap type widening on `B.*`, synced `BseTypeOverrides` on `BE.*`,
  * and top-level declarations for local global components.
  */
 export function generateDeclarationContent(components, options) {
@@ -13,10 +193,28 @@ export function generateDeclarationContent(components, options) {
         "// Auto-generated by @ngblaylock/bootstrap-extensions/vite — do not edit manually.",
         "",
     ];
+    const summary = resolveTypesSummary(options.types);
     const hasBootstrap = Boolean(options.bootstrapPrefix) && components.bootstrap.size > 0;
     const hasExtensions = Boolean(options.extensionsPrefix);
-    if (hasBootstrap) {
-        lines.push("import type { Component as __BseSvelteComponent } from 'svelte';", "import type { BseBaseScale as __BseBaseScale } from '@ngblaylock/bootstrap-extensions/svelte/types';", "", "type __BseColorVariantKeys =", "  | 'colorVariant'", "  | 'backgroundColorVariant'", "  | 'borderColorVariant'", "  | 'textColorVariant';", "", "type __BseExtraColorVariants =", "  | __BseBaseScale", "  | `outline-${__BseBaseScale}`", "  | 'contrast'", "  | 'outline-contrast'", "  | (string & {});", "", "type __BseHasColorVariantKey<P> = P extends unknown", "  ? Extract<keyof P, __BseColorVariantKeys> extends never", "    ? never", "    : true", "  : never;", "", "type __BseWidenProps<P> = P extends unknown", "  ? [Extract<keyof P, __BseColorVariantKeys>] extends [never]", "    ? P", "    : {", "        [K in keyof P]: K extends __BseColorVariantKeys", "          ? P[K] | __BseExtraColorVariants", "          : P[K];", "      }", "  : never;", "", "type WidenColorVariants<T> = T extends (", "  this: void,", "  internals: Parameters<__BseSvelteComponent>[0],", "  props: infer P,", ") => infer R", "  ? [__BseHasColorVariantKey<P>] extends [never]", "    ? T", "    : {", "        (this: void, internals: Parameters<__BseSvelteComponent>[0], props: __BseWidenProps<P>): Omit<R, '$set'> & {", "          $set?(props: Partial<__BseWidenProps<P>>): void;", "        };", "      } & Omit<T, '$set'>", "  : T extends Record<string, unknown>", "    ? { readonly [K in keyof T]: WidenColorVariants<T[K]> }", "    : T;", "");
+    if (hasBootstrap && summary.hasAnyBootstrapChanges) {
+        pushBootstrapTypeHelpers(lines, summary);
+    }
+    if (hasBootstrap || hasExtensions) {
+        const baseVariantItems = [
+            ...summary.colors.finalValues.map(formatLiteral),
+            ...(summary.allowArbitrary ? ["(string & {})"] : []),
+        ];
+        const buttonVariantItems = [
+            ...summary.colors.finalValues.flatMap((c) => [`'${c}'`, `'outline-${c}'`]),
+            "'link'",
+            ...(summary.allowArbitrary ? ["(string & {})"] : []),
+        ];
+        const maxBreakpointValues = summary.breakpoints.finalValues.filter((bp) => bp !== "xs");
+        const maxBreakpointItems = [
+            ...maxBreakpointValues.map(formatLiteral),
+            ...(summary.allowArbitrary ? ["(string & {})"] : []),
+        ];
+        lines.push("declare module '@ngblaylock/bootstrap-extensions/svelte/types' {", "  interface BseTypeOverrides {", `    baseVariant: ${formatUnion(baseVariantItems)};`, `    buttonVariant: ${formatUnion(buttonVariantItems)};`, `    maxBreakpoint: ${formatUnion(maxBreakpointItems)};`, "  }", "}", "");
     }
     lines.push("declare global {");
     if (options.bootstrapPrefix) {
@@ -24,7 +222,10 @@ export function generateDeclarationContent(components, options) {
         if (components.bootstrap.size > 0) {
             lines.push(`  const ${options.bootstrapPrefix}: {`);
             for (const comp of sortEntries(components.bootstrap)) {
-                lines.push(`    readonly ${comp.name}: WidenColorVariants<${comp.typeImport}>;`);
+                const typeExpr = summary.hasAnyBootstrapChanges
+                    ? `WidenBootstrapTypes<${comp.typeImport}>`
+                    : comp.typeImport;
+                lines.push(`    readonly ${comp.name}: ${typeExpr};`);
             }
             lines.push("  };");
         }
@@ -54,8 +255,6 @@ export function generateDeclarationContent(components, options) {
         }
         lines.push("");
     }
-    // Keep `hasExtensions` referenced in empty case cleanly
-    void hasExtensions;
     lines.push("}", "", "export {};", "");
     return lines.join("\n");
 }
@@ -73,5 +272,5 @@ export function writeDeclarationFile(projectRoot, components, options) {
             return;
     }
     fs.mkdirSync(path.dirname(dtsPath), { recursive: true });
-    fs.writeFileSync(dtsPath, content, "utf-8");
+    fs.writeFileSync(dtsPath, content, "utf8");
 }

@@ -27,7 +27,51 @@ export default defineConfig({
   globalImportPrefix: "#lib/components/global", // or "$lib/components/global" for SvelteKit 2
   dts: "src/auto-imports.d.ts",           // or false to disable
   defaults: {},
+  types: {},
 });`;
+
+  const typesSnippet = `autoImportComponents({
+  types: {
+    // Match your Sass $theme-colors (extend, replace, or exclude defaults)
+    themeColors: {
+      extend: [
+        "base-1",
+        "base-2",
+        "base-3",
+        "base-4",
+        "base-i1",
+        "base-i2",
+        "base-i3",
+        "base-i4",
+        "contrast",
+      ],
+      // replace: ["red", "yellow", "green", "blue"],
+      // exclude: ["info"],
+    },
+    gridBreakpoints: { extend: ["3xl"] },
+    spacers: { extend: [6, "auto"] },
+    gridColumns: 24,
+    allowArbitrary: false,
+  },
+});`;
+
+  const moduleAugmentationSnippet = `// src/app.d.ts (for manual imports without the Vite plugin)
+declare module "@ngblaylock/bootstrap-extensions/svelte/types" {
+  interface BseTypeOverrides {
+    baseVariant: "red" | "yellow" | "green" | "blue";
+    buttonVariant:
+      | "red"
+      | "outline-red"
+      | "yellow"
+      | "outline-yellow"
+      | "green"
+      | "outline-green"
+      | "blue"
+      | "outline-blue"
+      | "link";
+    maxBreakpoint: "sm" | "md" | "lg" | "xl" | "xxl" | "3xl";
+  }
+}`;
 
   const manualImportSnippet = `<script lang="ts">
   import { Button as BButton } from "@winkintel/bootstrap-svelte";
@@ -108,11 +152,11 @@ import "@ngblaylock/bootstrap-extensions/css";
 
 <ul>
   <li>
-    <strong>More flexible <code>B.*</code> color types</strong> — Updates
-    <code>src/auto-imports.d.ts</code> so <code>colorVariant</code>,
-    <code>backgroundColorVariant</code>, <code>borderColorVariant</code>, and
-    <code>textColorVariant</code> accept <code>base-*</code>, <code>contrast</code>, and custom
-    theme names.
+    <strong>Opt-in flexible Bootstrap &amp; BSE types</strong> — By default, <code>B.*</code> and
+    <code>BE.*</code> keep strict Bootstrap 5 types so typos fail checks. Use <code>types</code> in
+    <code>vite.config.ts</code> to extend, replace, or exclude <code>themeColors</code> (including
+    <code>base-*</code> and <code>contrast</code>), <code>gridBreakpoints</code>,
+    <code>spacers</code>, and <code>gridColumns</code> to match your Sass setup.
   </li>
   <li>
     <strong>Smaller bundles</strong> — Each <code>&lt;BE.*&gt;</code> tag only imports the exact
@@ -139,6 +183,40 @@ import "@ngblaylock/bootstrap-extensions/css";
 
 <h3>All Plugin Options</h3>
 <CodeBlock code={optionsSnippet} lang="ts" class="mb-4" />
+
+<h3>Customizing Bootstrap &amp; BSE Types (<code>types</code>)</h3>
+<p>
+  Use <code>types</code> to match your Sass customization. You can copy-paste the
+  <code>themeColors.extend</code> list below for Bootstrap Extensions' <code>base-*</code> and
+  <code>contrast</code> colors (or adjust it for more/fewer base levels):
+</p>
+<ul>
+  <li>
+    <strong><code>extend</code></strong> — Keeps Bootstrap's built-in defaults and adds your
+    values on top (like Sass <code>map.merge</code>). Passing a plain array (e.g.
+    <code>themeColors: ["brand"]</code>) is shorthand for <code>extend</code>.
+  </li>
+  <li>
+    <strong><code>exclude</code></strong> — Removes specific Bootstrap defaults you disabled in
+    Sass (like <code>map.remove</code>).
+  </li>
+  <li>
+    <strong><code>replace</code></strong> — Drops all Bootstrap defaults and only allows the exact
+    values you list (like redefining <code>$theme-colors</code> from scratch).
+  </li>
+</ul>
+<p>
+  As a rule of thumb: if you changed a lot of Bootstrap's theming, stick with
+  <code>replace</code> so unused defaults fail type checking. Otherwise, use a combination of
+  <code>extend</code> and <code>exclude</code>.
+</p>
+<CodeBlock code={typesSnippet} lang="ts" class="mb-4" />
+
+<p>
+  If you don't use the Vite plugin, you can still override <code>BE.*</code> types by augmenting
+  <code>BseTypeOverrides</code> in your <code>src/app.d.ts</code>:
+</p>
+<CodeBlock code={moduleAugmentationSnippet} lang="ts" class="mb-4" />
 
 <h2>Option 2: Manual Imports (Without Prefixes)</h2>
 <p>

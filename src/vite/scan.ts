@@ -36,6 +36,7 @@ export function resolveOptions(
     ).replace(/\/+$/, ""),
     dts: options.dts === false ? false : (options.dts ?? "src/auto-imports.d.ts"),
     defaults: options.defaults ?? {},
+    types: options.types ?? {},
   };
 }
 

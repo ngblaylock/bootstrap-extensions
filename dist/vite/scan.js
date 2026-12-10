@@ -19,6 +19,7 @@ export function resolveOptions(options = {}) {
         globalImportPrefix: (options.globalImportPrefix ?? "#lib/components/global").replace(/\/+$/, ""),
         dts: options.dts === false ? false : (options.dts ?? "src/auto-imports.d.ts"),
         defaults: options.defaults ?? {},
+        types: options.types ?? {},
     };
 }
 function resolvePackageDist(projectRoot, pkgName, subpath) {

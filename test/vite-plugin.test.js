@@ -357,24 +357,9 @@ test("injects compile-time defaults before spread with explicit overrides and cl
   );
 });
 
-test("generated auto-imports.d.ts widens B.* color variants and validates via TypeScript compiler", () => {
-  const components = {
-    ...createMockComponents(),
-    extensions: scanBseComponents(repoRoot),
-  };
-  const options = resolveOptions();
-  const dtsContent = generateDeclarationContent(components, options);
-
-  assert.match(dtsContent, /type WidenColorVariants<T>/);
-  assert.match(dtsContent, /readonly Button: WidenColorVariants</);
-  assert.match(dtsContent, /readonly Card: WidenColorVariants</);
-  assert.match(dtsContent, /const BE: \{/);
-  assert.match(dtsContent, /readonly Container: typeof import\('@ngblaylock\/bootstrap-extensions\/svelte\/Container\.svelte'\)\.default;/);
-  assert.match(dtsContent, /const AdminCard:/);
-
+function runDtsTypeCheck(dtsContent, validCode, invalidCode) {
   const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "bse-dts-check-"));
   try {
-    // Expose repoRoot/node_modules packages plus @ngblaylock/bootstrap-extensions itself
     const tmpNodeModules = path.join(tmpDir, "node_modules");
     fs.mkdirSync(path.join(tmpNodeModules, "@ngblaylock"), { recursive: true });
     for (const entry of fs.readdirSync(path.join(repoRoot, "node_modules"))) {
@@ -393,9 +378,83 @@ test("generated auto-imports.d.ts widens B.* color variants and validates via Ty
     const invalidCheckFile = path.join(tmpDir, "invalid.ts");
 
     fs.writeFileSync(dtsFile, dtsContent, "utf8");
-    fs.writeFileSync(
-      validCheckFile,
-      `import type { ComponentInternals, ComponentProps } from 'svelte';
+    fs.writeFileSync(validCheckFile, validCode, "utf8");
+    fs.writeFileSync(invalidCheckFile, invalidCode, "utf8");
+
+    const compilerOptions = {
+      target: ts.ScriptTarget.ES2022,
+      module: ts.ModuleKind.ESNext,
+      moduleResolution: ts.ModuleResolutionKind.Bundler,
+      strict: true,
+      skipLibCheck: true,
+      noEmit: true,
+    };
+
+    const validProgram = ts.createProgram(
+      [dtsFile, validCheckFile],
+      compilerOptions,
+    );
+    const validDiags = ts.getPreEmitDiagnostics(
+      validProgram,
+      validProgram.getSourceFile(validCheckFile),
+    );
+    const invalidProgram = ts.createProgram(
+      [dtsFile, invalidCheckFile],
+      compilerOptions,
+    );
+    const invalidDiags = ts.getPreEmitDiagnostics(
+      invalidProgram,
+      invalidProgram.getSourceFile(invalidCheckFile),
+    );
+
+    return {
+      validErrors: validDiags.map((d) =>
+        ts.flattenDiagnosticMessageText(d.messageText, "\n"),
+      ),
+      invalidErrors: invalidDiags.map((d) =>
+        ts.flattenDiagnosticMessageText(d.messageText, "\n"),
+      ),
+    };
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+}
+
+test("generated auto-imports.d.ts widens B.* color variants and validates via TypeScript compiler", () => {
+  const components = {
+    ...createMockComponents(),
+    extensions: scanBseComponents(repoRoot),
+  };
+  const options = resolveOptions({
+    types: {
+      themeColors: {
+        extend: [
+          "base-1",
+          "base-2",
+          "base-3",
+          "base-4",
+          "base-i1",
+          "base-i2",
+          "base-i3",
+          "base-i4",
+          "contrast",
+        ],
+      },
+      allowArbitrary: true,
+    },
+  });
+  const dtsContent = generateDeclarationContent(components, options);
+
+  assert.match(dtsContent, /type WidenBootstrapTypes<T>/);
+  assert.match(dtsContent, /readonly Button: WidenBootstrapTypes</);
+  assert.match(dtsContent, /readonly Card: WidenBootstrapTypes</);
+  assert.match(dtsContent, /const BE: \{/);
+  assert.match(dtsContent, /readonly Container: typeof import\('@ngblaylock\/bootstrap-extensions\/svelte\/Container\.svelte'\)\.default;/);
+  assert.match(dtsContent, /const AdminCard:/);
+
+  const { validErrors, invalidErrors } = runDtsTypeCheck(
+    dtsContent,
+    `import type { ComponentInternals, ComponentProps } from 'svelte';
 import { autoImportComponents } from '@ngblaylock/bootstrap-extensions/vite';
 import { toaster$ } from '@ngblaylock/bootstrap-extensions/svelte/Toaster';
 
@@ -406,7 +465,7 @@ B.Button(internals, { colorVariant: 'base-4' });
 B.Button(internals, { colorVariant: 'outline-base-i1', href: '/about' });
 B.Button(internals, { colorVariant: 'contrast', type: 'submit', value: 'Go' });
 B.Button(internals, { colorVariant: 'my-custom-brand' });
-B.Badge(internals, { colorVariant: 'base-2', isPill: true });
+B.Badge(internals, { colorVariant: 'text-bg-base-2', isPill: true });
 B.ListGroup.Item(internals, { colorVariant: 'base-i2' });
 B.Table.Root(internals, { colorVariant: 'base-3', borderColorVariant: 'border-brand' });
 B.Table.Row(internals, { colorVariant: 'my-row-theme' });
@@ -458,7 +517,7 @@ void toaster$.toasts;
 // Typed defaults config accepts widened B.* and BE.* props across compound components
 autoImportComponents({
   defaults: {
-    'B.Badge': { isPill: true, colorVariant: 'base-3' },
+    'B.Badge': { isPill: true, colorVariant: 'text-bg-base-3' },
     'B.Button': { size: 'sm', colorVariant: 'contrast' },
     'B.Card.Root': { class: 'shadow-sm' },
     'B.ListGroup.Item': { colorVariant: 'base-i2', isActive: true },
@@ -471,57 +530,132 @@ autoImportComponents({
   },
 });
 `,
-      "utf8",
-    );
-
-    fs.writeFileSync(
-      invalidCheckFile,
-      `import type { ComponentInternals } from 'svelte';
+    `import type { ComponentInternals } from 'svelte';
 declare const internals: ComponentInternals;
 // Invalid size/loading/elementType literals should STILL fail TS check
 B.Button(internals, { size: 'invalid-size' });
 BE.Button(internals, { loading: 'invalid' as unknown as 'invalid' });
 BE.Container(internals, { elementType: 'table' });
 `,
-      "utf8",
-    );
+  );
 
-    const compilerOptions = {
-      target: ts.ScriptTarget.ES2022,
-      module: ts.ModuleKind.ESNext,
-      moduleResolution: ts.ModuleResolutionKind.Bundler,
-      strict: true,
-      skipLibCheck: true,
-      noEmit: true,
-    };
+  assert.deepEqual(
+    validErrors,
+    [],
+    "expected zero TypeScript errors on widened B.* calls and typed defaults",
+  );
+  assert.equal(
+    invalidErrors.length,
+    3,
+    "expected 3 TypeScript errors for invalid B.Button/BE.Button/BE.Container props",
+  );
+});
 
-    const validProgram = ts.createProgram(
-      [dtsFile, validCheckFile],
-      compilerOptions,
-    );
-    const validDiags = ts.getPreEmitDiagnostics(validProgram, validProgram.getSourceFile(validCheckFile));
-    assert.deepEqual(
-      validDiags.map((d) => ts.flattenDiagnosticMessageText(d.messageText, "\n")),
-      [],
-      "expected zero TypeScript errors on widened B.* calls and typed defaults",
-    );
+test("default strict types mode keeps stock Bootstrap types and rejects opt-in BSE colors", () => {
+  const components = {
+    ...createMockComponents(),
+    extensions: scanBseComponents(repoRoot),
+  };
+  const dtsContent = generateDeclarationContent(components, resolveOptions());
+  assert.doesNotMatch(dtsContent, /WidenBootstrapTypes/);
 
-    const invalidProgram = ts.createProgram(
-      [dtsFile, invalidCheckFile],
-      compilerOptions,
-    );
-    const invalidDiags = ts.getPreEmitDiagnostics(
-      invalidProgram,
-      invalidProgram.getSourceFile(invalidCheckFile),
-    );
-    assert.equal(
-      invalidDiags.length,
-      3,
-      "expected 3 TypeScript errors for invalid B.Button/BE.Button/BE.Container props",
-    );
-  } finally {
-    fs.rmSync(tmpDir, { recursive: true, force: true });
-  }
+  const { validErrors, invalidErrors } = runDtsTypeCheck(
+    dtsContent,
+    `import type { ComponentInternals } from 'svelte';
+declare const internals: ComponentInternals;
+B.Button(internals, { colorVariant: 'primary' });
+B.Badge(internals, { colorVariant: 'text-bg-success' });
+BE.Button(internals, { colorVariant: 'outline-secondary' });
+B.Col(internals, { sizing: 12, offset: 2 });
+`,
+    `import type { ComponentInternals } from 'svelte';
+declare const internals: ComponentInternals;
+B.Button(internals, { colorVariant: 'base-4' });
+B.Button(internals, { colorVariant: 'contrast' });
+BE.Button(internals, { colorVariant: 'base-4' });
+B.Button(internals, { colorVariant: 'typo-color' });
+`,
+  );
+
+  assert.deepEqual(validErrors, []);
+  assert.equal(invalidErrors.length, 4);
+});
+
+test("types.themeColors replace removes default Bootstrap variants and allows custom palette", () => {
+  const components = {
+    ...createMockComponents(),
+    extensions: scanBseComponents(repoRoot),
+  };
+  const dtsContent = generateDeclarationContent(
+    components,
+    resolveOptions({
+      types: {
+        themeColors: { replace: ["red", "yellow", "green", "blue"] },
+      },
+    }),
+  );
+
+  const { validErrors, invalidErrors } = runDtsTypeCheck(
+    dtsContent,
+    `import type { ComponentInternals } from 'svelte';
+import { toaster$ } from '@ngblaylock/bootstrap-extensions/svelte/Toaster';
+declare const internals: ComponentInternals;
+B.Button(internals, { colorVariant: 'yellow' });
+B.Button(internals, { colorVariant: 'outline-red' });
+B.Badge(internals, { colorVariant: 'text-bg-green' });
+B.Table.Root(internals, { borderColorVariant: 'border-blue' });
+BE.Button(internals, { colorVariant: 'blue' });
+toaster$.add({ message: 'ok', colorVariant: 'green' });
+`,
+    `import type { ComponentInternals } from 'svelte';
+declare const internals: ComponentInternals;
+B.Button(internals, { colorVariant: 'primary' });
+B.Badge(internals, { colorVariant: 'text-bg-primary' });
+BE.Button(internals, { colorVariant: 'primary' });
+B.Button(internals, { colorVariant: 'base-4' });
+`,
+  );
+
+  assert.deepEqual(validErrors, []);
+  assert.equal(invalidErrors.length, 4);
+});
+
+test("types.gridBreakpoints, spacers, and gridColumns customize Container, Table, and Col", () => {
+  const components = {
+    ...createMockComponents(),
+    extensions: scanBseComponents(repoRoot),
+  };
+  const dtsContent = generateDeclarationContent(
+    components,
+    resolveOptions({
+      types: {
+        gridBreakpoints: { extend: ["3xl"], exclude: ["xs"] },
+        spacers: { extend: [6, "auto"] },
+        gridColumns: 24,
+      },
+    }),
+  );
+
+  const { validErrors, invalidErrors } = runDtsTypeCheck(
+    dtsContent,
+    `import type { ComponentInternals } from 'svelte';
+declare const internals: ComponentInternals;
+B.Container(internals, { breakpoint: '3xl' });
+BE.Container(internals, { maxBreakpoint: '3xl' });
+B.ListGroup.Root(internals, { horizontalOnBreakpoint: '3xl' });
+B.Col(internals, { sizing: 24, offset: 23, order: 6 });
+B.Col(internals, { sizing: { md: 18, '3xl': '*' }, order: { '3xl': 'auto' } });
+`,
+    `import type { ComponentInternals } from 'svelte';
+declare const internals: ComponentInternals;
+B.Col(internals, { sizing: 25 });
+B.Col(internals, { offset: 24 });
+B.Container(internals, { breakpoint: 'xs' });
+`,
+  );
+
+  assert.deepEqual(validErrors, []);
+  assert.equal(invalidErrors.length, 3);
 });
 
 test("autoImportComponents Vite plugin lifecycle writes auto-imports.d.ts and transforms .svelte", () => {
