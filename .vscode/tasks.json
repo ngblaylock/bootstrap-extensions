@@ -113,7 +113,7 @@
         "panel": "dedicated",
         "reveal": "always",
         "clear": true,
-        "close": true
+        "close": false
       },
       "problemMatcher": []
     }
