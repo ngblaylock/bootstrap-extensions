@@ -31,7 +31,11 @@ fi
 
 echo "==> Checking GitHub and npm authentication..."
 gh auth status >/dev/null
-NPM_USER=$(npm whoami)
+if ! NPM_USER=$(npm whoami 2>/dev/null); then
+  echo "Not authenticated to npm. Running 'npm login'..."
+  npm login
+  NPM_USER=$(npm whoami)
+fi
 echo "Authenticated to npm as: $NPM_USER"
 
 echo "==> Checking LICENSE year and package versions..."
