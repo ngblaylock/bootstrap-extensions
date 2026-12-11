@@ -1,0 +1,33 @@
+{
+  "name": "bse-svelte-docs",
+  "private": true,
+  "version": "0.0.1",
+  "type": "module",
+  "imports": {
+    "#lib/*": "./src/lib/*"
+  },
+  "scripts": {
+    "dev": "vite dev",
+    "build": "vite build",
+    "preview": "vite preview",
+    "prepare": "svelte-kit sync || echo ''",
+    "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json"
+  },
+  "dependencies": {
+    "@iconify/svelte": "^5.2.5",
+    "@ngblaylock/bootstrap-extensions": "file:../..",
+    "@winkintel/bootstrap-svelte": "^2.4.2",
+    "bootstrap": "^5.3.3",
+    "shiki": "^4.6.1"
+  },
+  "devDependencies": {
+    "@sveltejs/adapter-static": "^4.0.1",
+    "@sveltejs/kit": "^3.1.1",
+    "@sveltejs/vite-plugin-svelte": "^7.3.3",
+    "sass": "^1.75.0",
+    "svelte": "^5.60.2",
+    "svelte-check": "^4.7.9",
+    "typescript": "^6.0.3",
+    "vite": "^8.4.2"
+  }
+}

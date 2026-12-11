@@ -14,9 +14,9 @@ export function getStoredTheme(): "light" | "dark" | null;
  * toggleTheme(['light', 'dark', 'system']); // Default behavior
  * toggleTheme(['light', 'dark']); // Doesn't include 'system'
  */
-export function toggleTheme(order?: (string | null)[] | undefined): void;
+export function toggleTheme(order?: (string | null)[]): void;
 /**
  * Set the page to a specific theme
  * @param {'light' | 'dark' | 'system' | null | (string & {})} [theme] The desired theme to switch to. Pass "system" or omit/falsy to follow the OS preference.
  */
-export function setTheme(theme?: (string & {}) | "light" | "dark" | "system" | null | undefined): void;
+export function setTheme(theme?: "light" | "dark" | "system" | null | (string & {})): void;

@@ -34,7 +34,7 @@ export default [
         plugins: [terser()],
       },
       {
-        file: `docs/js/bootstrap-extensions.min.js`,
+        file: `user-documentation/11ty-site/.11ty/js/bootstrap-extensions.min.js`,
         name: "bse",
         format: "umd",
         plugins: [terser()],

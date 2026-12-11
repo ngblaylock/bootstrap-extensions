@@ -1,4 +1,6 @@
 node_modules
 .DS_Store
-docs
+user-documentation/11ty-site/.11ty
 bootstrap-extensions
+.svelte-kit
+user-documentation/svelte-site/.svelte-kit

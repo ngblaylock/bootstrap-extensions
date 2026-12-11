@@ -14,8 +14,8 @@ $dev-toolbar-height: $spacer !default;
 .dev-note {
   padding: $card-spacer-y $card-spacer-x;
   border-radius: $border-radius;
-  background: $dev;
-  color: color-contrast($dev);
+  background: var(--#{$prefix}body-bg);
+  color: var(--#{$prefix}body-color);
   position: relative;
   border: 1px solid $dev;
   margin-bottom: $spacer;

@@ -1,0 +1,119 @@
+<div class="vstack gap-3 mb-3">
+  <div class="hstack gap-2 flex-wrap">
+    <button class="btn btn-primary" data-bse-loading disabled aria-busy="true">
+      Save Changes
+    </button>
+    <button
+      class="btn btn-outline-secondary"
+      data-bse-loading="true"
+      disabled
+      aria-busy="true"
+    >
+      Outline Button
+    </button>
+    <button class="btn btn-contrast" data-bse-loading disabled aria-busy="true">
+      Contrast Button
+    </button>
+    <button class="btn btn-base-i1" data-bse-loading disabled aria-busy="true">
+      Base Inverse
+    </button>
+  </div>
+
+  <div class="hstack gap-2 flex-wrap align-items-center">
+    <button
+      class="btn btn-primary btn-sm"
+      data-bse-loading
+      disabled
+      aria-busy="true"
+    >
+      Small
+    </button>
+    <button
+      class="btn btn-primary btn-lg"
+      data-bse-loading
+      disabled
+      aria-busy="true"
+    >
+      Large
+    </button>
+    <button
+      class="btn btn-primary btn-icon"
+      data-bse-loading
+      disabled
+      aria-busy="true"
+      aria-label="Saving"
+    >
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+        <path d="M21,7L9,19L3.5,13.5L4.91,12.09L9,16.17L19.59,5.59L21,7Z" />
+      </svg>
+    </button>
+    <button
+      class="btn btn-primary btn-inner-icon"
+      data-bse-loading
+      disabled
+      aria-busy="true"
+    >
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+        <path d="M21,7L9,19L3.5,13.5L4.91,12.09L9,16.17L19.59,5.59L21,7Z" />
+      </svg>
+      <span>Icon &amp; Text</span>
+    </button>
+  </div>
+
+  <div class="hstack gap-2 flex-wrap">
+    <button
+      class="btn btn-primary"
+      data-bse-loading="grow"
+      disabled
+      aria-busy="true"
+    >
+      Grow Primary
+    </button>
+    <button
+      class="btn btn-outline-secondary"
+      data-bse-loading="grow"
+      disabled
+      aria-busy="true"
+    >
+      Grow Outline
+    </button>
+    <button
+      class="btn btn-base-i1"
+      data-bse-loading="grow"
+      disabled
+      aria-busy="true"
+    >
+      Grow Base Inverse
+    </button>
+  </div>
+
+  <div class="hstack gap-2 flex-wrap">
+    <button
+      type="button"
+      class="btn btn-success"
+      onclick="previewLoading(this)"
+    >
+      Preview Border (2s)
+    </button>
+    <button
+      type="button"
+      class="btn btn-success"
+      onclick="previewLoading(this, 'grow')"
+    >
+      Preview Grow (2s)
+    </button>
+  </div>
+</div>
+
+<script>
+  function previewLoading(btn, type = "") {
+    btn.setAttribute("data-bse-loading", type);
+    btn.disabled = true;
+    btn.setAttribute("aria-busy", "true");
+    setTimeout(() => {
+      btn.removeAttribute("data-bse-loading");
+      btn.disabled = false;
+      btn.removeAttribute("aria-busy");
+    }, 2000);
+  }
+</script>

@@ -1,0 +1,83 @@
+$bse-prefix: "bse-" !default;
+$btn-loading-text-opacity: 20% !default;
+$btn-loading-spinner-size: 1em !default;
+$btn-loading-spinner-border-width: $spinner-border-width-sm !default;
+$btn-loading-spinner-speed: $spinner-animation-speed !default;
+
+@keyframes bse-btn-loading-border {
+  to {
+    transform: rotate(360deg) #{"/* rtl:ignore */"};
+  }
+}
+
+@keyframes bse-btn-loading-grow {
+  0% {
+    transform: scale(0);
+  }
+  50% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.btn[data-bse-loading]:not([data-bse-loading="false"]) {
+  position: relative;
+  pointer-events: none;
+  opacity: var(--#{$prefix}btn-disabled-opacity);
+  color: transparent;
+  color: color-mix(
+    in srgb,
+    var(--#{$prefix}btn-color)
+      var(--#{$bse-prefix}btn-loading-text-opacity, #{$btn-loading-text-opacity}),
+    transparent
+  );
+
+  > img {
+    opacity: var(
+      --#{$bse-prefix}btn-loading-text-opacity,
+      #{$btn-loading-text-opacity}
+    );
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: var(
+      --#{$bse-prefix}btn-loading-spinner-size,
+      #{$btn-loading-spinner-size}
+    );
+    height: var(
+      --#{$bse-prefix}btn-loading-spinner-size,
+      #{$btn-loading-spinner-size}
+    );
+    border: var(
+        --#{$bse-prefix}btn-loading-spinner-border-width,
+        #{$btn-loading-spinner-border-width}
+      )
+      solid var(--#{$prefix}btn-color);
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: var(
+        --#{$bse-prefix}btn-loading-spinner-speed,
+        #{$btn-loading-spinner-speed}
+      )
+      linear infinite bse-btn-loading-border;
+  }
+
+  &[data-bse-loading="grow"]::after {
+    border: 0;
+    background-color: var(--#{$prefix}btn-color);
+    opacity: 0;
+    animation-name: bse-btn-loading-grow;
+  }
+
+  @if $enable-reduced-motion {
+    @media (prefers-reduced-motion: reduce) {
+      &::after {
+        --#{$bse-prefix}btn-loading-spinner-speed: #{$btn-loading-spinner-speed * 2};
+      }
+    }
+  }
+}

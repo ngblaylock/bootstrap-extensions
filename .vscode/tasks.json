@@ -1,0 +1,121 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "🧰 DEV",
+      "dependsOrder": "parallel",
+      "dependsOn": [
+        "🎨 Sass Watch",
+        "📦 JS Watch",
+        "🧩 Svelte Watch",
+        "📚 11ty Docs",
+        "🚧 SvelteKit Docs"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "🎨 Sass Watch",
+      "type": "shell",
+      "command": "[ -s \"$NVM_DIR/nvm.sh\" ] && . \"$NVM_DIR/nvm.sh\" && nvm use 24; npm run scss:watch; code=$?; [ $code -eq 143 ] && exit 0 || exit $code",
+      "isBackground": true,
+      "presentation": {
+        "panel": "dedicated",
+        "reveal": "always",
+        "clear": true,
+        "close": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "📦 JS Watch",
+      "type": "shell",
+      "command": "[ -s \"$NVM_DIR/nvm.sh\" ] && . \"$NVM_DIR/nvm.sh\" && nvm use 24; npm run js:watch; code=$?; [ $code -eq 143 ] && exit 0 || exit $code",
+      "isBackground": true,
+      "presentation": {
+        "panel": "dedicated",
+        "reveal": "always",
+        "clear": true,
+        "close": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "🧩 Svelte Watch",
+      "type": "shell",
+      "command": "[ -s \"$NVM_DIR/nvm.sh\" ] && . \"$NVM_DIR/nvm.sh\" && nvm use 24; npm run vite:build && npm run svelte:watch; code=$?; [ $code -eq 143 ] && exit 0 || exit $code",
+      "isBackground": true,
+      "presentation": {
+        "panel": "dedicated",
+        "reveal": "always",
+        "clear": true,
+        "close": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "📚 11ty Docs",
+      "type": "shell",
+      "command": "[ -s \"$NVM_DIR/nvm.sh\" ] && . \"$NVM_DIR/nvm.sh\" && nvm use 24; npx @11ty/eleventy --serve; code=$?; [ $code -eq 143 ] && exit 0 || exit $code",
+      "isBackground": true,
+      "presentation": {
+        "panel": "dedicated",
+        "reveal": "always",
+        "clear": true,
+        "close": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "🚧 SvelteKit Docs",
+      "type": "shell",
+      "command": "[ -s \"$NVM_DIR/nvm.sh\" ] && . \"$NVM_DIR/nvm.sh\" && nvm use 24; while [ ! -s dist/css/bootstrap-extensions.min.css ] || [ ! -s dist/svelte/index.js ]; do sleep 0.5; done; npm run svelte-site:dev; code=$?; [ $code -eq 143 ] && exit 0 || exit $code",
+      "isBackground": true,
+      "presentation": {
+        "panel": "dedicated",
+        "reveal": "always",
+        "clear": true,
+        "close": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "🛑 Stop Dev",
+      "type": "shell",
+      "command": "for p in \"build-sass.js\" \"rollup -c\" \"svelte-package\" \"@11ty/eleventy\" \"vite dev\"; do pkill -f \"$p\" 2>/dev/null || true; done; echo \"Stopped dev watchers and servers.\"",
+      "presentation": {
+        "panel": "shared",
+        "reveal": "always",
+        "close": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "🧪 Build & Test",
+      "type": "shell",
+      "command": "[ -s \"$NVM_DIR/nvm.sh\" ] && . \"$NVM_DIR/nvm.sh\" && nvm use 24; npm run build && npm run check && npm test && npm pack --dry-run",
+      "group": {
+        "kind": "test",
+        "isDefault": true
+      },
+      "presentation": {
+        "panel": "dedicated",
+        "reveal": "always",
+        "clear": true,
+        "close": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "🚀 Deploy",
+      "type": "shell",
+      "command": "[ -s \"$NVM_DIR/nvm.sh\" ] && . \"$NVM_DIR/nvm.sh\" && nvm use 24; ./deploy.sh",
+      "presentation": {
+        "panel": "dedicated",
+        "reveal": "always",
+        "clear": true,
+        "close": true
+      },
+      "problemMatcher": []
+    }
+  ]
+}

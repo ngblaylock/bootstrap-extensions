@@ -17,7 +17,9 @@
 }
 
 $bse-prefix: "bse-" !default;
-$theme-switch-size: $spacer * 2 !default;
+$theme-switch-size: calc(#{$btn-line-height * $btn-font-size + $btn-padding-y * 2} + (#{$btn-border-width} * 2)) !default;
+$theme-switch-size-sm: calc(#{$btn-line-height * $btn-font-size-sm + $btn-padding-y-sm * 2} + (#{$btn-border-width} * 2)) !default;
+$theme-switch-size-lg: calc(#{$btn-line-height * $btn-font-size-lg + $btn-padding-y-lg * 2} + (#{$btn-border-width} * 2)) !default;
 $theme-switch-bg-opacity: 0.06 !default;
 $theme-switch-bg-hover-opacity: 0.09 !default;
 $theme-switch-bg-focus-opacity: 0.12 !default;
@@ -57,6 +59,12 @@ $theme-switch-system-icon-dark: system-icon($icon-color-dark);
     --#{$bse-prefix}dark-theme-icon: #{$theme-switch-moon-icon-light};
     --#{$bse-prefix}system-theme-icon: #{$theme-switch-system-icon-light};
   }
+  &.theme-switch-sm {
+    --#{$bse-prefix}theme-switch-size: #{$theme-switch-size-sm};
+  }
+  &.theme-switch-lg {
+    --#{$bse-prefix}theme-switch-size: #{$theme-switch-size-lg};
+  }
 }
 
 input.theme-switch[type="checkbox"] {
@@ -66,7 +74,7 @@ input.theme-switch[type="checkbox"] {
   background-image: var(--#{$bse-prefix}light-theme-icon);
   background-repeat: no-repeat;
   background-position: center;
-  background-size: 75%;
+  background-size: 63%;
   border-radius: $border-radius-pill;
   cursor: pointer;
   background-color: rgba(
