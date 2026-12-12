@@ -34,4 +34,40 @@ export interface DevToolbarLink {
     rel?: string;
     colorVariant?: BseButtonVariant;
 }
+export interface AppNavBrand {
+    /** Brand display text (shown when expanded on `xl+` or used as accessible label). */
+    label?: string;
+    /** Optional link destination for the brand. */
+    href?: string;
+    /** Image source URL for the brand logo. */
+    src?: string;
+    /** Image alt text when `src` is provided. */
+    alt?: string;
+    /** Iconify icon used when `src` is omitted. */
+    icon?: BseIcon;
+}
+export interface AppNavLink {
+    /** Navigation item label. */
+    label: string;
+    /** Link destination. */
+    href: string;
+    /** Iconify icon rendered above (mobile/rail) or beside (expanded) the label. */
+    icon?: BseIcon;
+    /** Optional avatar/image source URL instead of an icon. */
+    src?: string;
+    /** Image alt text when `src` is provided. */
+    alt?: string;
+    /** Marks the link as active (`aria-current="page"` and `.active`). */
+    isActive?: boolean;
+    /** Optional link target (e.g., `"_blank"`). */
+    target?: string;
+    /** Optional link `rel` attribute (e.g., `"noopener noreferrer"`). */
+    rel?: string;
+}
+export interface AppNavItems {
+    /** Optional brand/logo entry shown on desktop (`lg+`). */
+    brand?: AppNavBrand;
+    /** Navigation links rendered in the app rail / mobile bottom bar. */
+    links: AppNavLink[];
+}
 export {};

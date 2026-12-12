@@ -9,32 +9,46 @@ test("package exports resolve expected ESM, CJS, SCSS, CSS, and metadata subpath
   const mainMod = await import("@ngblaylock/bootstrap-extensions");
   assert.ok(mainMod.themeSwitcher, "main export should expose themeSwitcher");
   assert.equal(typeof mainMod.themeSwitcher.initTheme, "function");
+  assert.ok(mainMod.appNav, "main export should expose appNav");
+  assert.equal(typeof mainMod.appNav.toggleAppNav, "function");
 
   const tsMod = await import("@ngblaylock/bootstrap-extensions/theme-switcher");
   for (const fn of ["initTheme", "getStoredTheme", "toggleTheme", "setTheme"]) {
     assert.equal(typeof tsMod[fn], "function", `theme-switcher missing ${fn}`);
   }
 
+  const appNavMod = await import("@ngblaylock/bootstrap-extensions/app-nav");
+  for (const fn of ["toggleAppNav", "initAppNav"]) {
+    assert.equal(typeof appNavMod[fn], "function", `app-nav missing ${fn}`);
+  }
+
   const subpaths = [
     "@ngblaylock/bootstrap-extensions",
+    "@ngblaylock/bootstrap-extensions/app-nav",
     "@ngblaylock/bootstrap-extensions/theme-switcher",
     "@ngblaylock/bootstrap-extensions/svelte",
     "@ngblaylock/bootstrap-extensions/svelte/types",
+    "@ngblaylock/bootstrap-extensions/svelte/AppNav.svelte",
     "@ngblaylock/bootstrap-extensions/svelte/Button.svelte",
     "@ngblaylock/bootstrap-extensions/svelte/Container.svelte",
     "@ngblaylock/bootstrap-extensions/svelte/Debug.svelte",
     "@ngblaylock/bootstrap-extensions/svelte/DevMqHelper.svelte",
     "@ngblaylock/bootstrap-extensions/svelte/DevNote.svelte",
     "@ngblaylock/bootstrap-extensions/svelte/DevToolbar.svelte",
+    "@ngblaylock/bootstrap-extensions/svelte/SideNav.svelte",
     "@ngblaylock/bootstrap-extensions/svelte/ThemeSwitch.svelte",
     "@ngblaylock/bootstrap-extensions/svelte/Toaster",
     "@ngblaylock/bootstrap-extensions/vite",
     "@ngblaylock/bootstrap-extensions/scss",
+    "@ngblaylock/bootstrap-extensions/scss/_app-nav",
     "@ngblaylock/bootstrap-extensions/scss/_icon-buttons",
+    "@ngblaylock/bootstrap-extensions/scss/_side-nav",
     "@ngblaylock/bootstrap-extensions/src/scss/bootstrap-extensions.scss",
     "@ngblaylock/bootstrap-extensions/src/scss/_icon-buttons.scss",
     "@ngblaylock/bootstrap-extensions/css",
+    "@ngblaylock/bootstrap-extensions/css/app-nav.min.css",
     "@ngblaylock/bootstrap-extensions/css/icon-buttons.min.css",
+    "@ngblaylock/bootstrap-extensions/css/side-nav.min.css",
     "@ngblaylock/bootstrap-extensions/dist/css/bootstrap-extensions.min.css",
     "@ngblaylock/bootstrap-extensions/dist/js/bootstrap-extensions.min.js",
     "@ngblaylock/bootstrap-extensions/llms.txt",
@@ -59,12 +73,14 @@ test("package exports resolve expected ESM, CJS, SCSS, CSS, and metadata subpath
   for (const dtsPath of [
     "../dist/svelte/index.d.ts",
     "../dist/svelte/types.d.ts",
+    "../dist/svelte/AppNav.svelte.d.ts",
     "../dist/svelte/Button.svelte.d.ts",
     "../dist/svelte/Container.svelte.d.ts",
     "../dist/svelte/Debug.svelte.d.ts",
     "../dist/svelte/DevMqHelper.svelte.d.ts",
     "../dist/svelte/DevNote.svelte.d.ts",
     "../dist/svelte/DevToolbar.svelte.d.ts",
+    "../dist/svelte/SideNav.svelte.d.ts",
     "../dist/svelte/ThemeSwitch.svelte.d.ts",
     "../dist/svelte/Toaster/index.d.ts",
     "../dist/svelte/Toaster/Toaster.svelte.d.ts",
@@ -208,6 +224,81 @@ test("theme-switcher is idempotent, handles system mode, and reacts to OS change
   assert.equal(themeSwitcher.getStoredTheme(), "dark");
   onClick({ target: switchEl });
   assert.equal(themeSwitcher.getStoredTheme(), null);
+});
+
+test("app-nav toggles expanded state and syncs internal and external triggers", async () => {
+  const docListeners = [];
+  let expandedState = false;
+  const makeTrigger = (targetSelector = null) => {
+    const attrs = new Map();
+    if (targetSelector) attrs.set("data-bse-target", targetSelector);
+    return {
+      attrs,
+      getAttribute: (name) => attrs.get(name) ?? null,
+      setAttribute: (name, val) => attrs.set(name, String(val)),
+      closest: (sel) => (sel === '[data-bse-toggle="app-nav"]' ? undefined : null),
+    };
+  };
+
+  const internalTrigger = makeTrigger();
+  const externalTriggerA = makeTrigger("#main-app-nav");
+  const externalTriggerB = makeTrigger("#main-app-nav");
+
+  const container = {
+    classList: {
+      toggle: (_cls, force) => {
+        expandedState = typeof force === "boolean" ? force : !expandedState;
+        return expandedState;
+      },
+    },
+    querySelectorAll: (sel) =>
+      sel === '[data-bse-toggle="app-nav"]' ? [internalTrigger] : [],
+  };
+
+  for (const trig of [internalTrigger, externalTriggerA, externalTriggerB]) {
+    trig.closest = (sel) => {
+      if (sel === '[data-bse-toggle="app-nav"]') return trig;
+      if (sel === ".app-nav-container" && trig === internalTrigger) return container;
+      return null;
+    };
+  }
+
+  class MockElement {}
+  Object.setPrototypeOf(internalTrigger, MockElement.prototype);
+  Object.setPrototypeOf(externalTriggerA, MockElement.prototype);
+  Object.setPrototypeOf(externalTriggerB, MockElement.prototype);
+
+  globalThis.Element = MockElement;
+  globalThis.document = {
+    addEventListener: (type, fn) => docListeners.push({ type, fn }),
+    querySelector: (sel) => (sel === "#main-app-nav" ? container : null),
+    querySelectorAll: (sel) =>
+      sel === '[data-bse-toggle="app-nav"][data-bse-target]'
+        ? [externalTriggerA, externalTriggerB]
+        : [],
+  };
+
+  const appNav = await import(`../src/js/app-nav.js?t=${Date.now()}`);
+  appNav.initAppNav();
+  assert.equal(
+    docListeners.filter((l) => l.type === "click").length,
+    1,
+    "initAppNav should register click listener once",
+  );
+
+  // Explicit force=true syncs internal and all external triggers
+  assert.equal(appNav.toggleAppNav(container, true), true);
+  assert.equal(internalTrigger.getAttribute("aria-expanded"), "true");
+  assert.equal(externalTriggerA.getAttribute("aria-expanded"), "true");
+  assert.equal(externalTriggerB.getAttribute("aria-expanded"), "true");
+
+  // Delegated click on externalTriggerA collapses and syncs all triggers
+  const onClick = docListeners.find((l) => l.type === "click").fn;
+  onClick({ target: externalTriggerA });
+  assert.equal(expandedState, false);
+  assert.equal(internalTrigger.getAttribute("aria-expanded"), "false");
+  assert.equal(externalTriggerA.getAttribute("aria-expanded"), "false");
+  assert.equal(externalTriggerB.getAttribute("aria-expanded"), "false");
 });
 
 test("src/svelte avoids SvelteKit $app/env and $app/environment imports", () => {

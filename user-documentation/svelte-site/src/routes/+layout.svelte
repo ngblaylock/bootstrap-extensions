@@ -8,18 +8,22 @@
   type NavHref =
     | "/"
     | "/configuration"
+    | "/app-nav"
     | "/button"
     | "/container"
     | "/dev-tools"
+    | "/side-nav"
     | "/theme-switch"
     | "/toaster";
 
   const NAV_ITEMS: { href: NavHref; label: string }[] = [
     { href: "/", label: "Home" },
     { href: "/configuration", label: "Configuration" },
+    { href: "/app-nav", label: "AppNav" },
     { href: "/button", label: "Button" },
     { href: "/container", label: "Container" },
     { href: "/dev-tools", label: "Dev Tools" },
+    { href: "/side-nav", label: "SideNav" },
     { href: "/theme-switch", label: "Theme Switch" },
     { href: "/toaster", label: "Toaster" },
   ];
@@ -132,40 +136,36 @@
     ]}
   />
 
-  <div
-    class="bse-docs-layout flex-fill"
-    style:--bse-docs-top={import.meta.env.DEV ? "1rem" : undefined}
+  <BeSideNav
+    bind:isOpen={sidebarOpen}
+    class="flex-fill"
+    style="--bse-side-nav-width: 260px; --bse-side-nav-bg: var(--bse-base-1)"
   >
-    <aside
-      class={[
-        "bse-docs-sidebar offcanvas-md offcanvas-start border-end border-base-4 bg-base-1",
-        sidebarOpen && "show",
-      ]}
-      tabindex="-1"
-      aria-label="Svelte extensions"
-    >
-      <div class="offcanvas-header border-bottom border-base-4">
-        <h5 class="offcanvas-title">Bootstrap Extensions</h5>
-        <button
-          type="button"
-          class="btn-close"
-          aria-label="Close"
-          onclick={() => (sidebarOpen = false)}
-        ></button>
-      </div>
-      <div class="offcanvas-body flex-column p-3">
-        <a
-          href={resolve("/")}
-          class="d-none d-md-flex align-items-center gap-2 mb-3 link-base-i1 text-decoration-none"
-        >
-          <img
-            src={asset("favicon.svg")}
-            alt="Bootstrap Extensions Logo"
-            style="max-width: 32px"
-          />
-          <span class="h6 m-0">Bootstrap Extensions</span>
-        </a>
+    {#snippet header()}
+      <a
+        href={resolve("/")}
+        class="d-flex align-items-center gap-2 link-base-i1 text-decoration-none"
+      >
+        <img
+          src={asset("favicon.svg")}
+          alt="Bootstrap Extensions Logo"
+          style="max-width: 28px"
+        />
+        <span class="h6 m-0">Bootstrap Extensions</span>
+      </a>
+    {/snippet}
 
+    {#snippet tools()}
+      <BeThemeSwitch
+        order={["dark", "light"]}
+        size="sm"
+        id="mobile-theme-switch"
+        class="d-lg-none flex-shrink-0"
+      />
+    {/snippet}
+
+    {#snippet navContent()}
+      <div class="px-3">
         <div class="dropdown mb-3 bse-docs-switcher">
           <button
             class="btn btn-base-4 btn-sm w-100 d-flex align-items-center justify-content-between py-2 px-3"
@@ -246,14 +246,13 @@
             <a
               href={resolve(item.href)}
               class={["nav-link", isActiveRoute(item.href) && "active"]}
-              onclick={() => (sidebarOpen = false)}
             >
               {item.label}
             </a>
           {/each}
         </nav>
 
-        <div class="border-top p-3">
+        <div class="border-top pt-3">
           <fieldset>
             <legend class="h6">CSS Type</legend>
             <div class="form-check">
@@ -287,66 +286,35 @@
           </fieldset>
         </div>
       </div>
-    </aside>
+    {/snippet}
 
-    {#if sidebarOpen}
-      <div
-        class="offcanvas-backdrop fade show d-md-none"
-        aria-hidden="true"
-        onclick={() => (sidebarOpen = false)}
-      ></div>
-    {/if}
+    <header
+      class="navbar sticky-top d-none d-lg-flex bg-base-1 border-bottom border-base-4 px-3 px-md-4"
+      style:top={import.meta.env.DEV ? "1rem" : undefined}
+      style:z-index="1020"
+    >
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb mb-0 small">
+          {#if !activeNavItem || activeNavItem.href === "/"}
+            <li class="breadcrumb-item active" aria-current="page">Svelte 5</li>
+          {:else}
+            <li class="breadcrumb-item">
+              <a href={resolve("/")} class="link-base-i2 text-decoration-none">Svelte 5</a>
+            </li>
+            <li class="breadcrumb-item active" aria-current="page">
+              {activeNavItem.label}
+            </li>
+          {/if}
+        </ol>
+      </nav>
 
-    <div class="d-flex flex-column min-w-0">
-      <header
-        class="navbar sticky-top bg-base-1 border-bottom border-base-4 px-3 px-md-4"
-        style:top={import.meta.env.DEV ? "1rem" : undefined}
-        style:z-index="1020"
-      >
-        <div class="d-flex align-items-center gap-2">
-          <BeButton
-            colorVariant="outline-base-i2"
-            size="sm"
-            icon="mdi:menu"
-            class="d-md-none"
-            aria-label="Toggle navigation"
-            aria-expanded={sidebarOpen}
-            onclick={() => (sidebarOpen = !sidebarOpen)}
-          />
-          <a
-            href={resolve("/")}
-            class="navbar-brand d-flex d-md-none align-items-center gap-2 m-0 link-base-i1"
-          >
-            <img
-              src={asset("favicon.svg")}
-              alt="Bootstrap Extensions Logo"
-              style="max-width: 28px"
-            />
-            <span class="h6 m-0">Bootstrap Extensions</span>
-          </a>
-          <nav aria-label="breadcrumb" class="d-none d-md-block">
-            <ol class="breadcrumb mb-0 small">
-              {#if !activeNavItem || activeNavItem.href === "/"}
-                <li class="breadcrumb-item active" aria-current="page">Svelte 5</li>
-              {:else}
-                <li class="breadcrumb-item">
-                  <a href={resolve("/")} class="link-base-i2 text-decoration-none">Svelte 5</a>
-                </li>
-                <li class="breadcrumb-item active" aria-current="page">
-                  {activeNavItem.label}
-                </li>
-              {/if}
-            </ol>
-          </nav>
-        </div>
-
-        <BeThemeSwitch
-          order={["dark", "light"]}
-          size="sm"
-          id="main-theme-switch"
-          class="flex-shrink-0"
-        />
-      </header>
+      <BeThemeSwitch
+        order={["dark", "light"]}
+        size="sm"
+        id="main-theme-switch"
+        class="flex-shrink-0"
+      />
+    </header>
 
       <main class="flex-fill px-3 px-md-4 py-4">
         {@render children()}
@@ -437,8 +405,7 @@
           </div>
         </div>
       </footer>
-    </div>
-  </div>
+  </BeSideNav>
 
   <BeToaster />
 </div>
@@ -448,21 +415,7 @@
     fill: var(--bse-base-i1);
   }
 
-  .bse-docs-sidebar :global(.nav-link) {
+  :global(.side-nav .nav-link) {
     transition: none;
-  }
-
-  @media (min-width: 768px) {
-    .bse-docs-layout {
-      display: grid;
-      grid-template-columns: 260px minmax(0, 1fr);
-    }
-
-    .bse-docs-sidebar {
-      position: sticky;
-      top: var(--bse-docs-top, 0px);
-      height: calc(100vh - var(--bse-docs-top, 0px));
-      overflow-y: auto;
-    }
   }
 </style>

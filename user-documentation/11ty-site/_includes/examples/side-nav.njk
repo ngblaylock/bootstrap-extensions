@@ -1,0 +1,49 @@
+<div class="border rounded overflow-hidden mb-3" style="height: 320px;">
+  <div class="side-nav-container" style="min-height: 320px; height: 100%; --bse-side-nav-top-offset: 0px;">
+    <nav class="side-nav navbar" aria-label="Example side navigation">
+      <div class="side-nav-toolbar">
+        <button
+          type="button"
+          class="navbar-toggler d-lg-none"
+          data-bs-toggle="offcanvas"
+          data-bs-target="#exampleSideNavDrawer"
+          aria-controls="exampleSideNavDrawer"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div id="exampleSideNavDrawerLabel" class="side-nav-header">Section Menu</div>
+      </div>
+      <aside
+        class="offcanvas-lg offcanvas-start"
+        tabindex="-1"
+        id="exampleSideNavDrawer"
+        aria-labelledby="exampleSideNavDrawerLabel"
+      >
+        <div class="offcanvas-header d-lg-none border-bottom">
+          <div class="offcanvas-title h5 mb-0">Section Menu</div>
+          <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="offcanvas"
+            data-bs-target="#exampleSideNavDrawer"
+            aria-label="Close"
+          ></button>
+        </div>
+        <div class="offcanvas-body">
+          <ul class="nav flex-column px-3">
+            <li class="nav-item"><a class="nav-link active" href="#side-nav-demo">Overview</a></li>
+            <li class="nav-item"><a class="nav-link" href="#side-nav-demo">Settings</a></li>
+            <li class="nav-item"><a class="nav-link" href="#side-nav-demo">Members</a></li>
+          </ul>
+        </div>
+      </aside>
+    </nav>
+    <div id="side-nav-demo" class="side-nav-main p-4">
+      <h5 class="mb-2">Main Content</h5>
+      <p class="mb-0 text-body-secondary">
+        On mobile (&lt; lg), <code>.side-nav</code> collapses into a toolbar with a Bootstrap Offcanvas drawer. On desktop (lg+), it renders as a sticky sidebar.
+      </p>
+    </div>
+  </div>
+</div>

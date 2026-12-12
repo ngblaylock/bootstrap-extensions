@@ -1,6 +1,6 @@
 {
   "name": "@ngblaylock/bootstrap-extensions",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "description": "Commonly used code to extend or modify Bootstrap 5",
   "repository": "github:ngblaylock/bootstrap-extensions",
   "sass": "src/scss/bootstrap-extensions.scss",
@@ -26,6 +26,11 @@
       "types": "./types/theme-switcher.d.ts",
       "import": "./dist/js/theme-switcher/theme-switcher.min.mjs",
       "require": "./dist/js/theme-switcher/theme-switcher.min.cjs"
+    },
+    "./app-nav": {
+      "types": "./types/app-nav.d.ts",
+      "import": "./dist/js/app-nav/app-nav.min.mjs",
+      "require": "./dist/js/app-nav/app-nav.min.cjs"
     },
     "./svelte": {
       "types": "./dist/svelte/index.d.ts",

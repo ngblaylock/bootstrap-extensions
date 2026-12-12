@@ -75,4 +75,38 @@ export default [
       },
     ],
   },
+  {
+    input: `src/js/app-nav.js`,
+    output: [
+      {
+        file: `dist/js/app-nav/app-nav.cjs`,
+        format: "cjs",
+      },
+      {
+        file: `dist/js/app-nav/app-nav.min.cjs`,
+        format: "cjs",
+        plugins: [terser()],
+      },
+      {
+        file: `dist/js/app-nav/app-nav.mjs`,
+        format: "es",
+      },
+      {
+        file: `dist/js/app-nav/app-nav.min.mjs`,
+        format: "es",
+        plugins: [terser()],
+      },
+      {
+        file: `dist/js/app-nav/app-nav.js`,
+        name: "bseAppNav",
+        format: "umd",
+      },
+      {
+        file: `dist/js/app-nav/app-nav.min.js`,
+        name: "bseAppNav",
+        format: "umd",
+        plugins: [terser()],
+      },
+    ],
+  },
 ];
