@@ -80,7 +80,8 @@
     "svelte-site:dev": "npm --prefix user-documentation/svelte-site run dev",
     "svelte-site:check": "npm --prefix user-documentation/svelte-site run check",
     "check": "svelte-check --tsconfig ./tsconfig.svelte.json && tsc -p tsconfig.vite.json --noEmit && tsc -p tsconfig.js.json --noEmit && npm run svelte-site:check",
-    "test": "node --test"
+    "test": "node --test",
+    "version": "npm install --prefix user-documentation/svelte-site --package-lock-only && git add user-documentation/svelte-site/package-lock.json"
   },
   "keywords": [
     "Bootstrap 5"
