@@ -11,14 +11,14 @@
 </script>
 
 <div class="mb-3 hstack gap-2">
-  <BE.Button colorVariant="primary" size="sm" onclick={() => count++}>
+  <BeButton colorVariant="primary" size="sm" onclick={() => count++}>
     Increment State ({count})
-  </BE.Button>
+  </BeButton>
 </div>
 
-<BE.Debug isShown title="Reactive State" data={payload} />
+<BeDebug isShown title="Reactive State" data={payload} />
 
-<BE.Debug
+<BeDebug
   isShown
   title="Custom Shiki Theme (material-theme)"
   shikiTheme="material-theme"

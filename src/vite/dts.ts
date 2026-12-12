@@ -337,7 +337,7 @@ function pushBootstrapTypeHelpers(
 
 /**
  * Generates the contents of the ambient declaration file (e.g. `src/auto-imports.d.ts`)
- * with configurable Bootstrap type widening on `B.*`, synced `BseTypeOverrides` on `BE.*`,
+ * with configurable Bootstrap type widening on `B*`, synced `BseTypeOverrides` on `Be*`,
  * and top-level declarations for local global components.
  */
 export function generateDeclarationContent(
@@ -390,33 +390,21 @@ export function generateDeclarationContent(
 
   lines.push("declare global {");
 
-  if (options.bootstrapPrefix) {
+  if (options.bootstrapPrefix && components.bootstrap.size > 0) {
     lines.push("  // @winkintel/bootstrap-svelte");
-    if (components.bootstrap.size > 0) {
-      lines.push(`  const ${options.bootstrapPrefix}: {`);
-      for (const comp of sortEntries(components.bootstrap)) {
-        const typeExpr = summary.hasAnyBootstrapChanges
-          ? `WidenBootstrapTypes<${comp.typeImport}>`
-          : comp.typeImport;
-        lines.push(`    readonly ${comp.name}: ${typeExpr};`);
-      }
-      lines.push("  };");
-    } else {
-      lines.push(`  const ${options.bootstrapPrefix}: Record<string, never>;`);
+    for (const comp of sortEntries(components.bootstrap)) {
+      const typeExpr = summary.hasAnyBootstrapChanges
+        ? `WidenBootstrapTypes<${comp.typeImport}>`
+        : comp.typeImport;
+      lines.push(`  const ${options.bootstrapPrefix}${comp.name}: ${typeExpr};`);
     }
     lines.push("");
   }
 
-  if (options.extensionsPrefix) {
+  if (options.extensionsPrefix && components.extensions.size > 0) {
     lines.push("  // @ngblaylock/bootstrap-extensions/svelte");
-    if (components.extensions.size > 0) {
-      lines.push(`  const ${options.extensionsPrefix}: {`);
-      for (const comp of sortEntries(components.extensions)) {
-        lines.push(`    readonly ${comp.name}: ${comp.typeImport};`);
-      }
-      lines.push("  };");
-    } else {
-      lines.push(`  const ${options.extensionsPrefix}: Record<string, never>;`);
+    for (const comp of sortEntries(components.extensions)) {
+      lines.push(`  const ${options.extensionsPrefix}${comp.name}: ${comp.typeImport};`);
     }
     lines.push("");
   }

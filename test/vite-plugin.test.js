@@ -170,25 +170,25 @@ test("scans @winkintel/bootstrap-svelte, mock dist/svelte subpaths, and nested g
   }
 });
 
-test("transforms B.*, BE.* subpath imports, local globals, script blocks, and SCSS styles", () => {
+test("transforms B*, Be* subpath imports, local globals, script blocks, and SCSS styles", () => {
   const components = createMockComponents();
   const options = resolveOptions();
 
-  // 1. B.* standalone + nested compound tags, BE.* subpath rewriting, local global, SCSS + TS
+  // 1. B* standalone + nested compound tags, Be* subpath rewriting, local global, SCSS + TS
   const source = `<script lang="ts">
   let label: string = 'Save';
 </script>
 
-<!-- <B.Alert>ignored inside comment</B.Alert> -->
-<B.Card.Root>
-  <B.Card.Body>
-    <B.Button colorVariant="base-4">{label}</B.Button>
-    <B.ListGroup.Item>One</B.ListGroup.Item>
-    <BE.Button loading>Submit</BE.Button>
-    <BE.RichTextInput />
+<!-- <BAlert>ignored inside comment</BAlert> -->
+<BCard.Root>
+  <BCard.Body>
+    <BButton colorVariant="base-4">{label}</BButton>
+    <BListGroup.Item>One</BListGroup.Item>
+    <BeButton loading>Submit</BeButton>
+    <BeRichTextInput />
     <AdminCard />
-  </B.Card.Body>
-</B.Card.Root>
+  </BCard.Body>
+</BCard.Root>
 
 <style lang="scss">
   $btn-bg: red;
@@ -204,20 +204,16 @@ test("transforms B.*, BE.* subpath imports, local globals, script blocks, and SC
   assert.ok(res, "expected transform output");
   assert.match(
     res.code,
-    /import \{ Button as __bse_B_Button, Card as __bse_B_Card, ListGroup as __bse_B_ListGroup \} from '@winkintel\/bootstrap-svelte';/,
+    /import \{ Button as BButton, Card as BCard, ListGroup as BListGroup \} from '@winkintel\/bootstrap-svelte';/,
+  );
+  // Be* uses per-component subpaths, NOT the barrel
+  assert.match(
+    res.code,
+    /import \{ Button as BeButton \} from '@ngblaylock\/bootstrap-extensions\/svelte\/Button';/,
   );
   assert.match(
     res.code,
-    /const B = \{ Button: __bse_B_Button, Card: __bse_B_Card, ListGroup: __bse_B_ListGroup \};/,
-  );
-  // BE.* uses per-component subpaths, NOT the barrel
-  assert.match(
-    res.code,
-    /import \{ Button as __bse_BE_Button \} from '@ngblaylock\/bootstrap-extensions\/svelte\/Button';/,
-  );
-  assert.match(
-    res.code,
-    /import __bse_BE_RichTextInput from '@ngblaylock\/bootstrap-extensions\/svelte\/RichTextInput\.svelte';/,
+    /import BeRichTextInput from '@ngblaylock\/bootstrap-extensions\/svelte\/RichTextInput\.svelte';/,
   );
   assert.doesNotMatch(
     res.code,
@@ -225,13 +221,9 @@ test("transforms B.*, BE.* subpath imports, local globals, script blocks, and SC
   );
   assert.match(
     res.code,
-    /const BE = \{ Button: __bse_BE_Button, RichTextInput: __bse_BE_RichTextInput \};/,
-  );
-  assert.match(
-    res.code,
     /import AdminCard from '\$lib\/components\/global\/admin\/card\.svelte';/,
   );
-  assert.doesNotMatch(res.code, /__bse_B_Alert/);
+  assert.doesNotMatch(res.code, /Alert as BAlert/);
 
   // 2. Self-import skipping for local global component
   const selfRes = transformSvelteCode(
@@ -245,10 +237,10 @@ test("transforms B.*, BE.* subpath imports, local globals, script blocks, and SC
   // 3. Existing manual imports / declarations are not overridden
   const manualSource = `<script lang="ts">
   import { Button, RichTextInput } from '@ngblaylock/bootstrap-extensions/svelte';
-  const B = { Button };
+  const BButton = Button;
   import AdminCard from './custom.svelte';
 </script>
-<B.Button />
+<BButton />
 <Button />
 <RichTextInput />
 <AdminCard />`;
@@ -266,30 +258,30 @@ test("transforms B.*, BE.* subpath imports, local globals, script blocks, and SC
 
   // 4. <script module> and no <script> tag handling
   const moduleRes = transformSvelteCode(
-    `<script module>export const x = 1;</script>\n<B.Badge>New</B.Badge>`,
+    `<script module>export const x = 1;</script>\n<BBadge>New</BBadge>`,
     "/project/src/routes/mod.svelte",
     components,
     options,
   );
-  assert.ok(moduleRes?.code.includes("<script module>\n  import { Badge"));
+  assert.ok(moduleRes?.code.includes("<script module>\n  import { Badge as BBadge }"));
 
   const noScriptRes = transformSvelteCode(
-    `<B.Badge>Plain</B.Badge>`,
+    `<BBadge>Plain</BBadge>`,
     "/project/src/routes/plain.svelte",
     components,
     options,
   );
-  assert.ok(noScriptRes?.code.startsWith("<script>\n  import { Badge"));
+  assert.ok(noScriptRes?.code.startsWith("<script>\n  import { Badge as BBadge }"));
 });
 
 test("injects compile-time defaults before spread with explicit overrides and class merging", () => {
   const components = createMockComponents();
   const options = resolveOptions({
     defaults: {
-      "B.Badge": { isPill: true },
-      "B.Button": { size: "sm", class: "fw-semibold", value: "fallback" },
-      "B.Card.Root": { class: "shadow-sm" },
-      "BE.Button": { colorVariant: "secondary" },
+      BBadge: { isPill: true },
+      BButton: { size: "sm", class: "fw-semibold", value: "fallback" },
+      "BCard.Root": { class: "shadow-sm" },
+      BeButton: { colorVariant: "secondary" },
     },
   });
 
@@ -299,16 +291,16 @@ test("injects compile-time defaults before spread with explicit overrides and cl
   let val = $state("bound");
 </script>
 
-<B.Badge>Default</B.Badge>
-<B.Badge isPill={false}>Override</B.Badge>
-<B.Button {...rest}>Spread</B.Button>
-<B.Button class="ms-2" bind:value={val}>Static Class</B.Button>
-<B.Button class="ms-2 {cls}">Interpolated Class</B.Button>
-<B.Button class={cls}>Expr Class</B.Button>
-<B.Card.Root>
-  <B.Card.Body>No card-root leak</B.Card.Body>
-</B.Card.Root>
-<BE.Button loading>BSE Default</BE.Button>`;
+<BBadge>Default</BBadge>
+<BBadge isPill={false}>Override</BBadge>
+<BButton {...rest}>Spread</BButton>
+<BButton class="ms-2" bind:value={val}>Static Class</BButton>
+<BButton class="ms-2 {cls}">Interpolated Class</BButton>
+<BButton class={cls}>Expr Class</BButton>
+<BCard.Root>
+  <BCard.Body>No card-root leak</BCard.Body>
+</BCard.Root>
+<BeButton loading>BSE Default</BeButton>`;
 
   const res = transformSvelteCode(
     source,
@@ -319,41 +311,41 @@ test("injects compile-time defaults before spread with explicit overrides and cl
   assert.ok(res);
 
   // Scalar/boolean defaults and explicit override preservation
-  assert.match(res.code, /<B\.Badge isPill=\{true\}>Default<\/B\.Badge>/);
-  assert.match(res.code, /<B\.Badge isPill=\{false\}>Override<\/B\.Badge>/);
+  assert.match(res.code, /<BBadge isPill=\{true\}>Default<\/BBadge>/);
+  assert.match(res.code, /<BBadge isPill=\{false\}>Override<\/BBadge>/);
 
   // Defaults placed BEFORE {...rest}
   assert.match(
     res.code,
-    /<B\.Button size="sm" class="fw-semibold" value="fallback" \{\.\.\.rest\}>/,
+    /<BButton size="sm" class="fw-semibold" value="fallback" \{\.\.\.rest\}>/,
   );
 
   // bind:value prevents default value injection, and static class merges cleanly
   assert.match(
     res.code,
-    /<B\.Button size="sm" class="fw-semibold ms-2" bind:value=\{val\}>/,
+    /<BButton size="sm" class="fw-semibold ms-2" bind:value=\{val\}>/,
   );
 
   // Interpolated class merges cleanly
   assert.match(
     res.code,
-    /<B\.Button size="sm" value="fallback" class="fw-semibold ms-2 \{cls\}">/,
+    /<BButton size="sm" value="fallback" class="fw-semibold ms-2 \{cls\}">/,
   );
 
   // Expression class merges via array class syntax
   assert.match(
     res.code,
-    /<B\.Button size="sm" value="fallback" class=\{\["fw-semibold", cls\]\}>/,
+    /<BButton size="sm" value="fallback" class=\{\["fw-semibold", cls\]\}>/,
   );
 
-  // Compound component specificity: B.Card.Root gets shadow-sm, B.Card.Body does not
-  assert.match(res.code, /<B\.Card\.Root class="shadow-sm">/);
-  assert.match(res.code, /<B\.Card\.Body>No card-root leak<\/B\.Card\.Body>/);
+  // Compound component specificity: BCard.Root gets shadow-sm, BCard.Body does not
+  assert.match(res.code, /<BCard\.Root class="shadow-sm">/);
+  assert.match(res.code, /<BCard\.Body>No card-root leak<\/BCard\.Body>/);
 
-  // BE.* default injected alongside BE.* auto-import
+  // Be* default injected alongside Be* auto-import
   assert.match(
     res.code,
-    /<BE\.Button colorVariant="secondary" loading>BSE Default<\/BE\.Button>/,
+    /<BeButton colorVariant="secondary" loading>BSE Default<\/BeButton>/,
   );
 });
 
@@ -420,7 +412,7 @@ function runDtsTypeCheck(dtsContent, validCode, invalidCode) {
   }
 }
 
-test("generated auto-imports.d.ts widens B.* color variants and validates via TypeScript compiler", () => {
+test("generated auto-imports.d.ts widens B* color variants and validates via TypeScript compiler", () => {
   const components = {
     ...createMockComponents(),
     extensions: scanBseComponents(repoRoot),
@@ -446,10 +438,9 @@ test("generated auto-imports.d.ts widens B.* color variants and validates via Ty
   const dtsContent = generateDeclarationContent(components, options);
 
   assert.match(dtsContent, /type WidenBootstrapTypes<T>/);
-  assert.match(dtsContent, /readonly Button: WidenBootstrapTypes</);
-  assert.match(dtsContent, /readonly Card: WidenBootstrapTypes</);
-  assert.match(dtsContent, /const BE: \{/);
-  assert.match(dtsContent, /readonly Container: typeof import\('@ngblaylock\/bootstrap-extensions\/svelte\/Container\.svelte'\)\.default;/);
+  assert.match(dtsContent, /const BButton: WidenBootstrapTypes</);
+  assert.match(dtsContent, /const BCard: WidenBootstrapTypes</);
+  assert.match(dtsContent, /const BeContainer: typeof import\('@ngblaylock\/bootstrap-extensions\/svelte\/Container\.svelte'\)\.default;/);
   assert.match(dtsContent, /const AdminCard:/);
 
   const { validErrors, invalidErrors } = runDtsTypeCheck(
@@ -461,35 +452,35 @@ import { toaster$ } from '@ngblaylock/bootstrap-extensions/svelte/Toaster';
 declare const internals: ComponentInternals;
 
 // Valid widened colorVariant / backgroundColorVariant / borderColorVariant across standalone, union, and compound components
-B.Button(internals, { colorVariant: 'base-4' });
-B.Button(internals, { colorVariant: 'outline-base-i1', href: '/about' });
-B.Button(internals, { colorVariant: 'contrast', type: 'submit', value: 'Go' });
-B.Button(internals, { colorVariant: 'my-custom-brand' });
-B.Badge(internals, { colorVariant: 'text-bg-base-2', isPill: true });
-B.ListGroup.Item(internals, { colorVariant: 'base-i2' });
-B.Table.Root(internals, { colorVariant: 'base-3', borderColorVariant: 'border-brand' });
-B.Table.Row(internals, { colorVariant: 'my-row-theme' });
-B.Dropdown.Toggle(internals, { colorVariant: 'outline-base-3' });
-B.ProgressBar(internals, { backgroundColorVariant: 'bg-brand', valueNow: 50 });
+BButton(internals, { colorVariant: 'base-4' });
+BButton(internals, { colorVariant: 'outline-base-i1', href: '/about' });
+BButton(internals, { colorVariant: 'contrast', type: 'submit', value: 'Go' });
+BButton(internals, { colorVariant: 'my-custom-brand' });
+BBadge(internals, { colorVariant: 'text-bg-base-2', isPill: true });
+BListGroup.Item(internals, { colorVariant: 'base-i2' });
+BTable.Root(internals, { colorVariant: 'base-3', borderColorVariant: 'border-brand' });
+BTable.Row(internals, { colorVariant: 'my-row-theme' });
+BDropdown.Toggle(internals, { colorVariant: 'outline-base-3' });
+BProgressBar(internals, { backgroundColorVariant: 'bg-brand', valueNow: 50 });
 
 // Non-color components remain typed cleanly
-type CardRootProps = ComponentProps<typeof B.Card.Root>;
+type CardRootProps = ComponentProps<typeof BCard.Root>;
 const cardProps: CardRootProps = { class: 'shadow-sm' };
 void cardProps;
 
-// Real BE.Button and BE.Container types
-BE.Button(internals, { colorVariant: 'base-4', icon: 'mdi:check' });
-BE.Button(internals, { iconLeft: 'mdi:content-save', loading: true });
-BE.Button(internals, { iconRight: 'mdi:arrow-right', loading: 'grow', href: '/about' });
-BE.Button(internals, { type: 'submit', value: 'Go', colorVariant: 'outline-base-i1' });
-BE.Container(internals, { maxBreakpoint: 'md', isFluid: true, breakpoint: 'lg', elementType: 'main' });
+// Real BeButton and BeContainer types
+BeButton(internals, { colorVariant: 'base-4', icon: 'mdi:check' });
+BeButton(internals, { iconLeft: 'mdi:content-save', loading: true });
+BeButton(internals, { iconRight: 'mdi:arrow-right', loading: 'grow', href: '/about' });
+BeButton(internals, { type: 'submit', value: 'Go', colorVariant: 'outline-base-i1' });
+BeContainer(internals, { maxBreakpoint: 'md', isFluid: true, breakpoint: 'lg', elementType: 'main' });
 
 // Real core BSE components (ThemeSwitch, DevToolbar, DevNote, DevMqHelper)
-BE.ThemeSwitch(internals, { order: ['dark', 'light'], colorScheme: 'light' });
-BE.ThemeSwitch(internals, { colorScheme: 'auto' });
-BE.DevNote(internals, { title: 'TODO', icon: 'mdi:tools', isShown: false });
-BE.DevMqHelper(internals, { isShown: true });
-BE.DevToolbar(internals, {
+BeThemeSwitch(internals, { order: ['dark', 'light'], colorScheme: 'light' });
+BeThemeSwitch(internals, { colorScheme: 'auto' });
+BeDevNote(internals, { title: 'TODO', icon: 'mdi:tools', isShown: false });
+BeDevMqHelper(internals, { isShown: true });
+BeDevToolbar(internals, {
   title: 'Dev',
   isCollapsible: true,
   hasMqHelper: true,
@@ -497,7 +488,7 @@ BE.DevToolbar(internals, {
 });
 
 // Shared app utilities (Debug & Toaster / toaster$)
-BE.Debug(internals, {
+BeDebug(internals, {
   data: { hello: 'world' },
   title: 'Payload',
   maxHeight: '240px',
@@ -505,7 +496,7 @@ BE.Debug(internals, {
   darkShikiTheme: 'material-theme',
   isShown: true,
 });
-BE.Toaster(internals, { placement: 'top-end', isFixed: true });
+BeToaster(internals, { placement: 'top-end', isFixed: true });
 const id = toaster$.add({ message: 'Saved', colorVariant: 'success', title: 'Done', delay: 3000, isDismissible: true });
 toaster$.add('Simple message');
 toaster$.danger('Failed', { doAutohide: false });
@@ -514,40 +505,40 @@ toaster$.dismiss(id);
 toaster$.clear();
 void toaster$.toasts;
 
-// Typed defaults config accepts widened B.* and BE.* props across compound components
+// Typed defaults config accepts widened B* and Be* props across compound components
 autoImportComponents({
   defaults: {
-    'B.Badge': { isPill: true, colorVariant: 'text-bg-base-3' },
-    'B.Button': { size: 'sm', colorVariant: 'contrast' },
-    'B.Card.Root': { class: 'shadow-sm' },
-    'B.ListGroup.Item': { colorVariant: 'base-i2', isActive: true },
-    'BE.Button': { colorVariant: 'secondary', loading: 'grow' },
-    'BE.Container': { maxBreakpoint: 'lg' },
-    'BE.ThemeSwitch': { colorScheme: 'light', order: ['light', 'dark'] },
-    'BE.DevToolbar': { isCollapsible: false, hasMqHelper: false },
-    'BE.Debug': { maxHeight: '400px', shikiTheme: 'github-light', darkShikiTheme: 'material-theme', isShown: false },
-    'BE.Toaster': { placement: 'bottom-start' },
+    BBadge: { isPill: true, colorVariant: 'text-bg-base-3' },
+    BButton: { size: 'sm', colorVariant: 'contrast' },
+    'BCard.Root': { class: 'shadow-sm' },
+    'BListGroup.Item': { colorVariant: 'base-i2', isActive: true },
+    BeButton: { colorVariant: 'secondary', loading: 'grow' },
+    BeContainer: { maxBreakpoint: 'lg' },
+    BeThemeSwitch: { colorScheme: 'light', order: ['light', 'dark'] },
+    BeDevToolbar: { isCollapsible: false, hasMqHelper: false },
+    BeDebug: { maxHeight: '400px', shikiTheme: 'github-light', darkShikiTheme: 'material-theme', isShown: false },
+    BeToaster: { placement: 'bottom-start' },
   },
 });
 `,
     `import type { ComponentInternals } from 'svelte';
 declare const internals: ComponentInternals;
 // Invalid size/loading/elementType literals should STILL fail TS check
-B.Button(internals, { size: 'invalid-size' });
-BE.Button(internals, { loading: 'invalid' as unknown as 'invalid' });
-BE.Container(internals, { elementType: 'table' });
+BButton(internals, { size: 'invalid-size' });
+BeButton(internals, { loading: 'invalid' as unknown as 'invalid' });
+BeContainer(internals, { elementType: 'table' });
 `,
   );
 
   assert.deepEqual(
     validErrors,
     [],
-    "expected zero TypeScript errors on widened B.* calls and typed defaults",
+    "expected zero TypeScript errors on widened B* calls and typed defaults",
   );
   assert.equal(
     invalidErrors.length,
     3,
-    "expected 3 TypeScript errors for invalid B.Button/BE.Button/BE.Container props",
+    "expected 3 TypeScript errors for invalid BButton/BeButton/BeContainer props",
   );
 });
 
@@ -563,17 +554,17 @@ test("default strict types mode keeps stock Bootstrap types and rejects opt-in B
     dtsContent,
     `import type { ComponentInternals } from 'svelte';
 declare const internals: ComponentInternals;
-B.Button(internals, { colorVariant: 'primary' });
-B.Badge(internals, { colorVariant: 'text-bg-success' });
-BE.Button(internals, { colorVariant: 'outline-secondary' });
-B.Col(internals, { sizing: 12, offset: 2 });
+BButton(internals, { colorVariant: 'primary' });
+BBadge(internals, { colorVariant: 'text-bg-success' });
+BeButton(internals, { colorVariant: 'outline-secondary' });
+BCol(internals, { sizing: 12, offset: 2 });
 `,
     `import type { ComponentInternals } from 'svelte';
 declare const internals: ComponentInternals;
-B.Button(internals, { colorVariant: 'base-4' });
-B.Button(internals, { colorVariant: 'contrast' });
-BE.Button(internals, { colorVariant: 'base-4' });
-B.Button(internals, { colorVariant: 'typo-color' });
+BButton(internals, { colorVariant: 'base-4' });
+BButton(internals, { colorVariant: 'contrast' });
+BeButton(internals, { colorVariant: 'base-4' });
+BButton(internals, { colorVariant: 'typo-color' });
 `,
   );
 
@@ -600,19 +591,19 @@ test("types.themeColors replace removes default Bootstrap variants and allows cu
     `import type { ComponentInternals } from 'svelte';
 import { toaster$ } from '@ngblaylock/bootstrap-extensions/svelte/Toaster';
 declare const internals: ComponentInternals;
-B.Button(internals, { colorVariant: 'yellow' });
-B.Button(internals, { colorVariant: 'outline-red' });
-B.Badge(internals, { colorVariant: 'text-bg-green' });
-B.Table.Root(internals, { borderColorVariant: 'border-blue' });
-BE.Button(internals, { colorVariant: 'blue' });
+BButton(internals, { colorVariant: 'yellow' });
+BButton(internals, { colorVariant: 'outline-red' });
+BBadge(internals, { colorVariant: 'text-bg-green' });
+BTable.Root(internals, { borderColorVariant: 'border-blue' });
+BeButton(internals, { colorVariant: 'blue' });
 toaster$.add({ message: 'ok', colorVariant: 'green' });
 `,
     `import type { ComponentInternals } from 'svelte';
 declare const internals: ComponentInternals;
-B.Button(internals, { colorVariant: 'primary' });
-B.Badge(internals, { colorVariant: 'text-bg-primary' });
-BE.Button(internals, { colorVariant: 'primary' });
-B.Button(internals, { colorVariant: 'base-4' });
+BButton(internals, { colorVariant: 'primary' });
+BBadge(internals, { colorVariant: 'text-bg-primary' });
+BeButton(internals, { colorVariant: 'primary' });
+BButton(internals, { colorVariant: 'base-4' });
 `,
   );
 
@@ -640,17 +631,17 @@ test("types.gridBreakpoints, spacers, and gridColumns customize Container, Table
     dtsContent,
     `import type { ComponentInternals } from 'svelte';
 declare const internals: ComponentInternals;
-B.Container(internals, { breakpoint: '3xl' });
-BE.Container(internals, { maxBreakpoint: '3xl' });
-B.ListGroup.Root(internals, { horizontalOnBreakpoint: '3xl' });
-B.Col(internals, { sizing: 24, offset: 23, order: 6 });
-B.Col(internals, { sizing: { md: 18, '3xl': '*' }, order: { '3xl': 'auto' } });
+BContainer(internals, { breakpoint: '3xl' });
+BeContainer(internals, { maxBreakpoint: '3xl' });
+BListGroup.Root(internals, { horizontalOnBreakpoint: '3xl' });
+BCol(internals, { sizing: 24, offset: 23, order: 6 });
+BCol(internals, { sizing: { md: 18, '3xl': '*' }, order: { '3xl': 'auto' } });
 `,
     `import type { ComponentInternals } from 'svelte';
 declare const internals: ComponentInternals;
-B.Col(internals, { sizing: 25 });
-B.Col(internals, { offset: 24 });
-B.Container(internals, { breakpoint: 'xs' });
+BCol(internals, { sizing: 25 });
+BCol(internals, { offset: 24 });
+BContainer(internals, { breakpoint: 'xs' });
 `,
   );
 
@@ -667,7 +658,7 @@ test("autoImportComponents Vite plugin lifecycle writes auto-imports.d.ts and tr
     );
 
     const plugin = autoImportComponents({
-      defaults: { "B.Badge": { isPill: true } },
+      defaults: { BBadge: { isPill: true } },
     });
 
     assert.equal(plugin.name, "bse-auto-import-components");
@@ -682,34 +673,34 @@ test("autoImportComponents Vite plugin lifecycle writes auto-imports.d.ts and tr
 
     if (typeof plugin.transform === "function") {
       const transformed = plugin.transform(
-        `<B.Badge colorVariant="base-3">Hi</B.Badge>`,
+        `<BBadge colorVariant="base-3">Hi</BBadge>`,
         path.join(tmpDir, "src/App.svelte"),
       );
       assert.ok(transformed && typeof transformed === "object");
-      assert.match(transformed.code, /<B\.Badge isPill=\{true\} colorVariant="base-3">/);
-      assert.match(transformed.code, /Badge as __bse_B_Badge/);
+      assert.match(transformed.code, /<BBadge isPill=\{true\} colorVariant="base-3">/);
+      assert.match(transformed.code, /Badge as BBadge/);
 
       // Skips virtual style modules and ?raw imports
       assert.equal(
         plugin.transform(
-          `<B.Badge />`,
+          `<BBadge />`,
           path.join(tmpDir, "src/App.svelte?svelte&type=style&lang.css"),
         ),
         undefined,
       );
       assert.equal(
-        plugin.transform(`<B.Badge />`, path.join(tmpDir, "src/App.svelte?raw")),
+        plugin.transform(`<BBadge />`, path.join(tmpDir, "src/App.svelte?raw")),
         undefined,
       );
 
       // Skips non-.svelte files and node_modules
       assert.equal(
-        plugin.transform(`<B.Badge />`, path.join(tmpDir, "src/app.ts")),
+        plugin.transform(`<BBadge />`, path.join(tmpDir, "src/app.ts")),
         undefined,
       );
       assert.equal(
         plugin.transform(
-          `<B.Badge />`,
+          `<BBadge />`,
           path.join(tmpDir, "node_modules/pkg/Badge.svelte"),
         ),
         undefined,

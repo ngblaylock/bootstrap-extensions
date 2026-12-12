@@ -9,17 +9,17 @@
 <h1>Button</h1>
 
 <p>
-  <code>BE.Button</code> wraps <code>@winkintel/bootstrap-svelte</code>'s <code>Button</code> with
+  <code>BeButton</code> wraps <code>@winkintel/bootstrap-svelte</code>'s <code>Button</code> with
   widened <code>colorVariant</code> types, <code>@iconify/svelte</code> icon props, and the native
   CSS <code>data-bse-loading</code> spinner state (automatically disabling and setting
   <code>aria-busy="true"</code> while loading).
 </p>
 
-<ComponentDoc title="B.Button vs. BE.Button" example="ButtonComparison">
+<ComponentDoc title="BButton vs. BeButton" example="ButtonComparison">
   {#snippet children()}
     <p class="mb-0">
       Both approaches work identically with BSE themes and loading styles. Use
-      <code>B.Button</code> with HTML attributes directly, or <code>BE.Button</code> for shorthand props.
+      <code>BButton</code> with HTML attributes directly, or <code>BeButton</code> for shorthand props.
     </p>
   {/snippet}
 </ComponentDoc>
@@ -31,7 +31,7 @@
 <ComponentDoc title="Icons &amp; Sizes" example="ButtonIcons">
   {#snippet children()}
     <p class="mb-0">
-      <code>BE.Button</code> uses <code>@iconify/svelte</code>, so you can mix any popular icon set
+      <code>BeButton</code> uses <code>@iconify/svelte</code>, so you can mix any popular icon set
       such as Material Design Icons (<code>mdi:*</code>), Bootstrap Icons (<code>bi:*</code>), or
       Font Awesome (<code>fa6-solid:*</code>).
     </p>

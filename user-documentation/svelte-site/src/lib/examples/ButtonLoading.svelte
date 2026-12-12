@@ -1,8 +1,8 @@
 <div class="hstack gap-2 flex-wrap">
-  <BE.Button colorVariant="primary" loading>Border</BE.Button>
-  <BE.Button colorVariant="outline-secondary" loading="border">
+  <BeButton colorVariant="primary" loading>Border</BeButton>
+  <BeButton colorVariant="outline-secondary" loading="border">
     Outline Border
-  </BE.Button>
-  <BE.Button colorVariant="contrast" loading>Contrast</BE.Button>
-  <BE.Button colorVariant="base-i1" loading="grow">Grow</BE.Button>
+  </BeButton>
+  <BeButton colorVariant="contrast" loading>Contrast</BeButton>
+  <BeButton colorVariant="base-i1" loading="grow">Grow</BeButton>
 </div>

@@ -7,7 +7,7 @@ export declare function resolveOptions(options?: AutoImportComponentsOptions): R
 export declare function scanBootstrapComponents(projectRoot: string, overrideDistDir?: string): Map<string, ComponentSource>;
 /**
  * Scans `@ngblaylock/bootstrap-extensions/dist/svelte` for BSE components
- * so each `<BE.Component>` can be rewritten to a tree-shaken per-component subpath import.
+ * so each `<BeComponent>` can be rewritten to a tree-shaken per-component subpath import.
  */
 export declare function scanBseComponents(projectRoot: string, overrideDistDir?: string): Map<string, ComponentSource>;
 /**

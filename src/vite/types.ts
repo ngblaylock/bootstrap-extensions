@@ -66,7 +66,7 @@ type NestedComponentDefaults<Prefix extends string, T> = [
   : UnionToIntersection<
       {
         [K in keyof T & string]: [ExtractSvelteProps<T[K]>] extends [never]
-          ? FlattenComponentDefaults<`${Prefix}.${K}`, T[K], 1>
+          ? FlattenComponentDefaults<`${Prefix}${K}`, T[K], 1>
           : unknown;
       }[keyof T & string]
     >;
@@ -78,7 +78,9 @@ type FlattenComponentDefaults<Prefix extends string, T, Depth extends number = 0
   : {
       [K in keyof T & string as [ExtractSvelteProps<T[K]>] extends [never]
         ? never
-        : `${Prefix}.${K}`]?: ExtractSvelteProps<T[K]>;
+        : Depth extends 0
+          ? `${Prefix}${K}`
+          : `${Prefix}.${K}`]?: ExtractSvelteProps<T[K]>;
     } & (Depth extends 0 ? NestedComponentDefaults<Prefix, T> : unknown);
 
 type BootstrapModule = typeof import("@winkintel/bootstrap-svelte");
@@ -86,7 +88,7 @@ type ExtensionsModule = typeof import("@ngblaylock/bootstrap-extensions/svelte")
 
 export type TypedComponentDefaults =
   FlattenComponentDefaults<"B", BootstrapModule> &
-    FlattenComponentDefaults<"BE", ExtensionsModule>;
+    FlattenComponentDefaults<"Be", ExtensionsModule>;
 
 export type ComponentDefaults = TypedComponentDefaults &
   Record<string, Record<string, unknown> | undefined>;
@@ -133,16 +135,16 @@ export interface AutoImportTypesOptions {
 
 export interface AutoImportComponentsOptions {
   /**
-   * Prefix for `@winkintel/bootstrap-svelte` components (e.g., `<B.Button>`).
-   * Set to `false` to disable `B.*` auto-importing.
+   * Prefix for `@winkintel/bootstrap-svelte` components (e.g., `<BButton>`, `<BNavbar.Root>`).
+   * Set to `false` to disable `B*` auto-importing.
    * @default "B"
    */
   bootstrapPrefix?: string | false;
 
   /**
-   * Prefix for `@ngblaylock/bootstrap-extensions/svelte` components (e.g., `<BE.Button>`).
-   * Set to `false` to disable `BE.*` auto-importing.
-   * @default "BE"
+   * Prefix for `@ngblaylock/bootstrap-extensions/svelte` components (e.g., `<BeButton>`).
+   * Set to `false` to disable `Be*` auto-importing.
+   * @default "Be"
    */
   extensionsPrefix?: string | false;
 
@@ -167,12 +169,12 @@ export interface AutoImportComponentsOptions {
   dts?: string | false;
 
   /**
-   * App-wide compile-time default props injected into matching `<B.*>` / `<BE.*>` tags.
+   * App-wide compile-time default props injected into matching `<B*>` / `<Be*>` tags.
    */
   defaults?: ComponentDefaults;
 
   /**
-   * Opt-in Bootstrap & BSE type configuration for `B.*` and `BE.*` in `src/auto-imports.d.ts`.
+   * Opt-in Bootstrap & BSE type configuration for `B*` and `Be*` in `src/auto-imports.d.ts`.
    */
   types?: AutoImportTypesOptions;
 }

@@ -110,7 +110,7 @@
 </svelte:head>
 
 <div class="d-flex flex-column min-vh-100">
-  <BE.DevToolbar
+  <BeDevToolbar
     title="Development (Svelte Docs)"
     links={[
       {
@@ -304,7 +304,7 @@
         style:z-index="1020"
       >
         <div class="d-flex align-items-center gap-2">
-          <BE.Button
+          <BeButton
             colorVariant="outline-base-i2"
             size="sm"
             icon="mdi:menu"
@@ -340,7 +340,7 @@
           </nav>
         </div>
 
-        <BE.ThemeSwitch
+        <BeThemeSwitch
           order={["dark", "light"]}
           size="sm"
           id="main-theme-switch"
@@ -440,7 +440,7 @@
     </div>
   </div>
 
-  <BE.Toaster />
+  <BeToaster />
 </div>
 
 <style>

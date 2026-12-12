@@ -1,20 +1,20 @@
 <div class="vstack gap-3">
-  <B.Container class="container-max-md bg-base-2 border border-base-4 rounded p-3">
-    <strong>B.Container</strong> with <code>class="container-max-md"</code>
+  <BContainer class="container-max-md bg-base-2 border border-base-4 rounded p-3">
+    <strong>BContainer</strong> with <code>class="container-max-md"</code>
     (caps max-width at 720px on md+ viewports)
-  </B.Container>
+  </BContainer>
 
-  <BE.Container
+  <BeContainer
     maxBreakpoint="md"
     class="bg-base-3 border border-base-4 rounded p-3"
   >
-    <strong>BE.Container</strong> with <code>maxBreakpoint="md"</code>
-  </BE.Container>
+    <strong>BeContainer</strong> with <code>maxBreakpoint="md"</code>
+  </BeContainer>
 
-  <BE.Container
+  <BeContainer
     maxBreakpoint="sm"
     class="bg-base-4 border border-base-4 rounded p-3"
   >
-    <strong>BE.Container</strong> with <code>maxBreakpoint="sm"</code> (540px max)
-  </BE.Container>
+    <strong>BeContainer</strong> with <code>maxBreakpoint="sm"</code> (540px max)
+  </BeContainer>
 </div>

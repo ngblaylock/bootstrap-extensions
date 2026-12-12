@@ -1,4 +1,4 @@
-<BE.DevToolbar
+<BeDevToolbar
   isShown
   title="Preview Toolbar"
   isCollapsible={false}

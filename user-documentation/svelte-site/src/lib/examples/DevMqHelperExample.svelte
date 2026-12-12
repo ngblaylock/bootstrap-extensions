@@ -2,11 +2,11 @@
   let showHelper = $state(false);
 </script>
 
-<BE.Button
+<BeButton
   colorVariant={showHelper ? "danger" : "primary"}
   onclick={() => (showHelper = !showHelper)}
 >
   {showHelper ? "Hide" : "Show"} Bottom-Right MQ Helper
-</BE.Button>
+</BeButton>
 
-<BE.DevMqHelper isShown={showHelper} />
+<BeDevMqHelper isShown={showHelper} />

@@ -11,9 +11,9 @@ export default defineConfig({
   plugins: [
     autoImportComponents({
       defaults: {
-        "B.Badge": { isPill: true },
-        "B.Card.Root": { class: "shadow-sm" },
-        "BE.Button": { colorVariant: "secondary" },
+        "BBadge": { isPill: true },
+        "BCard.Root": { class: "shadow-sm" },
+        "BeButton": { colorVariant: "secondary" },
       },
     }),
     sveltekit(),
@@ -113,7 +113,7 @@ import "@ngblaylock/bootstrap-extensions/css";
 </p>
 <CodeBlock code={cssImportSnippet} lang="ts" class="mb-4" />
 
-<h2>Option 1: Vite Auto-Imports (<code>B.*</code> &amp; <code>BE.*</code>)</h2>
+<h2>Option 1: Vite Auto-Imports (<code>B*</code> &amp; <code>Be*</code>)</h2>
 <p>
   The Vite plugin in <code>@ngblaylock/bootstrap-extensions/vite</code> automatically imports
   components from both libraries — plus your own shared components in
@@ -130,21 +130,21 @@ import "@ngblaylock/bootstrap-extensions/css";
   </thead>
   <tbody>
     <tr>
-      <td><code>B.*</code></td>
+      <td><code>B*</code></td>
       <td><code>@winkintel/bootstrap-svelte</code></td>
       <td>
-        Core Bootstrap 5 components (<code>B.Button</code>, <code>B.Badge</code>,
-        <code>B.Card.Root</code>, <code>B.Modal</code>, and more), with expanded color types so
+        Core Bootstrap 5 components (<code>BButton</code>, <code>BBadge</code>,
+        <code>BCard.Root</code>, <code>BModal</code>, and more), with expanded color types so
         Bootstrap Extensions colors and custom theme names work without TypeScript errors.
       </td>
     </tr>
     <tr>
-      <td><code>BE.*</code></td>
+      <td><code>Be*</code></td>
       <td><code>@ngblaylock/bootstrap-extensions/svelte</code></td>
       <td>
         Extra components built on top of WinkIntel, Iconify, and Bootstrap Extensions CSS/JS
-        (<code>BE.Button</code>, <code>BE.Container</code>, <code>BE.ThemeSwitch</code>,
-        <code>BE.Toaster</code>, and dev tools).
+        (<code>BeButton</code>, <code>BeContainer</code>, <code>BeThemeSwitch</code>,
+        <code>BeToaster</code>, and dev tools).
       </td>
     </tr>
   </tbody>
@@ -152,31 +152,31 @@ import "@ngblaylock/bootstrap-extensions/css";
 
 <ul>
   <li>
-    <strong>Opt-in flexible Bootstrap &amp; BSE types</strong> — By default, <code>B.*</code> and
-    <code>BE.*</code> keep strict Bootstrap 5 types so typos fail checks. Use <code>types</code> in
+    <strong>Opt-in flexible Bootstrap &amp; BSE types</strong> — By default, <code>B*</code> and
+    <code>Be*</code> keep strict Bootstrap 5 types so typos fail checks. Use <code>types</code> in
     <code>vite.config.ts</code> to extend, replace, or exclude <code>themeColors</code> (including
     <code>base-*</code> and <code>contrast</code>), <code>gridBreakpoints</code>,
     <code>spacers</code>, and <code>gridColumns</code> to match your Sass setup.
   </li>
   <li>
-    <strong>Smaller bundles</strong> — Each <code>&lt;BE.*&gt;</code> tag only imports the exact
+    <strong>Smaller bundles</strong> — Each <code>&lt;Be*&gt;</code> tag only imports the exact
     component you used, so heavy optional tools like <code>shiki</code> aren't included unless you
-    use <code>BE.Debug</code>.
+    use <code>BeDebug</code>.
   </li>
   <li>
     <strong>App-wide default props</strong> — Set shared defaults in <code>vite.config.ts</code>
-    (like making every <code>B.Badge</code> a pill) while still allowing any component to override
+    (like making every <code>BBadge</code> a pill) while still allowing any component to override
     them.
   </li>
 </ul>
 
 <CodeBlock code={viteSnippet} lang="ts" class="mb-4" />
 
-<ComponentDoc title="Expanded B.* Color Variants" example="VitePluginWidened">
+<ComponentDoc title="Expanded B* Color Variants" example="VitePluginWidened">
   {#snippet children()}
     <p class="mb-0">
       Pass Bootstrap Extensions <code>base-*</code> and <code>contrast</code> variants directly to
-      <code>B.Button</code> and <code>B.Badge</code> with no TypeScript errors.
+      <code>BButton</code> and <code>BBadge</code> with no TypeScript errors.
     </p>
   {/snippet}
 </ComponentDoc>
@@ -213,14 +213,14 @@ import "@ngblaylock/bootstrap-extensions/css";
 <CodeBlock code={typesSnippet} lang="ts" class="mb-4" />
 
 <p>
-  If you don't use the Vite plugin, you can still override <code>BE.*</code> types by augmenting
+  If you don't use the Vite plugin, you can still override <code>Be*</code> types by augmenting
   <code>BseTypeOverrides</code> in your <code>src/app.d.ts</code>:
 </p>
 <CodeBlock code={moduleAugmentationSnippet} lang="ts" class="mb-4" />
 
 <h2>Option 2: Manual Imports (Without Prefixes)</h2>
 <p>
-  If you prefer standard imports without <code>B.*</code> or <code>BE.*</code>, import components
+  If you prefer standard imports without <code>B*</code> or <code>Be*</code>, import components
   directly from <code>@winkintel/bootstrap-svelte</code> and
   <code>@ngblaylock/bootstrap-extensions/svelte</code>.
 </p>

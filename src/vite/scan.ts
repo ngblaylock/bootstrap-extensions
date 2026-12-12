@@ -26,7 +26,7 @@ export function resolveOptions(
     extensionsPrefix:
       options.extensionsPrefix === false
         ? false
-        : (options.extensionsPrefix ?? "BE"),
+        : (options.extensionsPrefix ?? "Be"),
     globalDir:
       options.globalDir === false
         ? false
@@ -156,7 +156,7 @@ export function scanBootstrapComponents(
 
 /**
  * Scans `@ngblaylock/bootstrap-extensions/dist/svelte` for BSE components
- * so each `<BE.Component>` can be rewritten to a tree-shaken per-component subpath import.
+ * so each `<BeComponent>` can be rewritten to a tree-shaken per-component subpath import.
  */
 export function scanBseComponents(
   projectRoot: string,

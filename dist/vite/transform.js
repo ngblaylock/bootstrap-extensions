@@ -162,7 +162,7 @@ function buildExtensionImportLine(comp, alias) {
 /**
  * Transforms a `.svelte` file by:
  * 1. Injecting default props configured in `options.defaults` (compile-time AST edits).
- * 2. Auto-importing `B.*` (`@winkintel/bootstrap-svelte`), `BE.*` (per-component subpath imports),
+ * 2. Auto-importing `B*` (`@winkintel/bootstrap-svelte`), `Be*` (per-component subpath imports),
  *    and local global components.
  */
 export function transformSvelteCode(code, id, components, options) {
@@ -174,26 +174,27 @@ export function transformSvelteCode(code, id, components, options) {
     const neededGlobals = new Map();
     const bPrefix = options.bootstrapPrefix;
     const bePrefix = options.extensionsPrefix;
-    const bDeclared = bPrefix !== false && isAlreadyDeclaredOrImported(code, bPrefix);
-    const beDeclared = bePrefix !== false && isAlreadyDeclaredOrImported(code, bePrefix);
     const registerName = (tagName) => {
-        const parts = tagName.split(".");
-        const root = parts[0];
-        if (bPrefix !== false && root === bPrefix && parts.length >= 2) {
-            if (!bDeclared) {
-                const comp = components.bootstrap.get(parts[1]);
-                if (comp)
-                    neededBootstrap.set(comp.name, comp);
-            }
-            return;
-        }
-        if (bePrefix !== false && root === bePrefix && parts.length >= 2) {
-            if (!beDeclared) {
-                const comp = components.extensions.get(parts[1]);
-                if (comp)
+        const root = tagName.split(".")[0];
+        if (bePrefix !== false && root.startsWith(bePrefix) && root.length > bePrefix.length) {
+            const compName = root.slice(bePrefix.length);
+            const comp = components.extensions.get(compName);
+            if (comp) {
+                if (!isAlreadyDeclaredOrImported(code, root)) {
                     neededExtensions.set(comp.name, comp);
+                }
+                return;
             }
-            return;
+        }
+        if (bPrefix !== false && root.startsWith(bPrefix) && root.length > bPrefix.length) {
+            const compName = root.slice(bPrefix.length);
+            const comp = components.bootstrap.get(compName);
+            if (comp) {
+                if (!isAlreadyDeclaredOrImported(code, root)) {
+                    neededBootstrap.set(comp.name, comp);
+                }
+                return;
+            }
         }
         const globalComp = components.globals.get(root);
         if (globalComp) {
@@ -215,45 +216,40 @@ export function transformSvelteCode(code, id, components, options) {
             edits.push(...collectDefaultPropEdits(code, node, defaults));
         }
     });
-    // Also scan non-comment expressions/scripts for `B.Foo` / `BE.Foo` (e.g. <svelte:component this={B.Button} />)
+    // Also scan non-comment expressions/scripts for `BFoo` / `BeFoo` (e.g. <svelte:component this={BButton} />)
     const codeWithoutComments = code.replace(/<!--[\s\S]*?-->/g, "");
-    if (bPrefix !== false && !bDeclared) {
-        const bRegex = new RegExp(`\\b${escapeRegExp(bPrefix)}\\.([A-Z]\\w*)\\b`, "g");
+    if (bPrefix !== false) {
+        const bRegex = new RegExp(`\\b${escapeRegExp(bPrefix)}([A-Z]\\w*)\\b`, "g");
         for (const match of codeWithoutComments.matchAll(bRegex)) {
             const comp = components.bootstrap.get(match[1]);
-            if (comp)
+            if (comp && !isAlreadyDeclaredOrImported(code, match[0])) {
                 neededBootstrap.set(comp.name, comp);
+            }
         }
     }
-    if (bePrefix !== false && !beDeclared) {
-        const beRegex = new RegExp(`\\b${escapeRegExp(bePrefix)}\\.([A-Z]\\w*)\\b`, "g");
+    if (bePrefix !== false) {
+        const beRegex = new RegExp(`\\b${escapeRegExp(bePrefix)}([A-Z]\\w*)\\b`, "g");
         for (const match of codeWithoutComments.matchAll(beRegex)) {
             const comp = components.extensions.get(match[1]);
-            if (comp)
+            if (comp && !isAlreadyDeclaredOrImported(code, match[0])) {
                 neededExtensions.set(comp.name, comp);
+            }
         }
     }
     const importLines = [];
     if (neededBootstrap.size > 0 && bPrefix !== false) {
         const sorted = Array.from(neededBootstrap.values()).sort((a, b) => a.name.localeCompare(b.name));
         const specifiers = sorted
-            .map((c) => `${c.name} as __bse_${bPrefix}_${c.name}`)
+            .map((c) => `${c.name} as ${bPrefix}${c.name}`)
             .join(", ");
-        const entries = sorted
-            .map((c) => `${c.name}: __bse_${bPrefix}_${c.name}`)
-            .join(", ");
-        importLines.push(`import { ${specifiers} } from '@winkintel/bootstrap-svelte';`, `const ${bPrefix} = { ${entries} };`);
+        importLines.push(`import { ${specifiers} } from '@winkintel/bootstrap-svelte';`);
     }
     if (neededExtensions.size > 0 && bePrefix !== false) {
         const sorted = Array.from(neededExtensions.values()).sort((a, b) => a.name.localeCompare(b.name));
         for (const comp of sorted) {
-            const alias = `__bse_${bePrefix}_${comp.name}`;
+            const alias = `${bePrefix}${comp.name}`;
             importLines.push(buildExtensionImportLine(comp, alias));
         }
-        const entries = sorted
-            .map((c) => `${c.name}: __bse_${bePrefix}_${c.name}`)
-            .join(", ");
-        importLines.push(`const ${bePrefix} = { ${entries} };`);
     }
     if (neededGlobals.size > 0) {
         const sorted = Array.from(neededGlobals.values()).sort((a, b) => a.name.localeCompare(b.name));

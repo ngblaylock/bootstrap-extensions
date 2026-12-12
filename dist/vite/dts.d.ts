@@ -1,7 +1,7 @@
 import type { ResolvedAutoImportOptions, ScannedComponents } from "./types.js";
 /**
  * Generates the contents of the ambient declaration file (e.g. `src/auto-imports.d.ts`)
- * with configurable Bootstrap type widening on `B.*`, synced `BseTypeOverrides` on `BE.*`,
+ * with configurable Bootstrap type widening on `B*`, synced `BseTypeOverrides` on `Be*`,
  * and top-level declarations for local global components.
  */
 export declare function generateDeclarationContent(components: ScannedComponents, options: ResolvedAutoImportOptions): string;

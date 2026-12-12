@@ -15,7 +15,7 @@
   work across SvelteKit 2, SvelteKit 3, and plain Vite).
 </p>
 
-<h2>DevNote (<code>BE.DevNote</code>)</h2>
+<h2>DevNote (<code>BeDevNote</code>)</h2>
 <ComponentDoc example="DevNoteExample" />
 
 <h3>Props</h3>
@@ -56,13 +56,13 @@
   </tbody>
 </table>
 
-<h2>Debug (<code>BE.Debug</code>)</h2>
+<h2>Debug (<code>BeDebug</code>)</h2>
 <ComponentDoc example="DebugExample">
   {#snippet children()}
     <p class="mb-0">
       Inspects any value with <strong>Shiki</strong> JSON syntax highlighting synced with
       Bootstrap's light/dark theme. Install optional peer dependency <code>shiki</code> when using
-      <code>BE.Debug</code> — per-component subpath rewriting ensures apps that don't use
+      <code>BeDebug</code> — per-component subpath rewriting ensures apps that don't use
       <code>Debug</code> never bundle Shiki.
     </p>
   {/snippet}
@@ -130,7 +130,7 @@
   </tbody>
 </table>
 
-<h2>DevToolbar (<code>BE.DevToolbar</code>)</h2>
+<h2>DevToolbar (<code>BeDevToolbar</code>)</h2>
 <ComponentDoc example="DevToolbarExample">
   {#snippet children()}
     <p class="mb-0">
@@ -198,7 +198,7 @@
       <td><code>hasMqHelper</code></td>
       <td><code>boolean</code></td>
       <td><code>true</code></td>
-      <td>Renders <code>&lt;BE.DevMqHelper /&gt;</code> when the toolbar is visible.</td>
+      <td>Renders <code>&lt;BeDevMqHelper /&gt;</code> when the toolbar is visible.</td>
     </tr>
     <tr>
       <td><code>isShown</code></td>
@@ -215,7 +215,7 @@
   </tbody>
 </table>
 
-<h2>DevMqHelper (<code>BE.DevMqHelper</code>)</h2>
+<h2>DevMqHelper (<code>BeDevMqHelper</code>)</h2>
 <ComponentDoc example="DevMqHelperExample" />
 
 <h3>Props</h3>

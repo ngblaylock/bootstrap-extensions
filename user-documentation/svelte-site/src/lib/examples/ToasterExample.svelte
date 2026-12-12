@@ -3,13 +3,13 @@
 </script>
 
 <div class="hstack gap-2 flex-wrap">
-  <BE.Button
+  <BeButton
     colorVariant="info"
     onclick={() => toaster$.add("Simple default message.")}
   >
     Default Toast
-  </BE.Button>
-  <BE.Button
+  </BeButton>
+  <BeButton
     colorVariant="success"
     onclick={() =>
       toaster$.add({
@@ -18,20 +18,20 @@
       })}
   >
     Success Toast
-  </BE.Button>
-  <BE.Button
+  </BeButton>
+  <BeButton
     colorVariant="warning"
     onclick={() => toaster$.warning("Unsaved draft expires soon.")}
   >
     Warning Toast
-  </BE.Button>
-  <BE.Button
+  </BeButton>
+  <BeButton
     colorVariant="danger"
     onclick={() => toaster$.danger("Could not reach the server.")}
   >
     Error Toast
-  </BE.Button>
-  <BE.Button
+  </BeButton>
+  <BeButton
     colorVariant="base-i1"
     onclick={() =>
       toaster$.add({
@@ -41,8 +41,8 @@
       })}
   >
     Base Variant
-  </BE.Button>
-  <BE.Button colorVariant="outline-contrast" onclick={() => toaster$.clear()}>
+  </BeButton>
+  <BeButton colorVariant="outline-contrast" onclick={() => toaster$.clear()}>
     Clear All
-  </BE.Button>
+  </BeButton>
 </div>

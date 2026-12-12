@@ -9,12 +9,12 @@
 <h1>Container</h1>
 
 <p>
-  <code>BE.Container</code> wraps <code>@winkintel/bootstrap-svelte</code>'s <code>Container</code>
+  <code>BeContainer</code> wraps <code>@winkintel/bootstrap-svelte</code>'s <code>Container</code>
   and adds <code>maxBreakpoint</code>, mapping to the Bootstrap Extensions
   <code>.container-max-&lt;bp&gt;</code> utility classes.
 </p>
 
-<ComponentDoc title="B.Container vs. BE.Container" example="ContainerComparison" />
+<ComponentDoc title="BContainer vs. BeContainer" example="ContainerComparison" />
 
 <h2>Props</h2>
 <table class="table">

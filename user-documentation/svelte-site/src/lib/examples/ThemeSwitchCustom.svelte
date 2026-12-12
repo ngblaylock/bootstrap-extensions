@@ -7,17 +7,17 @@
 </script>
 
 <div class="hstack gap-3 flex-wrap">
-  <BE.ThemeSwitch icons={ICONS} />
+  <BeThemeSwitch icons={ICONS} />
 
-  <BE.ThemeSwitch>
+  <BeThemeSwitch>
     {#snippet children({ theme, toggle })}
-      <BE.Button
+      <BeButton
         colorVariant="outline-base-i2"
         iconLeft={ICONS[theme ?? "system"]}
         onclick={toggle}
       >
         Theme: {theme ?? "system"}
-      </BE.Button>
+      </BeButton>
     {/snippet}
-  </BE.ThemeSwitch>
+  </BeThemeSwitch>
 </div>

@@ -9,7 +9,7 @@
 <h1>Theme Switch</h1>
 
 <p>
-  <code>BE.ThemeSwitch</code> renders a <code>.theme-switch</code> checkbox and safely calls
+  <code>BeThemeSwitch</code> renders a <code>.theme-switch</code> checkbox and safely calls
   <code>themeSwitcher.initTheme()</code> inside Svelte's <code>onMount()</code> for SSR/SPA
   compatibility.
 </p>
@@ -54,7 +54,7 @@
       <td><code>icons</code></td>
       <td><code>Partial&lt;Record&lt;'light' | 'dark' | 'system', BseIcon&gt;&gt;</code></td>
       <td>—</td>
-      <td>Renders an icon-only <code>BE.Button</code> with custom Iconify icons per mode.</td>
+      <td>Renders an icon-only <code>BeButton</code> with custom Iconify icons per mode.</td>
     </tr>
     <tr>
       <td><code>colorVariant</code></td>

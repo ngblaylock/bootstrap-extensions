@@ -30,8 +30,8 @@ export {
 export { isAlreadyDeclaredOrImported, transformSvelteCode } from "./transform.js";
 
 /**
- * Vite plugin for auto-importing `@winkintel/bootstrap-svelte` (`B.*`),
- * `@ngblaylock/bootstrap-extensions/svelte` (`BE.*` via per-component subpaths),
+ * Vite plugin for auto-importing `@winkintel/bootstrap-svelte` (`B*`, e.g. `<BButton>`),
+ * `@ngblaylock/bootstrap-extensions/svelte` (`Be*` via per-component subpaths, e.g. `<BeButton>`),
  * and local global Svelte components, with widened color variant types and
  * compile-time default prop injection.
  */

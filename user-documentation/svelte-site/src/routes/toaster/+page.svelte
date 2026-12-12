@@ -3,7 +3,7 @@
   import ComponentDoc from "#lib/components/ComponentDoc.svelte";
 
   const layoutSnippet = `<!-- src/routes/+layout.svelte -->
-<BE.Toaster placement="bottom-end" />`;
+<BeToaster placement="bottom-end" />`;
 </script>
 
 <svelte:head>
@@ -13,9 +13,9 @@
 <h1>Toaster &amp; <code>toaster$</code></h1>
 
 <p>
-  <code>BE.Toaster</code> renders active toast notifications using
+  <code>BeToaster</code> renders active toast notifications using
   <code>@winkintel/bootstrap-svelte</code>'s <code>Toast</code>, backed by the single
-  <code>toaster$</code> reactive store. Mount <code>&lt;BE.Toaster /&gt;</code> once in your root
+  <code>toaster$</code> reactive store. Mount <code>&lt;BeToaster /&gt;</code> once in your root
   layout, then call <code>toaster$.add(...)</code> from anywhere in your app.
 </p>
 
@@ -54,12 +54,12 @@
     <tr>
       <td><code>toaster$.toasts</code></td>
       <td><code>ToastItem[]</code> (read-only reactive getter)</td>
-      <td>The active toast queue rendered by <code>&lt;BE.Toaster /&gt;</code>.</td>
+      <td>The active toast queue rendered by <code>&lt;BeToaster /&gt;</code>.</td>
     </tr>
   </tbody>
 </table>
 
-<h2><code>BE.Toaster</code> Props</h2>
+<h2><code>BeToaster</code> Props</h2>
 <table class="table">
   <thead>
     <tr>
