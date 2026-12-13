@@ -7,6 +7,7 @@ export { default as DevMqHelper } from "./DevMqHelper.svelte";
 export { default as DevNote } from "./DevNote.svelte";
 export { default as DevToolbar } from "./DevToolbar.svelte";
 export { default as SegmentedControl } from "./SegmentedControl.svelte";
+export { default as Select } from "./Select.svelte";
 export { default as SideNav } from "./SideNav.svelte";
 export { default as ThemeSwitch } from "./ThemeSwitch.svelte";
 export { Toaster, toaster$ } from "./Toaster/index.js";
@@ -24,6 +25,9 @@ export type {
   BseIcon,
   DevToolbarLink,
   SegmentedControlItem,
+  SelectOption,
+  SelectOptionGroup,
+  SelectOptionInput,
 } from "./types.js";
 
 export type {

@@ -1,0 +1,435 @@
+$bse-prefix: "bse-" !default;
+$select-max-height: 300px !default;
+$select-animation-timing: 0.2s !default;
+$select-chip-gap: 6px !default;
+$select-chip-bg: var(--#{$prefix}primary) !default;
+$select-chip-color: $white !default;
+$select-z-index: 1055 !default;
+
+@keyframes bse-select-chip-in {
+  0% {
+    transform: scale(0);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.bse-select {
+  position: relative;
+  width: 100%;
+
+  .bse-select-trigger {
+    --#{$prefix}form-select-bg-img: #{escape-svg($form-select-indicator)};
+    --#{$bse-prefix}select-deselect-img: #{escape-svg($btn-close-bg)};
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    position: relative;
+    width: 100%;
+    text-align: left;
+    user-select: none;
+    cursor: pointer;
+    font-family: $form-select-font-family;
+    @include font-size($form-select-font-size);
+    font-weight: $form-select-font-weight;
+    line-height: $form-select-line-height;
+    color: $form-select-color;
+    padding: $form-select-padding-y $form-select-indicator-padding
+      $form-select-padding-y $form-select-padding-x;
+    border: $form-select-border-width solid $input-border-color;
+    background-color: $form-select-bg;
+    background-image:
+      var(--#{$prefix}form-select-bg-img),
+      var(--#{$prefix}form-select-bg-icon, none);
+    background-repeat: no-repeat;
+    background-position: $form-select-bg-position;
+    background-size: $form-select-bg-size;
+    overflow: hidden;
+    @include border-radius($form-select-border-radius, 0);
+    @include box-shadow($form-select-box-shadow);
+    @include transition($form-select-transition);
+
+    &:focus,
+    &:focus-visible,
+    &.is-open {
+      border-color: $form-select-focus-border-color;
+      outline: 0;
+      @if $enable-shadows {
+        @include box-shadow(
+          $form-select-box-shadow,
+          $form-select-focus-box-shadow
+        );
+      } @else {
+        box-shadow: $form-select-focus-box-shadow;
+      }
+    }
+
+    &.form-select-sm {
+      padding-top: $form-select-padding-y-sm;
+      padding-bottom: $form-select-padding-y-sm;
+      padding-left: $form-select-padding-x-sm;
+      @include font-size($form-select-font-size-sm);
+      @include border-radius($form-select-border-radius-sm);
+    }
+
+    &.form-select-lg {
+      padding-top: $form-select-padding-y-lg;
+      padding-bottom: $form-select-padding-y-lg;
+      padding-left: $form-select-padding-x-lg;
+      @include font-size($form-select-font-size-lg);
+      @include border-radius($form-select-border-radius-lg);
+    }
+
+    &.is-valid {
+      border-color: $form-feedback-valid-color;
+      padding-right: $form-select-feedback-icon-padding-end;
+      --#{$prefix}form-select-bg-icon: #{escape-svg($form-feedback-icon-valid)};
+      background-position:
+        $form-select-bg-position,
+        $form-select-feedback-icon-position;
+      background-size:
+        $form-select-bg-size,
+        $form-select-feedback-icon-size;
+
+      &:focus,
+      &:focus-visible,
+      &.is-open {
+        border-color: $form-feedback-valid-color;
+        box-shadow: 0 0 0 $input-focus-width rgba($form-feedback-valid-color, $input-btn-focus-color-opacity);
+      }
+    }
+
+    &.is-invalid {
+      border-color: $form-feedback-invalid-color;
+      padding-right: $form-select-feedback-icon-padding-end;
+      --#{$prefix}form-select-bg-icon: #{escape-svg($form-feedback-icon-invalid)};
+      background-position:
+        $form-select-bg-position,
+        $form-select-feedback-icon-position;
+      background-size:
+        $form-select-bg-size,
+        $form-select-feedback-icon-size;
+
+      &:focus,
+      &:focus-visible,
+      &.is-open {
+        border-color: $form-feedback-invalid-color;
+        box-shadow: 0 0 0 $input-focus-width rgba($form-feedback-invalid-color, $input-btn-focus-color-opacity);
+      }
+    }
+
+    &:disabled,
+    &.disabled {
+      color: $form-select-disabled-color;
+      background-color: $form-select-disabled-bg;
+      border-color: $form-select-disabled-border-color;
+      cursor: default;
+      pointer-events: none;
+
+      .bse-select-deselect,
+      .bse-select-chip-delete {
+        display: none;
+      }
+    }
+  }
+
+  .bse-select-values {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--#{$bse-prefix}select-chip-gap, #{$select-chip-gap});
+    flex: 1 1 100%;
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
+  }
+
+  .bse-select-placeholder {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    color: $input-placeholder-color;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .bse-select-single {
+    display: block;
+    min-width: 0;
+    flex: 1 1 auto;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .bse-select-chip {
+    display: inline-flex;
+    align-items: center;
+    width: fit-content;
+    max-width: 100%;
+    background-color: var(--#{$bse-prefix}select-chip-bg, #{$select-chip-bg});
+    color: var(--#{$bse-prefix}select-chip-color, #{$select-chip-color});
+    border-radius: $badge-border-radius;
+    animation: bse-select-chip-in $transition-fade ease-out both;
+
+    .bse-select-chip-text {
+      flex: 1 1 auto;
+      min-width: 0;
+      font-size: 0.75rem;
+      line-height: 1.1;
+      padding: $badge-padding-y $badge-padding-x;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .bse-select-chip-delete {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 0;
+      background: transparent;
+      color: inherit;
+      padding: $badge-padding-y $badge-padding-x;
+      border-left: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+      cursor: pointer;
+      line-height: 1;
+      opacity: 0.85;
+
+      &:hover {
+        opacity: 1;
+      }
+
+      &:focus-visible {
+        outline: 2px solid currentColor;
+        outline-offset: -2px;
+      }
+    }
+  }
+
+  .bse-select-max {
+    display: inline-flex;
+    align-items: center;
+    font-size: 0.75rem;
+    line-height: 1.1;
+    padding: $badge-padding-y $badge-padding-x;
+    background-color: var(--#{$bse-prefix}base-4, var(--#{$prefix}secondary-bg));
+    color: var(--#{$bse-prefix}base-i1, var(--#{$prefix}body-color));
+    border-radius: $badge-border-radius;
+  }
+
+  .bse-select-deselect {
+    --#{$bse-prefix}deselect-size: 1.25rem;
+    flex: 0 0 auto;
+    width: var(--#{$bse-prefix}deselect-size);
+    height: var(--#{$bse-prefix}deselect-size);
+    margin-left: 0.35rem;
+    border: 0;
+    padding: 0;
+    background-color: transparent;
+    background-image: var(--#{$bse-prefix}select-deselect-img);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 55%;
+    opacity: 0.625;
+    cursor: pointer;
+    transition: $transition-fade;
+
+    &:hover {
+      opacity: 1;
+    }
+  }
+
+  .bse-select-dropdown {
+    position: absolute;
+    left: 0;
+    right: 0;
+    display: flex;
+    flex-direction: column;
+    max-height: var(--#{$bse-prefix}select-max-height, #{$select-max-height});
+    border: $dropdown-border-width solid $dropdown-border-color;
+    background-color: $dropdown-bg;
+    color: $dropdown-color;
+    border-radius: $dropdown-border-radius;
+    box-shadow: $dropdown-box-shadow;
+    overflow: hidden;
+    z-index: var(--#{$bse-prefix}select-z-index, #{$select-z-index});
+    transition:
+      opacity var(--#{$bse-prefix}select-animation-timing, #{$select-animation-timing}) ease,
+      transform var(--#{$bse-prefix}select-animation-timing, #{$select-animation-timing}) ease;
+
+    &.bse-select-fixed {
+      position: fixed;
+      right: auto;
+    }
+
+    &.bse-select-dir-below {
+      top: calc(100% + 2px);
+      transform-origin: center top;
+
+      .bse-select-search {
+        border-bottom: $border-width solid $dropdown-divider-bg;
+      }
+    }
+
+    &.bse-select-dir-above {
+      bottom: calc(100% + 2px);
+      transform-origin: center bottom;
+      flex-direction: column-reverse;
+
+      .bse-select-search {
+        border-top: $border-width solid $dropdown-divider-bg;
+      }
+    }
+  }
+
+  .bse-select-search {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: $dropdown-padding-y $dropdown-padding-x;
+
+    input {
+      flex: 1 1 auto;
+      width: 100%;
+      min-width: 0;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      color: inherit;
+      font-size: inherit;
+      line-height: inherit;
+      padding: $dropdown-item-padding-y $dropdown-item-padding-x;
+
+      &::placeholder {
+        color: $input-placeholder-color;
+      }
+    }
+
+    .bse-select-add {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 0;
+      background: transparent;
+      color: inherit;
+      padding: $dropdown-item-padding-y $dropdown-item-padding-x;
+      opacity: 0.7;
+      cursor: pointer;
+      transition: $transition-fade;
+
+      &:hover {
+        opacity: 1;
+      }
+    }
+  }
+
+  .bse-select-list {
+    flex: 1 1 auto;
+    overflow-x: hidden;
+    overflow-y: auto;
+    padding: $dropdown-padding-y $dropdown-padding-x;
+  }
+
+  .bse-select-empty {
+    color: $text-muted;
+    padding: $dropdown-item-padding-y $dropdown-item-padding-x;
+  }
+
+  .bse-select-optgroup-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: $dropdown-header-padding-y $dropdown-header-padding-x;
+    color: $dropdown-header-color;
+    @include font-size($font-size-sm);
+    font-weight: 600;
+  }
+
+  .bse-select-optgroup-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    padding: 0;
+    cursor: pointer;
+    text-align: left;
+    flex: 1 1 auto;
+  }
+
+  .bse-select-optgroup-selectall {
+    border: 0;
+    background: transparent;
+    color: var(--#{$prefix}primary);
+    font-size: 0.75rem;
+    font-weight: 500;
+    padding: 0.125rem 0.25rem;
+    cursor: pointer;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  .bse-select-option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    width: 100%;
+    border: 0;
+    background: transparent;
+    text-align: left;
+    padding: $dropdown-item-padding-y $dropdown-item-padding-x;
+    color: $dropdown-color;
+    user-select: none;
+    cursor: pointer;
+
+    &:hover:not(:disabled),
+    &.is-highlighted:not(:disabled) {
+      color: $dropdown-link-hover-color;
+      background-color: $dropdown-link-hover-bg;
+    }
+
+    &.is-selected:not(:disabled) {
+      color: $dropdown-link-active-color;
+      background-color: $dropdown-link-active-bg;
+    }
+
+    &:disabled {
+      color: $dropdown-link-disabled-color;
+      cursor: default;
+      pointer-events: none;
+    }
+  }
+
+  .bse-select-highlight {
+    background-color: var(--#{$prefix}highlight-bg);
+    color: var(--#{$prefix}highlight-color);
+    padding: 0;
+  }
+}
+
+@if $enable-dark-mode {
+  @include color-mode(dark) {
+    .bse-select {
+      .bse-select-trigger {
+        --#{$prefix}form-select-bg-img: #{escape-svg($form-select-indicator-dark)};
+
+        .bse-select-deselect {
+          filter: $btn-close-white-filter;
+        }
+      }
+    }
+  }
+}

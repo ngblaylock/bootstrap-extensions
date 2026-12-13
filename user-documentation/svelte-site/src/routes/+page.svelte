@@ -1,8 +1,9 @@
 <script lang="ts">
+  import Icon from "@iconify/svelte";
   import { resolve } from "$app/paths";
   import CodeBlock from "#lib/components/CodeBlock.svelte";
 
-  const installSnippet = `npm install @ngblaylock/bootstrap-extensions@v${__BSE_VERSION__} @winkintel/bootstrap-svelte @iconify/svelte`;
+  const installSnippet = `npm install --save-exact @ngblaylock/bootstrap-extensions@${__BSE_VERSION__} @winkintel/bootstrap-svelte @iconify/svelte`;
 </script>
 
 <svelte:head>
@@ -29,6 +30,18 @@
 </p>
 
 <div class="alert alert-warning">
+  <div class="d-flex align-items-center gap-2 fw-bold mb-1">
+    <Icon icon="mdi:alert-outline" width="20" height="20" aria-hidden="true" />
+    <span>Warning: Before you start...</span>
+  </div>
+  <p class="mb-0">
+    Expect breaking changes while in Beta (<code>v0.x.x</code>). I'm rapidly building this with
+    AI and working out the kinks as I go, so pin an exact version when running
+    <code>npm install</code> (for example with <code>--save-exact</code>).
+  </p>
+</div>
+
+<div class="alert alert-info">
   Svelte, <code>@winkintel/bootstrap-svelte</code>, <code>@iconify/svelte</code>,
   <code>shiki</code>, and Vite are all optional. If you only use the CSS or plain JS parts of
   Bootstrap Extensions, you don't need to install any of them. Also, the Svelte components depend on

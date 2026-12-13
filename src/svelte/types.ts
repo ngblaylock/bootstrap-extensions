@@ -130,3 +130,35 @@ export interface SegmentedControlItem<T = unknown> {
   /** Disables this individual segment. */
   disabled?: boolean;
 }
+
+export interface SelectOption<T = unknown> {
+  /** Visible label for the option. */
+  label: string;
+  /** Bound value when this option is selected. */
+  value: T;
+  /** Optional secondary description shown under/beside the label. */
+  description?: string;
+  /** Disables this individual option. */
+  disabled?: boolean;
+}
+
+export interface SelectOptionGroup<T = unknown> {
+  /** Group heading label. */
+  label: string;
+  /** Options within this group. */
+  options: (SelectOption<T> | string | number)[];
+  /** Allow collapsing/expanding this group in the dropdown. */
+  isCollapsible?: boolean;
+  /** Initial open state when `isCollapsible` is true (defaults to `true`). */
+  isOpen?: boolean;
+  /** Show a "Select all / Deselect all" action in multi-select mode. */
+  hasSelectAll?: boolean;
+  /** Target this group when creating new options via `isCreatable`. */
+  isCreatable?: boolean;
+}
+
+export type SelectOptionInput<T = unknown> =
+  | SelectOption<T>
+  | SelectOptionGroup<T>
+  | string
+  | number;

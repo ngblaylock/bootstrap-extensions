@@ -14,6 +14,7 @@
     | "/container"
     | "/dev-tools"
     | "/segmented-control"
+    | "/select"
     | "/side-nav"
     | "/theme-switch"
     | "/toaster";
@@ -27,6 +28,7 @@
     { href: "/container", label: "Container" },
     { href: "/dev-tools", label: "Dev Tools" },
     { href: "/segmented-control", label: "SegmentedControl" },
+    { href: "/select", label: "Select" },
     { href: "/side-nav", label: "SideNav" },
     { href: "/theme-switch", label: "Theme Switch" },
     { href: "/toaster", label: "Toaster" },
