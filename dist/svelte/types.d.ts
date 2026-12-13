@@ -105,4 +105,29 @@ export interface SelectOptionGroup<T = unknown> {
     isCreatable?: boolean;
 }
 export type SelectOptionInput<T = unknown> = SelectOption<T> | SelectOptionGroup<T> | string | number;
+export interface TipTapJsonMark {
+    type: string;
+    attrs?: Record<string, unknown>;
+}
+export interface TipTapJsonNode {
+    type: string;
+    attrs?: Record<string, unknown>;
+    content?: TipTapJsonNode[];
+    marks?: TipTapJsonMark[];
+    text?: string;
+}
+export type RichTextFormat = "html" | "json";
+export interface RichTextInputIcons {
+    bold?: BseIcon;
+    italic?: BseIcon;
+    underline?: BseIcon;
+    strike?: BseIcon;
+    bulletList?: BseIcon;
+    orderedList?: BseIcon;
+    blockquote?: BseIcon;
+    highlight?: BseIcon;
+    link?: BseIcon;
+    undo?: BseIcon;
+    redo?: BseIcon;
+}
 export {};

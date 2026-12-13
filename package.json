@@ -95,6 +95,10 @@
   "license": "ISC",
   "peerDependencies": {
     "@iconify/svelte": "^5.0.0",
+    "@tiptap/core": "^3.0.0",
+    "@tiptap/extension-highlight": "^3.0.0",
+    "@tiptap/extensions": "^3.0.0",
+    "@tiptap/starter-kit": "^3.0.0",
     "@winkintel/bootstrap-svelte": "^2.0.0",
     "bootstrap": "^5.3.0",
     "shiki": "^3.0.0 || ^4.0.0",
@@ -103,6 +107,18 @@
   },
   "peerDependenciesMeta": {
     "@iconify/svelte": {
+      "optional": true
+    },
+    "@tiptap/core": {
+      "optional": true
+    },
+    "@tiptap/extension-highlight": {
+      "optional": true
+    },
+    "@tiptap/extensions": {
+      "optional": true
+    },
+    "@tiptap/starter-kit": {
       "optional": true
     },
     "@winkintel/bootstrap-svelte": {
@@ -128,6 +144,10 @@
     "@rollup/plugin-terser": "^0.4.4",
     "@sveltejs/package": "^3.0.3",
     "@sveltejs/vite-plugin-svelte": "^7.3.3",
+    "@tiptap/core": "^3.35.2",
+    "@tiptap/extension-highlight": "^3.35.2",
+    "@tiptap/extensions": "^3.35.2",
+    "@tiptap/starter-kit": "^3.35.2",
     "@types/node": "^24.19.4",
     "@winkintel/bootstrap-svelte": "^2.4.2",
     "bootstrap": "^5.3.3",

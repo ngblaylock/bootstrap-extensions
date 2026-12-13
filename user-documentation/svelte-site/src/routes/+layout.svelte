@@ -13,6 +13,8 @@
     | "/button"
     | "/container"
     | "/dev-tools"
+    | "/rich-text-input"
+    | "/safe-html"
     | "/segmented-control"
     | "/select"
     | "/side-nav"
@@ -27,6 +29,8 @@
     { href: "/button", label: "Button" },
     { href: "/container", label: "Container" },
     { href: "/dev-tools", label: "Dev Tools" },
+    { href: "/rich-text-input", label: "RichTextInput" },
+    { href: "/safe-html", label: "SafeHtml" },
     { href: "/segmented-control", label: "SegmentedControl" },
     { href: "/select", label: "Select" },
     { href: "/side-nav", label: "SideNav" },
@@ -124,8 +128,8 @@
     title="Development (Svelte Docs)"
     links={[
       {
-        label: "GitHub",
-        href: "https://github.com/ngblaylock/bootstrap-extensions",
+        label: "GitHub Project",
+        href: "https://github.com/users/ngblaylock/projects/20",
         icon: "mdi:github",
       },
       {

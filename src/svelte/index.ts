@@ -6,6 +6,7 @@ export { default as Debug } from "./Debug.svelte";
 export { default as DevMqHelper } from "./DevMqHelper.svelte";
 export { default as DevNote } from "./DevNote.svelte";
 export { default as DevToolbar } from "./DevToolbar.svelte";
+export { default as SafeHtml } from "./SafeHtml.svelte";
 export { default as SegmentedControl } from "./SegmentedControl.svelte";
 export { default as Select } from "./Select.svelte";
 export { default as SideNav } from "./SideNav.svelte";
@@ -24,10 +25,14 @@ export type {
   BseButtonLoading,
   BseIcon,
   DevToolbarLink,
+  RichTextFormat,
+  RichTextInputIcons,
   SegmentedControlItem,
   SelectOption,
   SelectOptionGroup,
   SelectOptionInput,
+  TipTapJsonMark,
+  TipTapJsonNode,
 } from "./types.js";
 
 export type {
