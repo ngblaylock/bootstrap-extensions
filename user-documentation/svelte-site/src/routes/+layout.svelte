@@ -12,6 +12,7 @@
     | "/avatar"
     | "/button"
     | "/container"
+    | "/data-table"
     | "/dev-tools"
     | "/rich-text-input"
     | "/safe-html"
@@ -29,6 +30,7 @@
     { href: "/avatar", label: "Avatar" },
     { href: "/button", label: "Button" },
     { href: "/container", label: "Container" },
+    { href: "/data-table", label: "DataTable" },
     { href: "/dev-tools", label: "Dev Tools" },
     { href: "/rich-text-input", label: "RichTextInput" },
     { href: "/safe-html", label: "SafeHtml" },

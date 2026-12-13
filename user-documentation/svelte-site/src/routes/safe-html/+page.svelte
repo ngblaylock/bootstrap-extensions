@@ -1,5 +1,28 @@
 <script lang="ts">
+  import PropsTable, { type PropDocRow } from "#lib/components/PropsTable.svelte";
   import ComponentDoc from "#lib/components/ComponentDoc.svelte";
+
+  const props: PropDocRow[] = [
+    {
+      "prop": "allowedTags",
+      "type": "string[]",
+      "default": "safe defaults",
+      "description": "Optional allowlist override of permitted HTML tag names for string input."
+    },
+    {
+      "prop": "content",
+      "type": "string | TipTapJsonNode | null",
+      "default": "\"\"",
+      "description": "HTML string (sanitized) or TipTap JSON document (rendered via Svelte templates)."
+    },
+    {
+      "prop": "elementRef",
+      "type": "HTMLDivElement | null",
+      "default": "null",
+      "isBindable": true,
+      "description": "Reference to the root <code>.bse-safe-html</code> element."
+    }
+  ];
 </script>
 
 <svelte:head>
@@ -17,34 +40,4 @@
 
 <ComponentDoc title="Sanitizing Untrusted HTML" example="SafeHtmlExample" />
 
-<h2>Props</h2>
-<table class="table">
-  <thead>
-    <tr>
-      <th>Prop</th>
-      <th>Type</th>
-      <th>Default</th>
-      <th>Description</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><code>content</code></td>
-      <td><code>string | TipTapJsonNode | null</code></td>
-      <td><code>""</code></td>
-      <td>HTML string (sanitized) or TipTap JSON document (rendered via Svelte templates).</td>
-    </tr>
-    <tr>
-      <td><code>allowedTags</code></td>
-      <td><code>string[]</code></td>
-      <td>safe defaults</td>
-      <td>Optional allowlist override of permitted HTML tag names for string input.</td>
-    </tr>
-    <tr>
-      <td><code>elementRef</code></td>
-      <td><code>HTMLDivElement | null</code> (bindable)</td>
-      <td><code>null</code></td>
-      <td>Reference to the root <code>.bse-safe-html</code> element.</td>
-    </tr>
-  </tbody>
-</table>
+<PropsTable {props} />

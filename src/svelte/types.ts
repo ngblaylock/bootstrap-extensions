@@ -191,3 +191,39 @@ export interface RichTextInputIcons {
   undo?: BseIcon;
   redo?: BseIcon;
 }
+
+export type DataTableSortDirection = "asc" | "desc";
+
+export interface DataTableField<T = Record<string, unknown>> {
+  /** Property key on row item (supports dot-notation e.g. `"user.name"`). */
+  key: string;
+  /** Column header text. Auto-humanized from `key` when omitted. */
+  label?: string;
+  /** Enable sorting on this column (overrides table-level `isSortable`). */
+  sortable?: boolean;
+  /** Custom value formatter for display and default text filtering. */
+  formatter?: (value: unknown, key: string, item: T) => string;
+  /** Custom ascending sort comparator for this column (`DataTable` handles `desc` reversal). */
+  sortCompare?: (a: T, b: T, key: string) => number;
+  /** CSS width for the column (e.g. `"120px"`, `"25%"`). */
+  width?: string;
+  /** Horizontal alignment for header and cells. */
+  align?: "start" | "center" | "end";
+  /** Extra CSS classes applied to `<th>`. */
+  thClass?: string;
+  /** Extra CSS classes applied to `<td>`. */
+  tdClass?: string;
+  /** Whether this column is included in built-in text filtering (defaults to `true`). */
+  searchable?: boolean;
+}
+
+export interface DataTableSortItem {
+  key: string;
+  direction: DataTableSortDirection;
+}
+
+export interface DataTableSortState {
+  sortBy: string | null;
+  sortDirection: DataTableSortDirection;
+  multiSortBy: DataTableSortItem[];
+}

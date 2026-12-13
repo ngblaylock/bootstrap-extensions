@@ -1,9 +1,38 @@
 <script lang="ts">
   import CodeBlock from "#lib/components/CodeBlock.svelte";
   import ComponentDoc from "#lib/components/ComponentDoc.svelte";
+  import PropsTable, { type PropDocRow } from "#lib/components/PropsTable.svelte";
 
   const layoutSnippet = `<!-- src/routes/+layout.svelte -->
 <BeToaster placement="bottom-end" />`;
+
+  const toasterProps: PropDocRow[] = [
+    {
+      prop: "elementRef",
+      type: "HTMLDivElement | null",
+      default: "null",
+      isBindable: true,
+      description: "Reference to the container element.",
+    },
+    {
+      prop: "isFixed",
+      type: "boolean",
+      default: "true",
+      description: "Fixes the toast container to the viewport (<code>position-fixed</code>).",
+    },
+    {
+      prop: "placement",
+      type: "ToastPlacement",
+      default: '"bottom-end"',
+      description:
+        "Toast container position (<code>'top-start'</code>, <code>'top-center'</code>, <code>'top-end'</code>, <code>'middle-start'</code>, <code>'middle-center'</code>, <code>'middle-end'</code>, <code>'bottom-start'</code>, <code>'bottom-center'</code>, or <code>'bottom-end'</code>).",
+    },
+    {
+      prop: "...rest",
+      type: "Toast.ContainerProps",
+      description: 'Passed through to <code>Toast.Container</code> (e.g. <code>class</code> or <code>style="--bs-toast-spacing: 1rem"</code>).',
+    },
+  ];
 </script>
 
 <svelte:head>
@@ -59,45 +88,4 @@
   </tbody>
 </table>
 
-<h2><code>BeToaster</code> Props</h2>
-<table class="table">
-  <thead>
-    <tr>
-      <th>Prop</th>
-      <th>Type</th>
-      <th>Default</th>
-      <th>Description</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><code>placement</code></td>
-      <td><code>ToastPlacement</code></td>
-      <td><code>"bottom-end"</code></td>
-      <td>
-        Toast container position (<code>'top-start'</code>, <code>'top-center'</code>,
-        <code>'top-end'</code>, <code>'middle-start'</code>, <code>'middle-center'</code>,
-        <code>'middle-end'</code>, <code>'bottom-start'</code>, <code>'bottom-center'</code>, or
-        <code>'bottom-end'</code>).
-      </td>
-    </tr>
-    <tr>
-      <td><code>isFixed</code></td>
-      <td><code>boolean</code></td>
-      <td><code>true</code></td>
-      <td>Fixes the toast container to the viewport (<code>position-fixed</code>).</td>
-    </tr>
-    <tr>
-      <td><code>elementRef</code></td>
-      <td><code>HTMLDivElement | null</code></td>
-      <td><code>null</code></td>
-      <td>Bindable reference to the container element.</td>
-    </tr>
-    <tr>
-      <td><code>...rest</code></td>
-      <td><code>Toast.ContainerProps</code></td>
-      <td>—</td>
-      <td>Passed through to <code>Toast.Container</code> (e.g. <code>class</code> or <code>style="--bs-toast-spacing: 1rem"</code>).</td>
-    </tr>
-  </tbody>
-</table>
+<PropsTable props={toasterProps} title="BeToaster Props" />

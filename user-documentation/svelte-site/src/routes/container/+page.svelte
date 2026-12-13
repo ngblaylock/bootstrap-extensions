@@ -1,5 +1,19 @@
 <script lang="ts">
+  import PropsTable, { type PropDocRow } from "#lib/components/PropsTable.svelte";
   import ComponentDoc from "#lib/components/ComponentDoc.svelte";
+
+  const props: PropDocRow[] = [
+    {
+      "prop": "maxBreakpoint",
+      "type": "'sm' | 'md' | 'lg' | 'xl' | 'xxl' | (string & {})",
+      "description": "Caps container <code>max-width</code> using <code>.container-max-<bp></code>."
+    },
+    {
+      "prop": "...rest",
+      "type": "ContainerRootProps",
+      "description": "All standard WinkIntel <code>Container</code> props (<code>isFluid</code>, <code>breakpoint</code>, <code>elementType</code>, <code>bind:elementRef</code>)."
+    }
+  ];
 </script>
 
 <svelte:head>
@@ -16,28 +30,4 @@
 
 <ComponentDoc title="BContainer vs. BeContainer" example="ContainerComparison" />
 
-<h2>Props</h2>
-<table class="table">
-  <thead>
-    <tr>
-      <th>Prop</th>
-      <th>Type</th>
-      <th>Default</th>
-      <th>Description</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><code>maxBreakpoint</code></td>
-      <td><code>'sm' | 'md' | 'lg' | 'xl' | 'xxl' | (string &amp; &#123;&#125;)</code></td>
-      <td>—</td>
-      <td>Caps container <code>max-width</code> using <code>.container-max-&lt;bp&gt;</code>.</td>
-    </tr>
-    <tr>
-      <td><code>...rest</code></td>
-      <td><code>ContainerRootProps</code></td>
-      <td>—</td>
-      <td>All standard WinkIntel <code>Container</code> props (<code>isFluid</code>, <code>breakpoint</code>, <code>elementType</code>, <code>bind:elementRef</code>).</td>
-    </tr>
-  </tbody>
-</table>
+<PropsTable {props} />

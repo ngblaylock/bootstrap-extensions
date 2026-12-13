@@ -2311,3 +2311,83 @@ input.theme-switch[type=checkbox]:indeterminate {
   cursor: default;
   opacity: 0.5;
 }
+
+.bse-datatable .bse-datatable-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.bse-datatable .bse-datatable-search {
+  position: relative;
+  flex: 1 1 220px;
+  max-width: 320px;
+}
+.bse-datatable .bse-datatable-scroll {
+  overflow-y: auto;
+  position: relative;
+}
+.bse-datatable .bse-datatable-sticky-header > .table > thead {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+.bse-datatable .bse-datatable-sticky-header > .table > thead > tr > th {
+  background-color: var(--bs-table-bg, var(--bs-body-bg));
+  box-shadow: inset 0 -1px 0 var(--bs-border-color);
+}
+.bse-datatable .bse-datatable-sort-btn {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  color: inherit;
+  font: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+  text-align: inherit;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  cursor: pointer;
+  user-select: none;
+  max-width: 100%;
+}
+.bse-datatable .bse-datatable-sort-btn:hover .bse-datatable-sort-icons {
+  opacity: 1;
+}
+.bse-datatable .bse-datatable-sort-btn:focus-visible {
+  outline: 2px solid var(--bs-focus-ring-color, rgba(13, 110, 253, 0.25));
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+.bse-datatable .bse-datatable-sort-icons {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 0;
+  flex-shrink: 0;
+  opacity: 0.85;
+  transition: opacity 0.15s ease;
+}
+.bse-datatable .bse-datatable-sort-caret {
+  display: block;
+  opacity: 0.28;
+  transition: opacity 0.15s ease;
+}
+.bse-datatable .bse-datatable-sort-caret.is-active {
+  opacity: 1;
+}
+.bse-datatable .bse-datatable-sort-order {
+  font-size: 0.6875em;
+  font-weight: 600;
+  line-height: 1;
+  opacity: 0.75;
+}
+.bse-datatable .bse-datatable-clickable-row {
+  cursor: pointer;
+}

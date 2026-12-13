@@ -1,5 +1,92 @@
 <script lang="ts">
+  import PropsTable, { type PropDocRow } from "#lib/components/PropsTable.svelte";
+  import VariablesTable, { type VariableDocRow } from "#lib/components/VariablesTable.svelte";
   import ComponentDoc from "#lib/components/ComponentDoc.svelte";
+
+  const props: PropDocRow[] = [
+    {
+      "prop": "elementRef",
+      "type": "HTMLDivElement | null",
+      "default": "null",
+      "isBindable": true,
+      "description": "Reference to the root <code>.bse-rich-text-input</code> element."
+    },
+    {
+      "prop": "format",
+      "type": "'html' | 'json'",
+      "default": "'html'",
+      "description": "Controls whether <code>value</code> emits HTML strings or TipTap JSON documents."
+    },
+    {
+      "prop": "icons",
+      "type": "RichTextInputIcons",
+      "default": "mdi:* defaults",
+      "description": "Optional object overriding any toolbar button's Iconify icon (<code>bold</code>, <code>italic</code>, <code>underline</code>, <code>strike</code>, <code>bulletList</code>, <code>orderedList</code>, <code>blockquote</code>, <code>highlight</code>, <code>link</code>, <code>undo</code>, <code>redo</code>)."
+    },
+    {
+      "prop": "isDisabled",
+      "type": "boolean",
+      "default": "false",
+      "description": "Disables editing and toolbar controls."
+    },
+    {
+      "prop": "isInvalid",
+      "type": "boolean",
+      "default": "false",
+      "description": "Applies Bootstrap invalid state class (<code>.is-invalid</code>)."
+    },
+    {
+      "prop": "isValid",
+      "type": "boolean",
+      "default": "false",
+      "description": "Applies Bootstrap valid state class (<code>.is-valid</code>)."
+    },
+    {
+      "prop": "maxHeight",
+      "type": "string",
+      "default": "60vh",
+      "description": "Sets <code>--bse-rich-text-max-height</code>."
+    },
+    {
+      "prop": "minHeight",
+      "type": "string",
+      "default": "200px",
+      "description": "Sets <code>--bse-rich-text-min-height</code>."
+    },
+    {
+      "prop": "name",
+      "type": "string",
+      "description": "Hidden input name for native HTML form submission."
+    },
+    {
+      "prop": "placeholder",
+      "type": "string",
+      "default": "\"\"",
+      "description": "Placeholder text shown when the editor is empty."
+    },
+    {
+      "prop": "required",
+      "type": "boolean",
+      "default": "false",
+      "description": "Hidden input required attribute for native HTML form validation."
+    },
+    {
+      "prop": "value",
+      "type": "string | TipTapJsonNode | null",
+      "default": "\"\"",
+      "isBindable": true,
+      "description": "Editor content in HTML or TipTap JSON format."
+    }
+  ];
+
+  const variables: VariableDocRow[] = [
+    { name: "$rich-text-max-height", kind: "Sass", default: "60vh", description: "Default maximum height for the scrollable editor content." },
+    { name: "$rich-text-min-height", kind: "Sass", default: "200px", description: "Default minimum height for the editor content area." },
+    { name: "$rich-text-toolbar-bg", kind: "Sass", default: "var(--bse-base-2, var(--bs-tertiary-bg))", description: "Default background color for the formatting toolbar." },
+    { name: "--bse-rich-text-max-height", kind: "CSS", default: "$rich-text-max-height", description: "Runtime override for editor maximum height." },
+    { name: "--bse-rich-text-min-height", kind: "CSS", default: "$rich-text-min-height", description: "Runtime override for editor minimum height." },
+    { name: "--bse-rich-text-toolbar-bg", kind: "CSS", default: "$rich-text-toolbar-bg", description: "Runtime override for toolbar background color." },
+  ];
 </script>
 
 <svelte:head>
@@ -25,70 +112,6 @@
 
 <ComponentDoc title="TipTap JSON Mode & Custom Icons" example="RichTextInputJsonExample" />
 
-<h2>Props</h2>
-<table class="table">
-  <thead>
-    <tr>
-      <th>Prop</th>
-      <th>Type</th>
-      <th>Default</th>
-      <th>Description</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><code>value</code></td>
-      <td><code>string | TipTapJsonNode | null</code> (bindable)</td>
-      <td><code>""</code></td>
-      <td>Editor content in HTML or TipTap JSON format.</td>
-    </tr>
-    <tr>
-      <td><code>format</code></td>
-      <td><code>'html' | 'json'</code></td>
-      <td><code>'html'</code></td>
-      <td>Controls whether <code>value</code> emits HTML strings or TipTap JSON documents.</td>
-    </tr>
-    <tr>
-      <td><code>icons</code></td>
-      <td><code>RichTextInputIcons</code></td>
-      <td><code>mdi:*</code> defaults</td>
-      <td>Optional object overriding any toolbar button's Iconify icon (<code>bold</code>, <code>italic</code>, <code>underline</code>, <code>strike</code>, <code>bulletList</code>, <code>orderedList</code>, <code>blockquote</code>, <code>highlight</code>, <code>link</code>, <code>undo</code>, <code>redo</code>).</td>
-    </tr>
-    <tr>
-      <td><code>placeholder</code></td>
-      <td><code>string</code></td>
-      <td><code>""</code></td>
-      <td>Placeholder text shown when the editor is empty.</td>
-    </tr>
-    <tr>
-      <td><code>isDisabled</code></td>
-      <td><code>boolean</code></td>
-      <td><code>false</code></td>
-      <td>Disables editing and toolbar controls.</td>
-    </tr>
-    <tr>
-      <td><code>isValid</code> / <code>isInvalid</code></td>
-      <td><code>boolean</code></td>
-      <td><code>false</code></td>
-      <td>Applies Bootstrap validation classes.</td>
-    </tr>
-    <tr>
-      <td><code>minHeight</code> / <code>maxHeight</code></td>
-      <td><code>string</code></td>
-      <td><code>200px</code> / <code>60vh</code></td>
-      <td>Sets <code>--bse-rich-text-min-height</code> and <code>--bse-rich-text-max-height</code>.</td>
-    </tr>
-    <tr>
-      <td><code>name</code> / <code>required</code></td>
-      <td><code>string</code> / <code>boolean</code></td>
-      <td>— / <code>false</code></td>
-      <td>Hidden input integration for native HTML forms and validation.</td>
-    </tr>
-    <tr>
-      <td><code>elementRef</code></td>
-      <td><code>HTMLDivElement | null</code> (bindable)</td>
-      <td><code>null</code></td>
-      <td>Reference to the root <code>.bse-rich-text-input</code> element.</td>
-    </tr>
-  </tbody>
-</table>
+<PropsTable {props} />
+
+<VariablesTable {variables} />

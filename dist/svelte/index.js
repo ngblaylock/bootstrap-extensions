@@ -2,6 +2,7 @@ export { default as AppNav } from "./AppNav.svelte";
 export { default as Avatar } from "./Avatar.svelte";
 export { default as Button } from "./Button.svelte";
 export { default as Container } from "./Container.svelte";
+export { DataTable } from "./DataTable/index.js";
 export { default as Debug } from "./Debug.svelte";
 export { default as DevMqHelper } from "./DevMqHelper.svelte";
 export { default as DevNote } from "./DevNote.svelte";

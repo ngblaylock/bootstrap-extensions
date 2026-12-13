@@ -1,5 +1,62 @@
 <script lang="ts">
+  import PropsTable, { type PropDocRow } from "#lib/components/PropsTable.svelte";
+  import VariablesTable, { type VariableDocRow } from "#lib/components/VariablesTable.svelte";
   import ComponentDoc from "#lib/components/ComponentDoc.svelte";
+
+  const props: PropDocRow[] = [
+    {
+      "prop": "animation",
+      "type": "number",
+      "default": "150",
+      "description": "SortableJS reorder animation duration in milliseconds."
+    },
+    {
+      "prop": "children",
+      "type": "Snippet<[item: T, index: number]>",
+      "description": "Custom card body snippet. Exposes: <code>item</code> (<code>T</code>) item data and <code>index</code> (<code>number</code>) zero-based item index."
+    },
+    {
+      "prop": "colorVariant",
+      "type": "BseBaseVariant",
+      "description": "Optional Bootstrap or BSE surface variant applied to each card (defaults to standard <code>.card</code> styling)."
+    },
+    {
+      "prop": "elementRef",
+      "type": "HTMLDivElement | null",
+      "default": "null",
+      "isBindable": true,
+      "description": "Reference to the root <code>.bse-sortable-cards</code> element."
+    },
+    {
+      "prop": "handleIcon",
+      "type": "BseIcon",
+      "default": "'mdi:drag-vertical'",
+      "description": "Iconify icon rendered inside the drag handle."
+    },
+    {
+      "prop": "isDisabled",
+      "type": "boolean",
+      "default": "false",
+      "description": "Disables drag-and-drop reordering."
+    },
+    {
+      "prop": "items",
+      "type": "T[]",
+      "isBindable": true,
+      "isRequired": true,
+      "description": "Array of items rendered as draggable cards."
+    },
+    {
+      "prop": "onchange",
+      "type": "(items: T[]) => void",
+      "description": "Callback fired after items are reordered."
+    }
+  ];
+
+  const variables: VariableDocRow[] = [
+    { name: "$sortable-handle-bg", kind: "Sass", default: "var(--bse-base-3, var(--bs-secondary-bg))", description: "Default background color of the drag handle strip." },
+    { name: "--bse-sortable-handle-bg", kind: "CSS", default: "$sortable-handle-bg", description: "Runtime override for the drag handle background color." },
+  ];
 </script>
 
 <svelte:head>
@@ -24,64 +81,6 @@
 
 <ComponentDoc title="Custom Card Snippets" example="SortableCardsSnippetsExample" />
 
-<h2>Props</h2>
-<table class="table">
-  <thead>
-    <tr>
-      <th>Prop</th>
-      <th>Type</th>
-      <th>Default</th>
-      <th>Description</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><code>items</code></td>
-      <td><code>T[]</code> (bindable)</td>
-      <td><em>required</em></td>
-      <td>Array of items rendered as draggable cards.</td>
-    </tr>
-    <tr>
-      <td><code>children</code></td>
-      <td><code>Snippet&lt;[item: T, index: number]&gt;</code></td>
-      <td>—</td>
-      <td>Custom card body snippet receiving each item and its current index.</td>
-    </tr>
-    <tr>
-      <td><code>handleIcon</code></td>
-      <td><code>BseIcon</code></td>
-      <td><code>'mdi:drag-vertical'</code></td>
-      <td>Iconify icon rendered inside the drag handle.</td>
-    </tr>
-    <tr>
-      <td><code>isDisabled</code></td>
-      <td><code>boolean</code></td>
-      <td><code>false</code></td>
-      <td>Disables drag-and-drop reordering.</td>
-    </tr>
-    <tr>
-      <td><code>animation</code></td>
-      <td><code>number</code></td>
-      <td><code>150</code></td>
-      <td>SortableJS reorder animation duration in milliseconds.</td>
-    </tr>
-    <tr>
-      <td><code>colorVariant</code></td>
-      <td><code>BseBaseVariant</code></td>
-      <td>—</td>
-      <td>Optional Bootstrap or BSE surface variant applied to each card (defaults to standard <code>.card</code> styling).</td>
-    </tr>
-    <tr>
-      <td><code>onchange</code></td>
-      <td><code>(items: T[]) =&gt; void</code></td>
-      <td>—</td>
-      <td>Callback fired after items are reordered.</td>
-    </tr>
-    <tr>
-      <td><code>elementRef</code></td>
-      <td><code>HTMLDivElement | null</code> (bindable)</td>
-      <td><code>null</code></td>
-      <td>Reference to the root <code>.bse-sortable-cards</code> element.</td>
-    </tr>
-  </tbody>
-</table>
+<PropsTable {props} />
+
+<VariablesTable {variables} />
