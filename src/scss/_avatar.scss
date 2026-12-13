@@ -1,0 +1,21 @@
+$bse-prefix: "bse-" !default;
+$avatar-size: 48px !default;
+$avatar-bg: var(--#{$bse-prefix}base-2, var(--#{$prefix}tertiary-bg)) !default;
+$avatar-position: top center !default;
+
+.avatar {
+  width: var(--#{$bse-prefix}avatar-size, #{$avatar-size});
+  display: inline-block;
+  flex-shrink: 0;
+  aspect-ratio: 1 / 1;
+  background-color: var(--#{$bse-prefix}avatar-bg, #{$avatar-bg});
+  background-image: escape-svg(
+    url("data:image/svg+xml,<svg fill='none' viewBox='0 0 175 175' xmlns='http://www.w3.org/2000/svg'><circle cx='87.5' cy='64' r='40' fill='rgba(128,128,128,0.28)'/><circle cx='87.5' cy='192' r='82' fill='rgba(128,128,128,0.28)'/></svg>")
+  );
+  background-position: var(--#{$bse-prefix}avatar-position, #{$avatar-position});
+  background-repeat: no-repeat;
+  background-size: cover;
+  object-fit: cover;
+  object-position: var(--#{$bse-prefix}avatar-position, #{$avatar-position});
+  border-radius: 50%;
+}

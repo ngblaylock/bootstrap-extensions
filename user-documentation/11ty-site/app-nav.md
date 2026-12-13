@@ -10,6 +10,19 @@ Responsive application navigation rail that pins to the bottom on mobile (`< lg`
 
 ```scss
 @import "node_modules/@ngblaylock/bootstrap-extensions/src/scss/_app-nav.scss";
+
+/*
+
+Default Sass Variables:
+
+$bse-prefix: "bse-" !default;
+$app-nav-bg: var(--#{$prefix}primary) !default;
+$app-nav-color: $white !default;
+$app-nav-hover-bg: color-mix(in srgb, currentColor 8%, transparent) !default;
+$app-nav-active-bg: color-mix(in srgb, currentColor 14%, transparent) !default;
+$app-nav-expanded-width: 276px !default;
+
+*/
 ```
 
 ### CDN

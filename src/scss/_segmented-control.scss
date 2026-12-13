@@ -1,0 +1,61 @@
+$bse-prefix: "bse-" !default;
+$segmented-control-bg: var(--#{$bse-prefix}base-2, var(--#{$prefix}tertiary-bg)) !default;
+$segmented-control-border-color: var(--#{$bse-prefix}base-4, var(--#{$prefix}border-color)) !default;
+$segmented-control-color: var(--#{$bse-prefix}base-i1, var(--#{$prefix}body-color)) !default;
+$segmented-control-hover-bg: var(--#{$bse-prefix}base-4, var(--#{$prefix}secondary-bg)) !default;
+$segmented-control-active-bg: var(--#{$prefix}primary) !default;
+$segmented-control-active-color: $white !default;
+
+.segmented-control {
+  background: var(--#{$bse-prefix}segmented-control-bg, #{$segmented-control-bg});
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px;
+  border-radius: $border-radius;
+  border: $border-width solid
+    var(
+      --#{$bse-prefix}segmented-control-border-color,
+      #{$segmented-control-border-color}
+    );
+
+  .btn {
+    border-color: transparent;
+    color: var(--#{$bse-prefix}segmented-control-color, #{$segmented-control-color});
+  }
+
+  .btn-check:not(:checked):not(:disabled) + .btn:hover {
+    background: var(
+      --#{$bse-prefix}segmented-control-hover-bg,
+      #{$segmented-control-hover-bg}
+    );
+    border-color: transparent;
+  }
+
+  .btn-check:checked + .btn {
+    &,
+    &:hover {
+      background: var(
+        --#{$bse-prefix}segmented-control-active-bg,
+        #{$segmented-control-active-bg}
+      );
+      border-color: var(
+        --#{$bse-prefix}segmented-control-active-bg,
+        #{$segmented-control-active-bg}
+      );
+      color: var(
+        --#{$bse-prefix}segmented-control-active-color,
+        #{$segmented-control-active-color}
+      );
+    }
+  }
+
+  .btn-check:focus-visible + .btn {
+    box-shadow: $focus-ring-box-shadow;
+  }
+
+  .btn-check:disabled + .btn {
+    opacity: $btn-disabled-opacity;
+    pointer-events: none;
+  }
+}

@@ -119,3 +119,14 @@ export interface AppNavItems {
   /** Navigation links rendered in the app rail / mobile bottom bar. */
   links: AppNavLink[];
 }
+
+export interface SegmentedControlItem<T = unknown> {
+  /** Visible option label (or accessible label when rendered as icon-only). */
+  label: string;
+  /** Bound value when this segment is selected. */
+  value: T;
+  /** Optional Iconify icon name/object. When all items specify an icon, renders an icon-only pill control by default. */
+  icon?: BseIcon;
+  /** Disables this individual segment. */
+  disabled?: boolean;
+}

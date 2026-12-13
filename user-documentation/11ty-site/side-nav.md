@@ -10,6 +10,16 @@ Responsive sidebar layout pairing a mobile toolbar + Bootstrap Offcanvas drawer 
 
 ```scss
 @import "node_modules/@ngblaylock/bootstrap-extensions/src/scss/_side-nav.scss";
+
+/*
+
+Default Sass Variables:
+
+$bse-prefix: "bse-" !default;
+$side-nav-bg: var(--#{$bse-prefix}base-2, var(--#{$prefix}tertiary-bg)) !default;
+$side-nav-width: $offcanvas-horizontal-width !default;
+
+*/
 ```
 
 ### CDN

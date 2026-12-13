@@ -9,9 +9,11 @@
     | "/"
     | "/configuration"
     | "/app-nav"
+    | "/avatar"
     | "/button"
     | "/container"
     | "/dev-tools"
+    | "/segmented-control"
     | "/side-nav"
     | "/theme-switch"
     | "/toaster";
@@ -20,9 +22,11 @@
     { href: "/", label: "Home" },
     { href: "/configuration", label: "Configuration" },
     { href: "/app-nav", label: "AppNav" },
+    { href: "/avatar", label: "Avatar" },
     { href: "/button", label: "Button" },
     { href: "/container", label: "Container" },
     { href: "/dev-tools", label: "Dev Tools" },
+    { href: "/segmented-control", label: "SegmentedControl" },
     { href: "/side-nav", label: "SideNav" },
     { href: "/theme-switch", label: "Theme Switch" },
     { href: "/toaster", label: "Toaster" },

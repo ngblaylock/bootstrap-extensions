@@ -1,4 +1,8 @@
 $bse-prefix: "bse-" !default;
+$app-nav-bg: var(--#{$prefix}primary) !default;
+$app-nav-color: $white !default;
+$app-nav-hover-bg: color-mix(in srgb, currentColor 8%, transparent) !default;
+$app-nav-active-bg: color-mix(in srgb, currentColor 14%, transparent) !default;
 $app-nav-expanded-width: 276px !default;
 
 .app-nav-container {
@@ -14,8 +18,8 @@ $app-nav-expanded-width: 276px !default;
 
   .app-nav {
     &:not([class*="bg-"]) {
-      background: var(--#{$bse-prefix}app-nav-bg, var(--#{$prefix}primary));
-      color: var(--#{$bse-prefix}app-nav-color, #{$white});
+      background: var(--#{$bse-prefix}app-nav-bg, #{$app-nav-bg});
+      color: var(--#{$bse-prefix}app-nav-color, #{$app-nav-color});
     }
     position: sticky;
     bottom: 0;
@@ -75,7 +79,7 @@ $app-nav-expanded-width: 276px !default;
     &:hover {
       background-color: var(
         --#{$bse-prefix}app-nav-hover-bg,
-        color-mix(in srgb, currentColor 8%, transparent)
+        #{$app-nav-hover-bg}
       );
     }
 
@@ -83,7 +87,7 @@ $app-nav-expanded-width: 276px !default;
     &.active {
       background-color: var(
         --#{$bse-prefix}app-nav-active-bg,
-        color-mix(in srgb, currentColor 14%, transparent)
+        #{$app-nav-active-bg}
       );
     }
 

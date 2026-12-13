@@ -79,6 +79,18 @@ const filesToConvert = [
     includePrefix: true,
   },
   {
+    inputFilePath: "./src/scss/_avatar.scss",
+    outputDir: "./dist/css",
+    styles: ["expanded", "compressed"],
+    includePrefix: true,
+  },
+  {
+    inputFilePath: "./src/scss/_segmented-control.scss",
+    outputDir: "./dist/css",
+    styles: ["expanded", "compressed"],
+    includePrefix: true,
+  },
+  {
     inputFilePath: "./user-documentation/11ty-site/_scss/site.scss",
     outputDir: "./user-documentation/11ty-site/.11ty/css",
     styles: ["compressed"],
