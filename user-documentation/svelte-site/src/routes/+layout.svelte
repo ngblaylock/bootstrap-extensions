@@ -18,6 +18,7 @@
     | "/segmented-control"
     | "/select"
     | "/side-nav"
+    | "/sortable-cards"
     | "/theme-switch"
     | "/toaster";
 
@@ -34,6 +35,7 @@
     { href: "/segmented-control", label: "SegmentedControl" },
     { href: "/select", label: "Select" },
     { href: "/side-nav", label: "SideNav" },
+    { href: "/sortable-cards", label: "SortableCards" },
     { href: "/theme-switch", label: "Theme Switch" },
     { href: "/toaster", label: "Toaster" },
   ];

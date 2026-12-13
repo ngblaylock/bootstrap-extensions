@@ -1,0 +1,38 @@
+$bse-prefix: "bse-" !default;
+$sortable-handle-bg: var(--#{$bse-prefix}base-3, var(--#{$prefix}secondary-bg)) !default;
+
+.bse-sortable-grabbing * {
+  cursor: grabbing !important;
+}
+
+.bse-sortable-cards {
+  display: flex;
+  flex-direction: column;
+  gap: $spacer * 0.5;
+
+  .bse-sortable-card {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    overflow: hidden;
+  }
+
+  .bse-sortable-handle {
+    display: flex;
+    align-items: center;
+    align-self: stretch;
+    padding: 0 ($spacer * 0.5);
+    background-color: var(
+      --#{$bse-prefix}sortable-handle-bg,
+      #{$sortable-handle-bg}
+    );
+    cursor: grab;
+    user-select: none;
+    touch-action: none;
+
+    &.is-disabled {
+      cursor: default;
+      opacity: 0.5;
+    }
+  }
+}
