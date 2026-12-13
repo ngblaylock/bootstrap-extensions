@@ -42,8 +42,10 @@ $theme-switch-system-icon-dark: system-icon($icon-color-dark);
   --#{$bse-prefix}system-theme-icon: #{$theme-switch-system-icon-dark};
 }
 
-[data-bs-theme="dark"] {
-  --#{$bse-prefix}system-theme-icon: #{$theme-switch-system-icon-light};
+@if $enable-dark-mode {
+  @include color-mode(dark) {
+    --#{$bse-prefix}system-theme-icon: #{$theme-switch-system-icon-light};
+  }
 }
 
 .theme-switch {
@@ -94,15 +96,22 @@ input.theme-switch[type="checkbox"] {
       $theme-switch-bg-focus-opacity
     );
   }
+  &:focus-visible {
+    outline: 2px solid var(--#{$prefix}primary);
+    outline-offset: 2px;
+  }
   &:checked {
     background-image: var(--#{$bse-prefix}dark-theme-icon);
   }
   &:indeterminate {
     background-image: var(--#{$bse-prefix}system-theme-icon);
   }
-  [data-bs-theme="dark"] & {
-    &:indeterminate {
-      background-image: var(--#{$bse-prefix}system-theme-icon);
+}
+
+@if $enable-reduced-motion {
+  @media (prefers-reduced-motion: reduce) {
+    .theme-switch {
+      transition: none;
     }
   }
 }

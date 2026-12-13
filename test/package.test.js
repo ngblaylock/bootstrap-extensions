@@ -348,3 +348,43 @@ test("src/svelte avoids SvelteKit $app/env and $app/environment imports", () => 
     );
   }
 });
+
+test("theme-switcher degrades gracefully when localStorage throws", async () => {
+  const attrs = new Map();
+  globalThis.localStorage = {
+    getItem() {
+      throw new Error("SecurityError");
+    },
+    setItem() {
+      throw new Error("QuotaExceededError");
+    },
+    removeItem() {
+      throw new Error("SecurityError");
+    },
+  };
+  globalThis.window = {
+    matchMedia: () => ({
+      matches: true,
+      addEventListener: () => {},
+    }),
+  };
+  globalThis.document = {
+    readyState: "complete",
+    documentElement: {
+      setAttribute: (name, val) => attrs.set(name, String(val)),
+    },
+    addEventListener: () => {},
+    querySelectorAll: () => [],
+  };
+
+  const themeSwitcher = await import(`../src/js/theme-switcher.js?t=${Date.now()}`);
+  assert.doesNotThrow(() => themeSwitcher.initTheme());
+  assert.equal(themeSwitcher.getStoredTheme(), null);
+  assert.equal(attrs.get("data-bs-theme"), "dark");
+
+  assert.doesNotThrow(() => themeSwitcher.setTheme("light"));
+  assert.equal(attrs.get("data-bs-theme"), "light");
+
+  assert.doesNotThrow(() => themeSwitcher.setTheme("system"));
+  assert.equal(attrs.get("data-bs-theme"), "dark");
+});

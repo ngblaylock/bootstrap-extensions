@@ -4,7 +4,7 @@ $segmented-control-border-color: var(--#{$bse-prefix}base-4, var(--#{$prefix}bor
 $segmented-control-color: var(--#{$bse-prefix}base-i1, var(--#{$prefix}body-color)) !default;
 $segmented-control-hover-bg: var(--#{$bse-prefix}base-4, var(--#{$prefix}secondary-bg)) !default;
 $segmented-control-active-bg: var(--#{$prefix}primary) !default;
-$segmented-control-active-color: $white !default;
+$segmented-control-active-color: color-contrast($primary) !default;
 
 .segmented-control {
   background: var(--#{$bse-prefix}segmented-control-bg, #{$segmented-control-bg});

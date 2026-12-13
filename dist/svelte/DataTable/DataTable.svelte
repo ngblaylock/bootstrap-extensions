@@ -87,8 +87,6 @@
     emptyText?: string;
     /** Text shown when `filter` matches zero rows. */
     emptyFilteredText?: string;
-    /** Fired when a data row is clicked. */
-    onrowclick?: (item: T, index: number, event: MouseEvent) => void;
     /** Custom cell rendering snippet. */
     cell?: Snippet<[CellSnippetContext]>;
     /** Custom header label snippet. */
@@ -133,7 +131,6 @@
     items = [],
     loading,
     multiSortBy = $bindable<DataTableSortItem[]>([]),
-    onrowclick,
     onsort,
     primaryKey,
     searchPlaceholder = "Search...",
@@ -502,12 +499,7 @@
           </tr>
         {:else}
           {#each sortedItems as item, rowIndex (getRowKey(item, rowIndex))}
-            <tr
-              class={onrowclick ? "bse-datatable-clickable-row" : undefined}
-              onclick={onrowclick
-                ? (e) => onrowclick(item, rowIndex, e)
-                : undefined}
-            >
+            <tr>
               {#each normalizedFields as field (field.key)}
                 {@const rawValue = getFieldValue(item, field.key)}
                 {@const formatted = field.formatter

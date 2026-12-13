@@ -9,7 +9,8 @@ This repo contains commonly used code to extend or modify Bootstrap 5. Anybody c
 
 ## System Architecture
 
-**Frontend:** 11ty (Nunjucks, Markdown)
+**Library:** SCSS, Vanilla ESM/CJS/UMD JS, Svelte 5 components, and Vite auto-import plugin
+**Docs:** Eleventy v3 (Nunjucks, Markdown) + SvelteKit 3 static site
 **Backend:** N/A
 **Database:** N/A
 

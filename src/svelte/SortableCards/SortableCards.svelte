@@ -38,7 +38,57 @@
   }: Props = $props();
 
   let listEl = $state<HTMLDivElement | null>(null);
+  let handleRefs = $state<(HTMLButtonElement | null)[]>([]);
+  let announcement = $state("");
   let sortable: Sortable | undefined;
+
+  function reorderItems(list: T[], fromIndex: number, toIndex: number): T[] {
+    const next = [...list];
+    const [moved] = next.splice(fromIndex, 1);
+    next.splice(toIndex, 0, moved);
+    return next;
+  }
+
+  async function moveByKeyboard(fromIndex: number, toIndex: number) {
+    if (
+      isDisabled ||
+      toIndex < 0 ||
+      toIndex >= items.length ||
+      fromIndex === toIndex
+    ) {
+      return;
+    }
+    const next = reorderItems(items, fromIndex, toIndex);
+    items = next;
+    announcement = `Moved item to position ${toIndex + 1} of ${next.length}.`;
+    onchange?.(next);
+    await tick();
+    handleRefs[toIndex]?.focus();
+  }
+
+  function handleKeydown(event: KeyboardEvent, index: number) {
+    if (isDisabled) return;
+    switch (event.key) {
+      case "ArrowUp":
+      case "ArrowLeft":
+        event.preventDefault();
+        moveByKeyboard(index, index - 1);
+        break;
+      case "ArrowDown":
+      case "ArrowRight":
+        event.preventDefault();
+        moveByKeyboard(index, index + 1);
+        break;
+      case "Home":
+        event.preventDefault();
+        moveByKeyboard(index, 0);
+        break;
+      case "End":
+        event.preventDefault();
+        moveByKeyboard(index, items.length - 1);
+        break;
+    }
+  }
 
   let cardSurfaceClass = $derived.by(() => {
     if (!colorVariant) return "";
@@ -67,13 +117,12 @@
       },
       onUpdate: async (evt) => {
         if (evt.oldIndex === undefined || evt.newIndex === undefined) return;
-        const next = [...items];
-        const [moved] = next.splice(evt.oldIndex, 1);
-        next.splice(evt.newIndex, 0, moved);
+        const next = reorderItems(items, evt.oldIndex, evt.newIndex);
         // Reset briefly so SortableJS DOM reordering stays in sync with keyed Svelte #each
         items = [];
         await tick();
         items = next;
+        announcement = `Moved item to position ${evt.newIndex + 1} of ${next.length}.`;
         onchange?.(next);
       },
     });
@@ -102,14 +151,21 @@
   class={["bse-sortable-cards", className]}
   {...restOfProps}
 >
+  <div class="visually-hidden" aria-live="polite" aria-atomic="true">
+    {announcement}
+  </div>
   {#each items as item, index (index)}
     <div class={["card bse-sortable-card", cardSurfaceClass]}>
-      <div
+      <button
+        type="button"
+        bind:this={handleRefs[index]}
         class={["bse-sortable-handle", isDisabled && "is-disabled"]}
-        aria-hidden="true"
+        disabled={isDisabled}
+        aria-label={`Reorder item ${index + 1} of ${items.length}. Use arrow keys to move.`}
+        onkeydown={(e) => handleKeydown(e, index)}
       >
-        <Icon icon={handleIcon} width="20" height="20" />
-      </div>
+        <Icon icon={handleIcon} width="20" height="20" aria-hidden="true" />
+      </button>
       <div class="flex-fill min-w-0">
         {#if children}
           {@render children(item, index)}

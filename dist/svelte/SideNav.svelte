@@ -1,6 +1,6 @@
 <script lang="ts">
   import { CloseButton } from "@winkintel/bootstrap-svelte";
-  import type { Snippet } from "svelte";
+  import { tick, type Snippet } from "svelte";
   import type { HTMLAttributes } from "svelte/elements";
   import { fade } from "svelte/transition";
   import type { BseBaseVariant, DefaultBseMaxBreakpoint } from "./types.js";
@@ -69,6 +69,18 @@
   let bodyRef = $state<HTMLDivElement | null>(null);
   let isHiding = $state(false);
   let hideTimeout: ReturnType<typeof setTimeout> | undefined;
+  let previouslyFocused: HTMLElement | null = null;
+  let shouldRestoreFocus = true;
+
+  const FOCUSABLE_SELECTOR =
+    'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+  function getFocusableElements(): HTMLElement[] {
+    if (!asideRef) return [];
+    return Array.from(asideRef.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR)).filter(
+      (el) => el.offsetParent !== null || el === document.activeElement,
+    );
+  }
 
   let effectiveOffcanvasHeader = $derived(
     offcanvasHeader === false ? undefined : (offcanvasHeader ?? header),
@@ -103,7 +115,7 @@
       if (!isOpen) return;
       const target = event.target as HTMLElement | null;
       if (target?.closest("a[href]")) {
-        close();
+        close(false);
       }
     };
     el.addEventListener("click", onClick);
@@ -112,13 +124,51 @@
 
   $effect(() => {
     if (!isOpen) return;
+    previouslyFocused =
+      document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    shouldRestoreFocus = true;
+
+    let cancelled = false;
+    tick().then(() => {
+      if (cancelled || !isOpen) return;
+      const focusable = getFocusableElements();
+      (focusable[0] ?? asideRef)?.focus();
+    });
+
     const onKeydown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
+        event.preventDefault();
         close();
+        return;
+      }
+      if (event.key === "Tab" && asideRef) {
+        const focusable = getFocusableElements();
+        if (focusable.length === 0) {
+          event.preventDefault();
+          asideRef.focus();
+          return;
+        }
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        const active = document.activeElement;
+        if (event.shiftKey && (active === first || !asideRef.contains(active))) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && (active === last || !asideRef.contains(active))) {
+          event.preventDefault();
+          first.focus();
+        }
       }
     };
     window.addEventListener("keydown", onKeydown);
-    return () => window.removeEventListener("keydown", onKeydown);
+    return () => {
+      cancelled = true;
+      window.removeEventListener("keydown", onKeydown);
+      if (shouldRestoreFocus && previouslyFocused?.isConnected) {
+        previouslyFocused.focus();
+      }
+      previouslyFocused = null;
+    };
   });
 
   $effect(() => () => clearTimeout(hideTimeout));
@@ -133,8 +183,9 @@
     }
   }
 
-  function close() {
+  function close(restoreFocus = true) {
     if (!isOpen) return;
+    shouldRestoreFocus = restoreFocus;
     isHiding = true;
     isOpen = false;
     clearTimeout(hideTimeout);
@@ -231,7 +282,7 @@
           <CloseButton
             class="ms-auto"
             aria-label="Close navigation"
-            onclick={close}
+            onclick={() => close()}
           />
         {/if}
       </div>
@@ -245,7 +296,7 @@
         class="offcanvas-backdrop fade show d-{expandBreakpoint}-none"
         aria-hidden="true"
         transition:fade={{ duration: 150 }}
-        onclick={close}
+        onclick={() => close()}
       ></div>
     {/if}
   </nav>

@@ -49,12 +49,19 @@ input.theme-switch[type=checkbox]:hover {
 input.theme-switch[type=checkbox]:focus {
   background-color: rgba(var(--bse-theme-switch-bg-rgb), 0.12);
 }
+input.theme-switch[type=checkbox]:focus-visible {
+  outline: 2px solid var(--bs-primary);
+  outline-offset: 2px;
+}
 input.theme-switch[type=checkbox]:checked {
   background-image: var(--bse-dark-theme-icon);
 }
 input.theme-switch[type=checkbox]:indeterminate {
   background-image: var(--bse-system-theme-icon);
 }
-[data-bs-theme=dark] input.theme-switch[type=checkbox]:indeterminate {
-  background-image: var(--bse-system-theme-icon);
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-switch {
+    transition: none;
+  }
 }

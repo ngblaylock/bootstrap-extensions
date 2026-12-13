@@ -143,13 +143,13 @@
       background-color: $primary;
       border-radius: $badge-border-radius;
       animation-name: ss-valueIn;
-      animation-duration: $transition-fade;
+      animation-duration: 0.15s;
       animation-timing-function: ease-out;
       animation-fill-mode: both;
 
       &.ss-value-out {
         animation-name: ss-valueOut;
-        animation-duration: $transition-fade;
+        animation-duration: 0.15s;
         animation-timing-function: ease-out;
       }
 
@@ -338,7 +338,7 @@
     }
 
     .ss-searching {
-      color: $body-color;
+      color: var(--#{$prefix}body-color);
       padding: 0 $dropdown-item-padding-x;
     }
 
@@ -454,6 +454,10 @@
             flex: 0 1 auto;
             display: flex;
             flex-direction: row;
+            align-items: center;
+            justify-content: center;
+            min-width: 24px;
+            min-height: 24px;
             cursor: pointer;
 
             .ss-arrow {
@@ -463,7 +467,7 @@
 
               path {
                 fill: none;
-                stroke: $body-color;
+                stroke: var(--#{$prefix}body-color);
                 stroke-width: 18;
                 stroke-linecap: round;
                 stroke-linejoin: round;
@@ -537,6 +541,25 @@
       .ss-deselect {
         filter: $btn-close-white-filter;
       }
+    }
+  }
+}
+
+@if $enable-reduced-motion {
+  @media (prefers-reduced-motion: reduce) {
+    .ss-main,
+    .ss-main .ss-arrow path,
+    .ss-content,
+    .ss-content .ss-search input,
+    .ss-content .ss-search .ss-addable,
+    .ss-content .ss-list .ss-optgroup .ss-option,
+    .ss-content .ss-list .ss-option {
+      transition: none;
+    }
+
+    .ss-main .ss-values .ss-value,
+    .ss-main .ss-values .ss-value.ss-value-out {
+      animation: none;
     }
   }
 }

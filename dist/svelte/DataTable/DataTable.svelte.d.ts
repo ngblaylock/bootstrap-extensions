@@ -67,8 +67,6 @@ declare function $$render<T extends Record<string, any> = Record<string, any>>()
         emptyText?: string;
         /** Text shown when `filter` matches zero rows. */
         emptyFilteredText?: string;
-        /** Fired when a data row is clicked. */
-        onrowclick?: (item: T, index: number, event: MouseEvent) => void;
         /** Custom cell rendering snippet. */
         cell?: Snippet<[{
             item: T;

@@ -175,69 +175,134 @@
     return `<${tag}${attrString}>${childrenHtml}</${tag}>`;
   }
 
+  function findTagEnd(html: string, start: number): number {
+    let quote: '"' | "'" | null = null;
+    for (let i = start + 1; i < html.length; i++) {
+      const ch = html[i];
+      if (quote) {
+        if (ch === quote) quote = null;
+      } else if (ch === '"' || ch === "'") {
+        quote = ch;
+      } else if (ch === ">") {
+        return i;
+      }
+    }
+    return -1;
+  }
+
+  function sanitizeSsrAttrs(tag: string, rawAttrs: string): string {
+    const allowedAttrs = ALLOWED_ATTRS_BY_TAG[tag];
+    if (!allowedAttrs || !rawAttrs.trim()) return "";
+
+    const attrParts: string[] = [];
+    let hasBlankTarget = false;
+    let rawRel: string | undefined;
+    const attrRegex = /([a-zA-Z0-9-]+)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`]+))/g;
+    for (const m of rawAttrs.matchAll(attrRegex)) {
+      const name = m[1].toLowerCase();
+      const val = m[2] ?? m[3] ?? m[4] ?? "";
+      if (!allowedAttrs.has(name)) continue;
+
+      if (name === "href") {
+        const safeHref = isSafeUrl(val);
+        if (safeHref) attrParts.push(`href="${escapeHtml(safeHref)}"`);
+      } else if (name === "target") {
+        if (val === "_blank" || val === "_self") {
+          attrParts.push(`target="${val}"`);
+          if (val === "_blank") hasBlankTarget = true;
+        }
+      } else if (name === "rel") {
+        rawRel = val;
+      } else if (name === "start") {
+        const num = Number.parseInt(val, 10);
+        if (!Number.isNaN(num)) attrParts.push(`start="${num}"`);
+      } else {
+        attrParts.push(`${name}="${escapeHtml(val)}"`);
+      }
+    }
+
+    if (tag === "a" && hasBlankTarget) {
+      attrParts.push('rel="noopener noreferrer"');
+    } else if (rawRel !== undefined) {
+      attrParts.push(`rel="${escapeHtml(rawRel)}"`);
+    }
+
+    return attrParts.length > 0 ? ` ${attrParts.join(" ")}` : "";
+  }
+
   function sanitizeHtmlSsr(raw: string, tags: Set<string>): string {
-    // Strip dangerous tags and their contents repeatedly to prevent nested-tag bypasses
-    let cleaned = raw;
-    let prev: string;
-    do {
-      prev = cleaned;
-      cleaned = cleaned.replace(
-        /<(script|style|iframe|object|embed|svg|math|template|noscript)\b[^>]*>[\s\S]*?<\/\1>/gi,
-        "",
-      );
-      cleaned = cleaned.replace(
-        /<(script|style|iframe|object|embed|svg|math|template|noscript)\b[^>]*\/?>/gi,
-        "",
-      );
-    } while (cleaned !== prev);
+    const out: string[] = [];
+    const dropStack: string[] = [];
+    let i = 0;
 
-    // Filter remaining tags against allowlist
-    return cleaned.replace(
-      /<(\/?)([a-zA-Z0-9-]+)([^>]*)>/g,
-      (_match, slash: string, rawTag: string, rawAttrs: string) => {
-        const tag = rawTag.toLowerCase();
-        if (!tags.has(tag)) return "";
-        if (slash) {
-          return tag === "br" || tag === "hr" ? "" : `</${tag}>`;
+    while (i < raw.length) {
+      const lt = raw.indexOf("<", i);
+      if (lt === -1) {
+        if (dropStack.length === 0) out.push(raw.slice(i));
+        break;
+      }
+
+      if (lt > i && dropStack.length === 0) {
+        out.push(raw.slice(i, lt));
+      }
+
+      // Skip HTML comments
+      if (raw.startsWith("<!--", lt)) {
+        const commentEnd = raw.indexOf("-->", lt + 4);
+        i = commentEnd === -1 ? raw.length : commentEnd + 3;
+        continue;
+      }
+
+      const gt = findTagEnd(raw, lt);
+      if (gt === -1) {
+        if (dropStack.length === 0) out.push("&lt;");
+        i = lt + 1;
+        continue;
+      }
+
+      const token = raw.slice(lt + 1, gt);
+      const tagMatch = token.match(/^(\/?)([a-zA-Z0-9-]+)([\s\S]*)$/);
+      i = gt + 1;
+
+      if (!tagMatch) {
+        if (dropStack.length === 0) out.push(escapeHtml(`<${token}>`));
+        continue;
+      }
+
+      const isClosing = tagMatch[1] === "/";
+      const tag = tagMatch[2].toLowerCase();
+      const rawAttrs = tagMatch[3];
+      const isSelfClosing = rawAttrs.trimEnd().endsWith("/");
+
+      if (dropStack.length > 0) {
+        if (isClosing && dropStack[dropStack.length - 1] === tag) {
+          dropStack.pop();
+        } else if (!isClosing && !isSelfClosing && DROP_WITH_CONTENT_TAGS.has(tag)) {
+          dropStack.push(tag);
         }
+        continue;
+      }
 
-        const allowedAttrs = ALLOWED_ATTRS_BY_TAG[tag];
-        if (!allowedAttrs || !rawAttrs.trim()) {
-          return `<${tag}>`;
+      if (DROP_WITH_CONTENT_TAGS.has(tag)) {
+        if (!isClosing && !isSelfClosing) {
+          dropStack.push(tag);
         }
+        continue;
+      }
 
-        const attrParts: string[] = [];
-        let hasBlankTarget = false;
-        const attrRegex = /([a-zA-Z0-9-]+)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`]+))/g;
-        for (const m of rawAttrs.matchAll(attrRegex)) {
-          const name = m[1].toLowerCase();
-          const val = m[2] ?? m[3] ?? m[4] ?? "";
-          if (!allowedAttrs.has(name)) continue;
+      if (!tags.has(tag)) continue;
 
-          if (name === "href") {
-            const safeHref = isSafeUrl(val);
-            if (safeHref) attrParts.push(`href="${escapeHtml(safeHref)}"`);
-          } else if (name === "target") {
-            if (val === "_blank" || val === "_self") {
-              attrParts.push(`target="${val}"`);
-              if (val === "_blank") hasBlankTarget = true;
-            }
-          } else if (name === "start") {
-            const num = Number.parseInt(val, 10);
-            if (!Number.isNaN(num)) attrParts.push(`start="${num}"`);
-          } else if (name !== "rel") {
-            attrParts.push(`${name}="${escapeHtml(val)}"`);
-          }
+      if (isClosing) {
+        if (tag !== "br" && tag !== "hr") {
+          out.push(`</${tag}>`);
         }
+        continue;
+      }
 
-        if (tag === "a" && hasBlankTarget) {
-          attrParts.push('rel="noopener noreferrer"');
-        }
+      out.push(`<${tag}${sanitizeSsrAttrs(tag, rawAttrs)}>`);
+    }
 
-        const attrString = attrParts.length > 0 ? ` ${attrParts.join(" ")}` : "";
-        return `<${tag}${attrString}>`;
-      },
-    );
+    return out.join("");
   }
 
   function sanitizeHtml(raw: string, tags: Set<string>): string {

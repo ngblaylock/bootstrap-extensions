@@ -119,13 +119,13 @@
   background-color: #0d6efd;
   border-radius: var(--bs-border-radius);
   animation-name: ss-valueIn;
-  animation-duration: opacity 0.15s linear;
+  animation-duration: 0.15s;
   animation-timing-function: ease-out;
   animation-fill-mode: both;
 }
 .ss-main .ss-values .ss-value.ss-value-out {
   animation-name: ss-valueOut;
-  animation-duration: opacity 0.15s linear;
+  animation-duration: 0.15s;
   animation-timing-function: ease-out;
 }
 .ss-main .ss-values .ss-value .ss-value-text {
@@ -290,7 +290,7 @@
   padding: 0 1rem;
 }
 .ss-content .ss-list .ss-searching {
-  color: #212529;
+  color: var(--bs-body-color);
   padding: 0 1rem;
 }
 .ss-content .ss-list .ss-optgroup .ss-option {
@@ -375,6 +375,10 @@
   flex: 0 1 auto;
   display: flex;
   flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
   cursor: pointer;
 }
 .ss-content .ss-list .ss-optgroup .ss-optgroup-label .ss-optgroup-actions .ss-closable .ss-arrow {
@@ -384,7 +388,7 @@
 }
 .ss-content .ss-list .ss-optgroup .ss-optgroup-label .ss-optgroup-actions .ss-closable .ss-arrow path {
   fill: none;
-  stroke: #212529;
+  stroke: var(--bs-body-color);
   stroke-width: 18;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -440,4 +444,20 @@
 }
 [data-bs-theme=dark] .ss-main .ss-deselect {
   filter: invert(1) grayscale(100%) brightness(200%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ss-main,
+  .ss-main .ss-arrow path,
+  .ss-content,
+  .ss-content .ss-search input,
+  .ss-content .ss-search .ss-addable,
+  .ss-content .ss-list .ss-optgroup .ss-option,
+  .ss-content .ss-list .ss-option {
+    transition: none;
+  }
+  .ss-main .ss-values .ss-value,
+  .ss-main .ss-values .ss-value.ss-value-out {
+    animation: none;
+  }
 }

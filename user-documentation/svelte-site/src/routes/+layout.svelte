@@ -47,6 +47,34 @@
   let cssType = $state<"default" | "custom">("default");
   let sidebarOpen = $state(false);
   let docsMenuOpen = $state(false);
+  let docsMenuBtnRef = $state<HTMLButtonElement | null>(null);
+  let docsMenuListRef = $state<HTMLUListElement | null>(null);
+
+  function handleDocsMenuKeydown(event: KeyboardEvent) {
+    if (!docsMenuOpen && (event.key === "ArrowDown" || event.key === "ArrowUp")) {
+      event.preventDefault();
+      docsMenuOpen = true;
+      return;
+    }
+    if (!docsMenuOpen || !docsMenuListRef) return;
+
+    const items = Array.from(
+      docsMenuListRef.querySelectorAll<HTMLAnchorElement>("a.dropdown-item"),
+    );
+    if (items.length === 0) return;
+    const currentIdx = items.indexOf(document.activeElement as HTMLAnchorElement);
+
+    if (event.key === "ArrowDown") {
+      event.preventDefault();
+      const nextIdx = currentIdx < 0 ? 0 : (currentIdx + 1) % items.length;
+      items[nextIdx]?.focus();
+    } else if (event.key === "ArrowUp") {
+      event.preventDefault();
+      const prevIdx =
+        currentIdx <= 0 ? items.length - 1 : (currentIdx - 1 + items.length) % items.length;
+      items[prevIdx]?.focus();
+    }
+  }
   let vanillaDocsUrl = $derived(
     import.meta.env.DEV ? "http://localhost:8080/" : "/bootstrap-extensions/",
   );
@@ -89,7 +117,10 @@
 <svelte:window
   onkeydown={(e) => {
     if (e.key === "Escape") {
-      docsMenuOpen = false;
+      if (docsMenuOpen) {
+        docsMenuOpen = false;
+        docsMenuBtnRef?.focus();
+      }
       sidebarOpen = false;
     }
   }}
@@ -128,6 +159,11 @@
 </svelte:head>
 
 <div class="d-flex flex-column min-vh-100">
+  <a
+    href="#main-content"
+    class="visually-hidden-focusable position-fixed top-0 start-0 m-2 z-3 btn btn-primary btn-sm"
+    >Skip to main content</a
+  >
   <BeDevToolbar
     title="Development (Svelte Docs)"
     links={[
@@ -180,8 +216,13 @@
 
     {#snippet navContent()}
       <div class="px-3">
-        <div class="dropdown mb-3 bse-docs-switcher">
+        <div
+          class="dropdown mb-3 bse-docs-switcher"
+          role="presentation"
+          onkeydown={handleDocsMenuKeydown}
+        >
           <button
+            bind:this={docsMenuBtnRef}
             class="btn btn-base-4 btn-sm w-100 d-flex align-items-center justify-content-between py-2 px-3"
             type="button"
             aria-expanded={docsMenuOpen}
@@ -200,7 +241,10 @@
               <path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708"/>
             </svg>
           </button>
-          <ul class={["dropdown-menu w-100", docsMenuOpen && "show"]}>
+          <ul
+            bind:this={docsMenuListRef}
+            class={["dropdown-menu w-100", docsMenuOpen && "show"]}
+          >
             <li>
               <a
                 class="dropdown-item d-flex align-items-center gap-2 py-2"
@@ -330,7 +374,7 @@
       />
     </header>
 
-      <main class="flex-fill px-3 px-md-4 py-4">
+      <main id="main-content" tabindex="-1" class="flex-fill px-3 px-md-4 py-4">
         {@render children()}
       </main>
 

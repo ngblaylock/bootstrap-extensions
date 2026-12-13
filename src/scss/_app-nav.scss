@@ -1,6 +1,6 @@
 $bse-prefix: "bse-" !default;
 $app-nav-bg: var(--#{$prefix}primary) !default;
-$app-nav-color: $white !default;
+$app-nav-color: color-contrast($primary) !default;
 $app-nav-hover-bg: color-mix(in srgb, currentColor 8%, transparent) !default;
 $app-nav-active-bg: color-mix(in srgb, currentColor 14%, transparent) !default;
 $app-nav-expanded-width: 276px !default;
@@ -181,6 +181,14 @@ $app-nav-expanded-width: 276px !default;
         height: 1.5rem;
         margin-bottom: 0;
       }
+    }
+  }
+}
+
+@if $enable-reduced-motion {
+  @media (prefers-reduced-motion: reduce) {
+    .app-nav-container .app-nav {
+      transition: none;
     }
   }
 }

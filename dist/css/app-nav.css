@@ -146,3 +146,8 @@
     margin-bottom: 0;
   }
 }
+@media (prefers-reduced-motion: reduce) {
+  .app-nav-container .app-nav {
+    transition: none;
+  }
+}

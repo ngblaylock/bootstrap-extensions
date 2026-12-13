@@ -116,9 +116,13 @@ const setSwitches = (theme) => {
  */
 const getStoredTheme = () => {
   if (typeof localStorage === "undefined") return null;
-  return /** @type {'light' | 'dark' | null} */ (
-    localStorage.getItem("bseTheme")
-  );
+  try {
+    return /** @type {'light' | 'dark' | null} */ (
+      localStorage.getItem("bseTheme")
+    );
+  } catch {
+    return null;
+  }
 };
 
 /**
@@ -129,14 +133,22 @@ const setTheme = (theme) => {
   if (typeof window === "undefined" || typeof document === "undefined") return;
   const normalized = normalizeTheme(theme);
   if (normalized) {
-    localStorage.setItem("bseTheme", normalized);
+    try {
+      localStorage.setItem("bseTheme", normalized);
+    } catch {
+      // Ignore storage errors (e.g., blocked storage or private browsing)
+    }
     document.documentElement.setAttribute("data-bs-theme", normalized);
   } else {
     const preferredTheme = window.matchMedia("(prefers-color-scheme: dark)")
       .matches
       ? "dark"
       : "light";
-    localStorage.removeItem("bseTheme");
+    try {
+      localStorage.removeItem("bseTheme");
+    } catch {
+      // Ignore storage errors (e.g., blocked storage or private browsing)
+    }
     document.documentElement.setAttribute("data-bs-theme", preferredTheme);
   }
   setSwitches(normalized);

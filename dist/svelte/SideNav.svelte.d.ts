@@ -1,4 +1,4 @@
-import type { Snippet } from "svelte";
+import { type Snippet } from "svelte";
 import type { HTMLAttributes } from "svelte/elements";
 import type { BseBaseVariant, DefaultBseMaxBreakpoint } from "./types.js";
 type Props = HTMLAttributes<HTMLDivElement> & {

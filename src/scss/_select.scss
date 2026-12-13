@@ -3,7 +3,7 @@ $select-max-height: 300px !default;
 $select-animation-timing: 0.2s !default;
 $select-chip-gap: 6px !default;
 $select-chip-bg: var(--#{$prefix}primary) !default;
-$select-chip-color: $white !default;
+$select-chip-color: color-contrast($primary) !default;
 $select-z-index: 1055 !default;
 
 @keyframes bse-select-chip-in {
@@ -84,7 +84,7 @@ $select-z-index: 1055 !default;
     }
 
     &.is-valid {
-      border-color: $form-feedback-valid-color;
+      border-color: var(--#{$prefix}form-valid-border-color);
       padding-right: $form-select-feedback-icon-padding-end;
       --#{$prefix}form-select-bg-icon: #{escape-svg($form-feedback-icon-valid)};
       background-position:
@@ -97,13 +97,13 @@ $select-z-index: 1055 !default;
       &:focus,
       &:focus-visible,
       &.is-open {
-        border-color: $form-feedback-valid-color;
-        box-shadow: 0 0 0 $input-focus-width rgba($form-feedback-valid-color, $input-btn-focus-color-opacity);
+        border-color: var(--#{$prefix}form-valid-border-color);
+        box-shadow: 0 0 0 $input-focus-width rgba(var(--#{$prefix}success-rgb), $input-btn-focus-color-opacity);
       }
     }
 
     &.is-invalid {
-      border-color: $form-feedback-invalid-color;
+      border-color: var(--#{$prefix}form-invalid-border-color);
       padding-right: $form-select-feedback-icon-padding-end;
       --#{$prefix}form-select-bg-icon: #{escape-svg($form-feedback-icon-invalid)};
       background-position:
@@ -116,8 +116,8 @@ $select-z-index: 1055 !default;
       &:focus,
       &:focus-visible,
       &.is-open {
-        border-color: $form-feedback-invalid-color;
-        box-shadow: 0 0 0 $input-focus-width rgba($form-feedback-invalid-color, $input-btn-focus-color-opacity);
+        border-color: var(--#{$prefix}form-invalid-border-color);
+        box-shadow: 0 0 0 $input-focus-width rgba(var(--#{$prefix}danger-rgb), $input-btn-focus-color-opacity);
       }
     }
 
@@ -174,7 +174,7 @@ $select-z-index: 1055 !default;
     background-color: var(--#{$bse-prefix}select-chip-bg, #{$select-chip-bg});
     color: var(--#{$bse-prefix}select-chip-color, #{$select-chip-color});
     border-radius: $badge-border-radius;
-    animation: bse-select-chip-in $transition-fade ease-out both;
+    animation: bse-select-chip-in 0.15s ease-out both;
 
     .bse-select-chip-text {
       flex: 1 1 auto;
@@ -191,6 +191,8 @@ $select-z-index: 1055 !default;
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      min-width: 1.5rem;
+      min-height: 1.5rem;
       border: 0;
       background: transparent;
       color: inherit;
@@ -223,7 +225,7 @@ $select-z-index: 1055 !default;
   }
 
   .bse-select-deselect {
-    --#{$bse-prefix}deselect-size: 1.25rem;
+    --#{$bse-prefix}deselect-size: 1.5rem;
     flex: 0 0 auto;
     width: var(--#{$bse-prefix}deselect-size);
     height: var(--#{$bse-prefix}deselect-size);
@@ -234,13 +236,19 @@ $select-z-index: 1055 !default;
     background-image: var(--#{$bse-prefix}select-deselect-img);
     background-repeat: no-repeat;
     background-position: center;
-    background-size: 55%;
+    background-size: 46%;
     opacity: 0.625;
     cursor: pointer;
     transition: $transition-fade;
 
     &:hover {
       opacity: 1;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--#{$prefix}primary);
+      outline-offset: 2px;
+      border-radius: 2px;
     }
   }
 
@@ -309,6 +317,12 @@ $select-z-index: 1055 !default;
       &::placeholder {
         color: $input-placeholder-color;
       }
+
+      &:focus-visible {
+        outline: 2px solid var(--#{$prefix}primary);
+        outline-offset: -2px;
+        border-radius: $input-border-radius-sm;
+      }
     }
 
     .bse-select-add {
@@ -326,6 +340,11 @@ $select-z-index: 1055 !default;
 
       &:hover {
         opacity: 1;
+      }
+
+      &:focus-visible {
+        outline: 2px solid var(--#{$prefix}primary);
+        outline-offset: -2px;
       }
     }
   }
@@ -365,6 +384,12 @@ $select-z-index: 1055 !default;
     cursor: pointer;
     text-align: left;
     flex: 1 1 auto;
+
+    &:focus-visible {
+      outline: 2px solid var(--#{$prefix}primary);
+      outline-offset: 2px;
+      border-radius: 2px;
+    }
   }
 
   .bse-select-optgroup-selectall {
@@ -378,6 +403,12 @@ $select-z-index: 1055 !default;
 
     &:hover {
       text-decoration: underline;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--#{$prefix}primary);
+      outline-offset: 2px;
+      border-radius: 2px;
     }
   }
 
@@ -411,6 +442,11 @@ $select-z-index: 1055 !default;
       cursor: default;
       pointer-events: none;
     }
+
+    &:focus-visible {
+      outline: 2px solid var(--#{$prefix}primary);
+      outline-offset: -2px;
+    }
   }
 
   .bse-select-highlight {
@@ -429,6 +465,22 @@ $select-z-index: 1055 !default;
         .bse-select-deselect {
           filter: $btn-close-white-filter;
         }
+      }
+    }
+  }
+}
+
+@if $enable-reduced-motion {
+  @media (prefers-reduced-motion: reduce) {
+    .bse-select {
+      .bse-select-chip {
+        animation: none;
+      }
+
+      .bse-select-deselect,
+      .bse-select-dropdown,
+      .bse-select-search .bse-select-add {
+        transition: none;
       }
     }
   }

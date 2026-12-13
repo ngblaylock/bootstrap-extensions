@@ -90,8 +90,6 @@
     initTheme();
     syncTheme();
 
-    if (!children && !icons) return;
-
     const observer = new MutationObserver(syncTheme);
     observer.observe(document.documentElement, {
       attributes: true,
@@ -114,6 +112,7 @@
   {@render children({ theme, resolvedTheme, toggle })}
 {:else if icons && activeIcon}
   <Button
+    {...(restOfProps as Record<string, unknown>)}
     {colorVariant}
     {size}
     icon={activeIcon}
@@ -135,6 +134,7 @@
     ]}
     data-bse-theme-switch={orderAttr}
     aria-label={ariaLabel}
+    aria-checked={theme === null ? "mixed" : undefined}
     {...restOfProps}
   />
 {/if}

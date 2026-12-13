@@ -8,11 +8,13 @@
   @include button-outline-variant($body-color);
 }
 
-[data-bs-theme="dark"] {
-  .btn-contrast {
-    @include button-variant($body-color-dark, $body-color-dark);
-  }
-  .btn-outline-contrast {
-    @include button-outline-variant($body-color-dark);
+@if $enable-dark-mode {
+  @include color-mode(dark) {
+    .btn-contrast {
+      @include button-variant($body-color-dark, $body-color-dark);
+    }
+    .btn-outline-contrast {
+      @include button-outline-variant($body-color-dark);
+    }
   }
 }

@@ -47,6 +47,9 @@ function walkAst(node, visit) {
 function escapeRegExp(str) {
     return str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
+function stripJsComments(source) {
+    return source.replace(/("(?:\\[\s\S]|[^"\\])*"|'(?:\\[\s\S]|[^'\\])*'|`(?:\\[\s\S]|[^`\\])*`)|\/\/[^\n]*|\/\*[\s\S]*?\*\//g, (match, literal) => (literal ?? ""));
+}
 /**
  * Checks whether an identifier is already imported or declared in any `<script>` block.
  */
@@ -55,8 +58,8 @@ export function isAlreadyDeclaredOrImported(code, name) {
     const scriptRegex = /<script\b[^>]*>([\s\S]*?)<\/script>/gi;
     let match;
     while ((match = scriptRegex.exec(code)) !== null) {
-        const scriptBody = match[1];
-        const importRegex = new RegExp(`import\\s+(?:\\*\\s+as\\s+${escaped}\\b|\\{[^}]*\\b${escaped}\\b[^}]*\\}|${escaped}\\b)[^;]*\\bfrom\\b`);
+        const scriptBody = stripJsComments(match[1]);
+        const importRegex = new RegExp(`import\\s+(?:type\\s+)?(?:\\*\\s+as\\s+${escaped}\\b|\\{[^}]*\\b${escaped}\\b[^}]*\\}|${escaped}\\b(?:\\s*,\\s*(?:\\{[^}]*\\}|\\*\\s+as\\s+\\w+))?)\\s+from\\b`);
         if (importRegex.test(scriptBody))
             return true;
         const declRegex = new RegExp(`(?:const|let|var|function|class|type|interface)\\s+${escaped}\\b`);
@@ -217,7 +220,9 @@ export function transformSvelteCode(code, id, components, options) {
         }
     });
     // Also scan non-comment expressions/scripts for `BFoo` / `BeFoo` (e.g. <svelte:component this={BButton} />)
-    const codeWithoutComments = code.replace(/<!--[\s\S]*?-->/g, "");
+    const codeWithoutComments = code
+        .replace(/<!--[\s\S]*?-->/g, "")
+        .replace(/(<script\b[^>]*>)([\s\S]*?)(<\/script>)/gi, (_, open, body, close) => `${open}${stripJsComments(body)}${close}`);
     if (bPrefix !== false) {
         const bRegex = new RegExp(`\\b${escapeRegExp(bPrefix)}([A-Z]\\w*)\\b`, "g");
         for (const match of codeWithoutComments.matchAll(bRegex)) {

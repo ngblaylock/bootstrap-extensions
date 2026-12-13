@@ -59,7 +59,7 @@ $bse-prefix: "bse-" !default;
     }
 
     &:focus-visible {
-      outline: 2px solid var(--#{$prefix}focus-ring-color, rgba(13, 110, 253, 0.25));
+      outline: 2px solid var(--#{$prefix}primary);
       outline-offset: 2px;
       border-radius: 2px;
     }
@@ -92,8 +92,15 @@ $bse-prefix: "bse-" !default;
     line-height: 1;
     opacity: 0.75;
   }
+}
 
-  .bse-datatable-clickable-row {
-    cursor: pointer;
+@if $enable-reduced-motion {
+  @media (prefers-reduced-motion: reduce) {
+    .bse-datatable {
+      .bse-datatable-sort-icons,
+      .bse-datatable-sort-caret {
+        transition: none;
+      }
+    }
   }
 }
