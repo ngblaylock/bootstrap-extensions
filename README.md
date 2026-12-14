@@ -4,7 +4,9 @@ This repo contains commonly used SCSS, CSS, JavaScript, and optional Svelte 5 co
 
 For Svelte 5 projects, this package is designed to work seamlessly alongside [`@winkintel/bootstrap-svelte`](https://github.com/WinkIntel/bootstrap-svelte) — not replace it. It fills in the remaining gaps with extended wrappers, extra components, widened color variant types for custom and base themes, and a Vite auto-import plugin with app-wide default props. All Svelte and Vite dependencies are optional, so CSS/SCSS/JS-only projects are unaffected.
 
-Visit https://ngblaylock.github.io/bootstrap-extensions/ for documentation.
+Visit https://ngblaylock.github.io/bootstrap-extensions/ (Vanilla) or https://ngblaylock.github.io/bootstrap-extensions/svelte/ (Svelte 5) for documentation.
+
+> **AI Agents / LLMs:** See [`llms.txt`](llms.txt) (`node_modules/@ngblaylock/bootstrap-extensions/llms.txt`, `@ngblaylock/bootstrap-extensions/llms.txt`, or https://ngblaylock.github.io/bootstrap-extensions/llms.txt) for a concise API and usage reference.
 
 While Bootstrap Extensions is in `v0.x.x`, I will do my best to not make breaking changes, but there is no guarantee. Make sure to install only specific versions to avoid breaking changes to your websites.
 
