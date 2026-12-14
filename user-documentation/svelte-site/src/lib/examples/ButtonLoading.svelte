@@ -1,3 +1,6 @@
+<script lang="ts">
+</script>
+
 <div class="hstack gap-2 flex-wrap">
   <BeButton colorVariant="primary" loading>Border</BeButton>
   <BeButton colorVariant="outline-secondary" loading="border">

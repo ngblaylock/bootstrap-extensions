@@ -1,3 +1,6 @@
+<script lang="ts">
+</script>
+
 <div class="hstack gap-4 flex-wrap align-items-center">
   <div class="bg-dark text-light p-3 rounded d-flex align-items-center gap-3">
     <BeThemeSwitch colorScheme="light" id="demo-switch-fixed-dark" />

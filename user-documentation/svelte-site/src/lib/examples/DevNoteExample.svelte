@@ -1,3 +1,6 @@
+<script lang="ts">
+</script>
+
 <div class="vstack gap-2">
   <BeDevNote isShown>
     Default dev note guarded by <code>import.meta.env.DEV</code> (forced visible here with <code>isShown</code>).

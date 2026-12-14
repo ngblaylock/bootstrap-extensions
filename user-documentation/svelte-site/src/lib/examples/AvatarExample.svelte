@@ -1,3 +1,6 @@
+<script lang="ts">
+</script>
+
 <div class="d-flex flex-column gap-3">
   <div class="d-flex align-items-center gap-3">
     <BeAvatar />
