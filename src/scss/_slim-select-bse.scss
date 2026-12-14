@@ -517,19 +517,10 @@
       // Sub div wrapper for highlighting text
       .ss-search-highlight {
         display: inline-block;
-        background-color: var(--bs-highlight-bg);
-        color: var(--bs-highlight-color);
+        background-color: var(--#{$prefix}highlight-bg);
+        color: var(--#{$prefix}highlight-color);
         padding: 0;
       }
-    }
-
-    .ss-search {
-      color: $secondary;
-      display: flex;
-      flex-direction: row;
-      align-items: center;
-      padding: 0 $dropdown-item-padding-x;
-      border: none;
     }
   }
 }

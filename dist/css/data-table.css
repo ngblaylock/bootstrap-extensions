@@ -1,16 +1,3 @@
-.bse-datatable .bse-datatable-toolbar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-  margin-bottom: 0.75rem;
-}
-.bse-datatable .bse-datatable-search {
-  position: relative;
-  flex: 1 1 220px;
-  max-width: 320px;
-}
 .bse-datatable .bse-datatable-scroll {
   overflow-y: auto;
   position: relative;

@@ -28,6 +28,8 @@ This project supports [Bootstrap 5](https://getbootstrap.com/).
 <script src="https://cdn.jsdelivr.net/npm/@ngblaylock/bootstrap-extensions@{{pkg.version}}/dist/js/bootstrap-extensions.min.js"></script>
 ```
 
+> **Tip:** In production, pair pinned CDN URLs with Subresource Integrity (`integrity="..."` and `crossorigin="anonymous"`). jsDelivr provides SRI hashes for each file on its package page.
+
 ### NPM
 
 ```bash

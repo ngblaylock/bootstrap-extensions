@@ -1,6 +1,7 @@
 <script lang="ts">
   import PropsTable, { type PropDocRow } from "#lib/components/PropsTable.svelte";
   import ComponentDoc from "#lib/components/ComponentDoc.svelte";
+  import StylesSection from "#lib/components/StylesSection.svelte";
 
   const props: PropDocRow[] = [
     {
@@ -31,3 +32,5 @@
 <ComponentDoc title="BContainer vs. BeContainer" example="ContainerComparison" />
 
 <PropsTable {props} />
+
+<StylesSection partials={["container-max-widths"]} />

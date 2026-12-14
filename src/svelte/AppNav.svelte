@@ -95,7 +95,7 @@
                 alt={navItems.brand.alt ?? navItems.brand.label ?? ""}
               />
             {:else if navItems.brand.icon}
-              <Icon icon={navItems.brand.icon} />
+              <Icon icon={navItems.brand.icon} aria-hidden="true" />
             {/if}
             {#if navItems.brand.label}
               <div class="app-nav-brand-text">{navItems.brand.label}</div>
@@ -109,7 +109,7 @@
                 alt={navItems.brand.alt ?? ""}
               />
             {:else if navItems.brand.icon}
-              <Icon icon={navItems.brand.icon} />
+              <Icon icon={navItems.brand.icon} aria-hidden="true" />
             {/if}
             {#if navItems.brand.label}
               <div class="app-nav-brand-text">{navItems.brand.label}</div>
@@ -127,7 +127,7 @@
           rel={link.rel}
         >
           {#if link.icon}
-            <Icon icon={link.icon} />
+            <Icon icon={link.icon} aria-hidden="true" />
           {:else if link.src}
             <img
               src={link.src}

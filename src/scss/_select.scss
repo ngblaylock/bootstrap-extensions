@@ -54,6 +54,7 @@ $select-z-index: 1055 !default;
 
     &:focus,
     &:focus-visible,
+    &:focus-within,
     &.is-open {
       border-color: $form-select-focus-border-color;
       outline: 0;
@@ -96,6 +97,7 @@ $select-z-index: 1055 !default;
 
       &:focus,
       &:focus-visible,
+      &:focus-within,
       &.is-open {
         border-color: var(--#{$prefix}form-valid-border-color);
         box-shadow: 0 0 0 $input-focus-width rgba(var(--#{$prefix}success-rgb), $input-btn-focus-color-opacity);
@@ -115,6 +117,7 @@ $select-z-index: 1055 !default;
 
       &:focus,
       &:focus-visible,
+      &:focus-within,
       &.is-open {
         border-color: var(--#{$prefix}form-invalid-border-color);
         box-shadow: 0 0 0 $input-focus-width rgba(var(--#{$prefix}danger-rgb), $input-btn-focus-color-opacity);
@@ -141,10 +144,43 @@ $select-z-index: 1055 !default;
     flex-wrap: wrap;
     align-items: center;
     gap: var(--#{$bse-prefix}select-chip-gap, #{$select-chip-gap});
-    flex: 1 1 100%;
+    flex: 1 1 auto;
     min-width: 0;
     max-width: 100%;
     overflow: hidden;
+  }
+
+  .bse-select-combobox {
+    display: flex;
+    align-items: center;
+    flex: 1 1 auto;
+    min-width: 0;
+    border: 0;
+    padding: 0;
+    margin: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    line-height: inherit;
+    text-align: left;
+    cursor: inherit;
+
+    &:focus {
+      outline: 0;
+    }
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+
+    &.bse-select-combobox-compact {
+      flex: 0 1 auto;
+      min-width: 0.75rem;
+      min-height: 1.5rem;
+    }
   }
 
   .bse-select-placeholder {
@@ -188,6 +224,8 @@ $select-z-index: 1055 !default;
     }
 
     .bse-select-chip-delete {
+      position: relative;
+      z-index: 1;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -226,6 +264,8 @@ $select-z-index: 1055 !default;
 
   .bse-select-deselect {
     --#{$bse-prefix}deselect-size: 1.5rem;
+    position: relative;
+    z-index: 1;
     flex: 0 0 auto;
     width: var(--#{$bse-prefix}deselect-size);
     height: var(--#{$bse-prefix}deselect-size);

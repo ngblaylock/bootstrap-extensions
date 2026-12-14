@@ -1,6 +1,7 @@
 <script lang="ts">
   import PropsTable, { type PropDocRow } from "#lib/components/PropsTable.svelte";
   import ComponentDoc from "#lib/components/ComponentDoc.svelte";
+  import StylesSection from "#lib/components/StylesSection.svelte";
 
   const props: PropDocRow[] = [
     {
@@ -40,12 +41,6 @@
       "prop": "filterIncludedFields",
       "type": "string[]",
       "description": "Restrict default text filtering to specific field keys."
-    },
-    {
-      "prop": "hasSearch",
-      "type": "boolean",
-      "default": "false",
-      "description": "Render a built-in search input above the table."
     },
     {
       "prop": "header",
@@ -212,3 +207,5 @@
 />
 
 <PropsTable {props} />
+
+<StylesSection partials={["data-table"]} />

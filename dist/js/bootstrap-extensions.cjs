@@ -3,6 +3,20 @@
 let listenerAttached = false;
 
 /**
+ * Safely queries a DOM element by selector, returning null on invalid selectors.
+ * @param {string | null} selector
+ * @returns {Element | null}
+ */
+function safeQuerySelector(selector) {
+  if (!selector || typeof document === "undefined") return null;
+  try {
+    return document.querySelector(selector);
+  } catch {
+    return null;
+  }
+}
+
+/**
  * Toggles the `.expanded` class on an `.app-nav-container` element and syncs
  * `aria-expanded` on any associated `[data-bse-toggle="app-nav"]` triggers.
  *
@@ -24,7 +38,7 @@ function toggleAppNav(container, force) {
       .querySelectorAll('[data-bse-toggle="app-nav"][data-bse-target]')
       .forEach((trigger) => {
         const selector = trigger.getAttribute("data-bse-target");
-        if (selector && document.querySelector(selector) === container) {
+        if (safeQuerySelector(selector) === container) {
           triggers.add(trigger);
         }
       });
@@ -49,7 +63,7 @@ function handleDocumentClick(event) {
 
   const selector = trigger.getAttribute("data-bse-target");
   const container = selector
-    ? document.querySelector(selector)
+    ? safeQuerySelector(selector)
     : trigger.closest(".app-nav-container");
 
   if (!container) return;

@@ -430,14 +430,6 @@
   color: var(--bs-highlight-color);
   padding: 0;
 }
-.ss-content .ss-list .ss-search {
-  color: #6c757d;
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  padding: 0 1rem;
-  border: none;
-}
 
 [data-bs-theme=dark] .ss-main {
   --bs-form-select-bg-img: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23dee2e6' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");

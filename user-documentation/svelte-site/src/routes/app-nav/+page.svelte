@@ -2,6 +2,7 @@
   import PropsTable, { type PropDocRow } from "#lib/components/PropsTable.svelte";
   import VariablesTable, { type VariableDocRow } from "#lib/components/VariablesTable.svelte";
   import ComponentDoc from "#lib/components/ComponentDoc.svelte";
+  import StylesSection from "#lib/components/StylesSection.svelte";
 
   const props: PropDocRow[] = [
     {
@@ -92,4 +93,6 @@
 
 <PropsTable {props} />
 
-<VariablesTable {variables} />
+<StylesSection partials={["app-nav"]} />
+
+<VariablesTable {variables} headingLevel="h3" class="mt-4" />

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Icon from "@iconify/svelte";
   import type { DataTableField } from "@ngblaylock/bootstrap-extensions/svelte";
 
   type Member = {
@@ -24,7 +25,20 @@
   let filter = $state("");
 </script>
 
-<BeDataTable {items} {fields} bind:filter hasSearch isHoverable size="sm">
+<div class="input-group input-group-sm mb-3" style="max-width: 320px;">
+  <span class="input-group-text">
+    <Icon icon="mdi:magnify" aria-hidden="true" />
+  </span>
+  <input
+    type="search"
+    class="form-control"
+    placeholder="Search members..."
+    aria-label="Search members"
+    bind:value={filter}
+  />
+</div>
+
+<BeDataTable {items} {fields} {filter} isHoverable size="sm">
   {#snippet cell({ field, value, formattedValue })}
     {#if field.key === "status"}
       <span

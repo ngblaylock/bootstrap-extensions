@@ -53,10 +53,6 @@
     filterIncludedFields?: string[];
     /** Custom filter predicate `(item, filter) => boolean`. */
     filterFunction?: (item: T, filter: string) => boolean;
-    /** Render a built-in search input above the table. */
-    hasSearch?: boolean;
-    /** Placeholder text for the built-in search input. */
-    searchPlaceholder?: string;
     /** Scroll container max-height (e.g. `400` or `"60vh"`). */
     height?: string | number;
     /** Enable sticky `<thead>` inside scrollable table containers. */
@@ -113,7 +109,6 @@
     filter = $bindable(""),
     filterFunction,
     filterIncludedFields,
-    hasSearch = false,
     header,
     height,
     isBordered = false,
@@ -133,7 +128,6 @@
     multiSortBy = $bindable<DataTableSortItem[]>([]),
     onsort,
     primaryKey,
-    searchPlaceholder = "Search...",
     size,
     sortBy = $bindable(null),
     sortCompare,
@@ -372,20 +366,6 @@
   class={["bse-datatable", className]}
   {...restOfProps}
 >
-  {#if hasSearch}
-    <div class="bse-datatable-toolbar">
-      <div class="bse-datatable-search">
-        <input
-          type="search"
-          class="form-control form-control-sm"
-          placeholder={searchPlaceholder}
-          aria-label={searchPlaceholder}
-          bind:value={filter}
-        />
-      </div>
-    </div>
-  {/if}
-
   <div
     class={[
       responsiveClass,

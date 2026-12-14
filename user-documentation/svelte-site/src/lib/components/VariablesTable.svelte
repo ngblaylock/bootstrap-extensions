@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Icon from "@iconify/svelte";
   import type { DataTableField } from "@ngblaylock/bootstrap-extensions/svelte";
 
   export type VariableDocRow = {
@@ -10,10 +11,12 @@
 
   let {
     class: className,
+    headingLevel = "h2",
     title = "Sass & CSS Variables",
     variables,
   }: {
     class?: string;
+    headingLevel?: "h2" | "h3";
     title?: string;
     variables: VariableDocRow[];
   } = $props();
@@ -37,18 +40,23 @@
 
 <div class={["mt-5", className]}>
   <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
-    <h2 class="mb-0">{title}</h2>
-    {#if sortedVariables.length > 4}
-      <div style="width: 100%; max-width: 260px;">
-        <input
-          type="search"
-          class="form-control form-control-sm"
-          placeholder="Filter variables..."
-          aria-label="Filter variables"
-          bind:value={filter}
-        />
-      </div>
+    {#if headingLevel === "h3"}
+      <h3 class="mb-0">{title}</h3>
+    {:else}
+      <h2 class="mb-0">{title}</h2>
     {/if}
+    <div class="input-group input-group-sm" style="width: 100%; max-width: 260px;">
+      <span class="input-group-text">
+        <Icon icon="mdi:magnify" aria-hidden="true" />
+      </span>
+      <input
+        type="search"
+        class="form-control"
+        placeholder="Filter variables..."
+        aria-label="Filter variables"
+        bind:value={filter}
+      />
+    </div>
   </div>
 
   <BeDataTable

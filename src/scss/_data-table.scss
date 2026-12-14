@@ -1,21 +1,6 @@
 $bse-prefix: "bse-" !default;
 
 .bse-datatable {
-  .bse-datatable-toolbar {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: $spacer * 0.5;
-    margin-bottom: $spacer * 0.75;
-  }
-
-  .bse-datatable-search {
-    position: relative;
-    flex: 1 1 220px;
-    max-width: 320px;
-  }
-
   .bse-datatable-scroll {
     overflow-y: auto;
     position: relative;

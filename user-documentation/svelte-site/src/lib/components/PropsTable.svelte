@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Icon from "@iconify/svelte";
   import type { DataTableField } from "@ngblaylock/bootstrap-extensions/svelte";
 
   export type PropDocRow = {
@@ -63,10 +64,13 @@
   {:else}
     <h2 class="mb-0">{title}</h2>
   {/if}
-  <div style="width: 100%; max-width: 260px;">
+  <div class="input-group input-group-sm" style="width: 100%; max-width: 260px;">
+    <span class="input-group-text">
+      <Icon icon="mdi:magnify" aria-hidden="true" />
+    </span>
     <input
       type="search"
-      class="form-control form-control-sm"
+      class="form-control"
       placeholder="Filter props..."
       aria-label="Filter props"
       bind:value={filter}

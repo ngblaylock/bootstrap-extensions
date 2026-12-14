@@ -24,6 +24,7 @@ Project reference for AI agents working on `@ngblaylock/bootstrap-extensions` â€
 | `src/scss/_*.scss`                 | Individual SCSS extension partials                                               |
 | `src/js/bootstrap-extensions.js`   | Main JS barrel re-exporting all JS extensions (keep logic out of this file)      |
 | `src/js/theme-switcher.js`         | Theme switcher JS implementation (JSDoc-typed for `.d.ts` generation)            |
+| `src/js/app-nav.js`                | App nav toggle JS implementation (JSDoc-typed for `.d.ts` generation)            |
 | `build-sass.js`                    | Custom Sass compiler & watcher; explicitly lists every SCSS entry point          |
 | `rollup.config.js`                 | Rollup bundle config for `dist/js/` (CJS, ESM, UMD) and `user-documentation/11ty-site/.11ty/js/` |
 | `vite.config.ts`                   | Vite + `@sveltejs/vite-plugin-svelte` config (`vitePreprocess`) for `@sveltejs/package` |
@@ -80,10 +81,11 @@ npm run types:js     # Emit .d.ts declarations for src/js/ into types/
 npm run svelte:build # Package src/svelte/ -> dist/svelte/ (or svelte:watch)
 npm run vite:build   # Compile src/vite/ -> dist/vite/
 npm run svelte-site:build # Build static SvelteKit docs into user-documentation/11ty-site/.11ty/svelte/ (or svelte-site:dev)
-npm run check        # Run svelte-check + tsc --noEmit + svelte-site type check
+npm run check        # Run svelte-check + tsc --noEmit + svelte-site:check
 npm run clean        # Remove user-documentation/11ty-site/.11ty/, dist/, bootstrap-extensions/, and .svelte-kit/
 npm run stage        # Build and move user-documentation/11ty-site/.11ty/ to bootstrap-extensions/ to test pathPrefix
 npm test             # Run package exports, CSS output, Svelte invariants, and theme-switcher tests
+npm run version      # Lifecycle hook syncing user-documentation/svelte-site/package-lock.json on version bump
 ```
 
 ## Deploy & Release

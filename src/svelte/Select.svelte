@@ -155,7 +155,7 @@
   let typeaheadBuffer = "";
   let typeaheadTimer: ReturnType<typeof setTimeout> | undefined;
 
-  let triggerRef = $state<HTMLDivElement | null>(null);
+  let triggerRef = $state<HTMLButtonElement | null>(null);
   let searchInputRef = $state<HTMLInputElement | null>(null);
   let listRef = $state<HTMLDivElement | null>(null);
 
@@ -738,9 +738,6 @@
   {/if}
 
   <div
-    bind:this={triggerRef}
-    role="combobox"
-    tabindex={isDisabled ? undefined : 0}
     class={[
       "bse-select-trigger",
       size && `form-select-${size}`,
@@ -749,20 +746,10 @@
       isInvalid && "is-invalid",
       isDisabled && "disabled",
     ]}
-    aria-expanded={isOpen}
-    aria-haspopup="listbox"
-    aria-controls={listboxId}
-    aria-activedescendant={isOpen ? activeDescendantId : undefined}
     aria-disabled={isDisabled || undefined}
-    aria-label={ariaLabel}
-    aria-labelledby={ariaLabelledby}
-    onclick={toggleDropdown}
-    onkeydown={handleKeydown}
   >
-    <div class="bse-select-values">
-      {#if !hasSelection}
-        <span class="bse-select-placeholder">{placeholder}</span>
-      {:else if isMultiple}
+    {#if isMultiple && hasSelection}
+      <div class="bse-select-values">
         {#each selectedOptions as opt, idx (`chip-${idx}`)}
           <span class="bse-select-chip">
             <span class="bse-select-chip-text">
@@ -787,7 +774,30 @@
         {#if atMaxLimit}
           <span class="bse-select-max">Max {maxSelected}</span>
         {/if}
-      {:else}
+      </div>
+    {/if}
+
+    <button
+      bind:this={triggerRef}
+      type="button"
+      role="combobox"
+      disabled={isDisabled}
+      class={[
+        "bse-select-combobox",
+        isMultiple && hasSelection && "bse-select-combobox-compact",
+      ]}
+      aria-expanded={isOpen}
+      aria-haspopup="listbox"
+      aria-controls={listboxId}
+      aria-activedescendant={isOpen ? activeDescendantId : undefined}
+      aria-label={ariaLabel ?? (isMultiple && hasSelection && !ariaLabelledby ? placeholder : undefined)}
+      aria-labelledby={ariaLabelledby}
+      onclick={toggleDropdown}
+      onkeydown={handleKeydown}
+    >
+      {#if !hasSelection}
+        <span class="bse-select-placeholder">{placeholder}</span>
+      {:else if !isMultiple}
         {@const single = selectedOptions[0]}
         <span class="bse-select-single">
           {#if valueSnippet}
@@ -796,8 +806,10 @@
             {single.label}
           {/if}
         </span>
+      {:else}
+        <span class="visually-hidden">{selectedOptions.length} selected</span>
       {/if}
-    </div>
+    </button>
 
     {#if isClearable && hasSelection && !isDisabled}
       <button

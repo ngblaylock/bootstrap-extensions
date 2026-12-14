@@ -33,10 +33,6 @@ declare function $$render<T extends Record<string, any> = Record<string, any>>()
         filterIncludedFields?: string[];
         /** Custom filter predicate `(item, filter) => boolean`. */
         filterFunction?: (item: T, filter: string) => boolean;
-        /** Render a built-in search input above the table. */
-        hasSearch?: boolean;
-        /** Placeholder text for the built-in search input. */
-        searchPlaceholder?: string;
         /** Scroll container max-height (e.g. `400` or `"60vh"`). */
         height?: string | number;
         /** Enable sticky `<thead>` inside scrollable table containers. */

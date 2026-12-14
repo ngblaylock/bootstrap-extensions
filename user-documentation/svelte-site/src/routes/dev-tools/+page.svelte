@@ -1,5 +1,6 @@
 <script lang="ts">
   import ComponentDoc from "#lib/components/ComponentDoc.svelte";
+  import StylesSection from "#lib/components/StylesSection.svelte";
   import PropsTable, { type PropDocRow } from "#lib/components/PropsTable.svelte";
   import VariablesTable, { type VariableDocRow } from "#lib/components/VariablesTable.svelte";
 
@@ -222,4 +223,6 @@
 <ComponentDoc example="DevMqHelperExample" />
 <PropsTable props={devMqHelperProps} headingTag="h3" />
 
-<VariablesTable {variables} />
+<StylesSection partials={["dev-tools"]} />
+
+<VariablesTable {variables} headingLevel="h3" class="mt-4" />
