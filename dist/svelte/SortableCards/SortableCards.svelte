@@ -106,6 +106,7 @@
 
     sortable = Sortable.create(listEl, {
       animation,
+      draggable: ".bse-sortable-card",
       handle: ".bse-sortable-handle",
       disabled: isDisabled,
       forceFallback: true,
@@ -146,14 +147,14 @@
   });
 </script>
 
+<div class="visually-hidden" aria-live="polite" aria-atomic="true">
+  {announcement}
+</div>
 <div
   bind:this={listEl}
   class={["bse-sortable-cards", className]}
   {...restOfProps}
 >
-  <div class="visually-hidden" aria-live="polite" aria-atomic="true">
-    {announcement}
-  </div>
   {#each items as item, index (index)}
     <div class={["card bse-sortable-card", cardSurfaceClass]}>
       <button
