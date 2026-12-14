@@ -1,3 +1,6 @@
+<script lang="ts">
+</script>
+
 <div class="vstack gap-3">
   <div class="hstack gap-2 flex-wrap">
     <BButton colorVariant="base-4">BButton base-4</BButton>

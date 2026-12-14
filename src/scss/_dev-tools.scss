@@ -103,3 +103,12 @@ $dev-toolbar-height: $spacer !default;
     }
   }
 }
+
+@if $enable-reduced-motion {
+  @media (prefers-reduced-motion: reduce) {
+    .dev-toolbar-collapse-container .dev-toolbar-collapse,
+    .dev-toolbar-collapse-container .dev-toolbar-collapse .dev-toolbar-body {
+      transition: none;
+    }
+  }
+}

@@ -1,5 +1,53 @@
 <script lang="ts">
+  import PropsTable, { type PropDocRow } from "#lib/components/PropsTable.svelte";
+  import VariablesTable, { type VariableDocRow } from "#lib/components/VariablesTable.svelte";
   import ComponentDoc from "#lib/components/ComponentDoc.svelte";
+  import StylesSection from "#lib/components/StylesSection.svelte";
+
+  const props: PropDocRow[] = [
+    {
+      "prop": "colorVariant",
+      "type": "BseButtonVariant",
+      "description": "Bootstrap, <code>base-*</code>, <code>outline-base-*</code>, <code>contrast</code>, or custom theme variant."
+    },
+    {
+      "prop": "icon",
+      "type": "BseIcon",
+      "description": "Iconify icon name or object. Applies <code>.btn-icon</code> when used without text."
+    },
+    {
+      "prop": "iconLeft",
+      "type": "BseIcon",
+      "description": "Leading Iconify icon with <code>.btn-inner-icon</code> spacing."
+    },
+    {
+      "prop": "iconRight",
+      "type": "BseIcon",
+      "description": "Trailing Iconify icon with <code>.btn-inner-icon</code> spacing."
+    },
+    {
+      "prop": "loading",
+      "type": "boolean | 'border' | 'grow'",
+      "default": "false",
+      "description": "Sets <code>data-bse-loading</code>, <code>disabled</code>, and <code>aria-busy=\"true\"</code>."
+    },
+    {
+      "prop": "...rest",
+      "type": "ButtonRootProps",
+      "description": "All standard WinkIntel <code>Button</code> props (<code>size</code>, <code>href</code>, <code>type</code>, <code>bind:value</code>, <code>bind:elementRef</code>)."
+    }
+  ];
+
+  const variables: VariableDocRow[] = [
+    { name: "$btn-loading-spinner-border-width", kind: "Sass", default: "$spinner-border-width-sm", description: "Default border thickness for the loading spinner." },
+    { name: "$btn-loading-spinner-size", kind: "Sass", default: "1em", description: "Default width and height of the loading spinner." },
+    { name: "$btn-loading-spinner-speed", kind: "Sass", default: "$spinner-animation-speed", description: "Default animation duration for the loading spinner." },
+    { name: "$btn-loading-text-opacity", kind: "Sass", default: "20%", description: "Default opacity of button content while loading." },
+    { name: "--bse-btn-loading-spinner-border-width", kind: "CSS", default: "$btn-loading-spinner-border-width", description: "Runtime override for loading spinner border width." },
+    { name: "--bse-btn-loading-spinner-size", kind: "CSS", default: "$btn-loading-spinner-size", description: "Runtime override for loading spinner size." },
+    { name: "--bse-btn-loading-spinner-speed", kind: "CSS", default: "$btn-loading-spinner-speed", description: "Runtime override for loading spinner animation speed." },
+    { name: "--bse-btn-loading-text-opacity", kind: "CSS", default: "$btn-loading-text-opacity", description: "Runtime override for button content opacity while loading." },
+  ];
 </script>
 
 <svelte:head>
@@ -38,46 +86,8 @@
   {/snippet}
 </ComponentDoc>
 
-<h2>Props</h2>
-<table class="table">
-  <thead>
-    <tr>
-      <th>Prop</th>
-      <th>Type</th>
-      <th>Default</th>
-      <th>Description</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><code>colorVariant</code></td>
-      <td><code>BseButtonVariant</code></td>
-      <td>—</td>
-      <td>Bootstrap, <code>base-*</code>, <code>outline-base-*</code>, <code>contrast</code>, or custom theme variant.</td>
-    </tr>
-    <tr>
-      <td><code>icon</code></td>
-      <td><code>BseIcon</code></td>
-      <td>—</td>
-      <td>Iconify icon name or object. Applies <code>.btn-icon</code> when used without text.</td>
-    </tr>
-    <tr>
-      <td><code>iconLeft</code> / <code>iconRight</code></td>
-      <td><code>BseIcon</code></td>
-      <td>—</td>
-      <td>Leading / trailing Iconify icon with <code>.btn-inner-icon</code> spacing.</td>
-    </tr>
-    <tr>
-      <td><code>loading</code></td>
-      <td><code>boolean | 'border' | 'grow'</code></td>
-      <td><code>false</code></td>
-      <td>Sets <code>data-bse-loading</code>, <code>disabled</code>, and <code>aria-busy="true"</code>.</td>
-    </tr>
-    <tr>
-      <td><code>...rest</code></td>
-      <td><code>ButtonRootProps</code></td>
-      <td>—</td>
-      <td>All standard WinkIntel <code>Button</code> props (<code>size</code>, <code>href</code>, <code>type</code>, <code>bind:value</code>, <code>bind:elementRef</code>).</td>
-    </tr>
-  </tbody>
-</table>
+<PropsTable {props} />
+
+<StylesSection partials={["icon-buttons", "btn-loading", "btn-contrast", "base-theme"]} />
+
+<VariablesTable {variables} headingLevel="h3" class="mt-4" />

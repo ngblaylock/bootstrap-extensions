@@ -22,7 +22,7 @@ TypeScript is not fully ignored. Running `npm run types:js` (`tsc -p tsconfig.js
   - Run `npm run svelte:build` or `npm run svelte:watch` (`@sveltejs/package` + `vite.config.ts` + `tsconfig.svelte.json`) to emit JS and `.d.ts` files into `dist/svelte/`.
   - **SvelteKit 2/3 & Vite cross-compatibility**: Never import `$app/env` or `$app/environment` inside `src/svelte/`; use `import.meta.env.DEV` with explicit override props instead.
 - **Vite Plugin (`src/vite/`)**: Compiles via `npm run vite:build` (`tsc -p tsconfig.vite.json`) into `dist/vite/`.
-- **Type Checking**: Run `npm run check` (`svelte-check --tsconfig ./tsconfig.svelte.json` + `tsc --noEmit` across `tsconfig.vite.json` and `tsconfig.js.json`). All Svelte, `@winkintel/bootstrap-svelte`, `@iconify/svelte`, and Vite peer dependencies are optional so non-Svelte consumers are unaffected.
+- **Type Checking**: Run `npm run check` (`svelte-check --tsconfig ./tsconfig.svelte.json` + `tsc --noEmit` across `tsconfig.vite.json` and `tsconfig.js.json` + `npm run svelte-site:check`). All Svelte, `@winkintel/bootstrap-svelte`, `@iconify/svelte`, `shiki`, `@tiptap/*`, `sortablejs`, and `vite` peer dependencies are optional so non-Svelte consumers are unaffected.
 
 ---
 

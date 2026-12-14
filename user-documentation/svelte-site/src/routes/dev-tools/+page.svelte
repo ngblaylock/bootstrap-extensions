@@ -1,5 +1,180 @@
 <script lang="ts">
   import ComponentDoc from "#lib/components/ComponentDoc.svelte";
+  import StylesSection from "#lib/components/StylesSection.svelte";
+  import PropsTable, { type PropDocRow } from "#lib/components/PropsTable.svelte";
+  import VariablesTable, { type VariableDocRow } from "#lib/components/VariablesTable.svelte";
+
+  const devNoteProps: PropDocRow[] = [
+    {
+      prop: "elementRef",
+      type: "HTMLDivElement | null",
+      default: "null",
+      isBindable: true,
+      description: "Reference to the root note element.",
+    },
+    {
+      prop: "icon",
+      type: "BseIcon | false",
+      default: '"mdi:tools"',
+      description: "Leading Iconify icon in the header, or <code>false</code> to hide it.",
+    },
+    {
+      prop: "isShown",
+      type: "boolean",
+      default: "import.meta.env.DEV",
+      description: "Controls whether the note is rendered.",
+    },
+    {
+      prop: "title",
+      type: "string",
+      default: '"Dev Note"',
+      description: "Header label rendered via <code>--bse-dev-note-title</code>.",
+    },
+  ];
+
+  const debugProps: PropDocRow[] = [
+    {
+      prop: "darkShikiTheme",
+      type: "BundledTheme | (string & {})",
+      default: '"github-dark"',
+      description: 'Shiki theme used under <code>[data-bs-theme="dark"]</code>.',
+    },
+    {
+      prop: "data",
+      type: "unknown",
+      isRequired: true,
+      description: "Value to serialize and highlight.",
+    },
+    {
+      prop: "elementRef",
+      type: "HTMLDivElement | null",
+      default: "null",
+      isBindable: true,
+      description: "Reference to the root element.",
+    },
+    {
+      prop: "icon",
+      type: "BseIcon | false",
+      default: '"mdi:bug-outline"',
+      description: "Leading Iconify icon in the header, or <code>false</code> to hide it.",
+    },
+    {
+      prop: "isShown",
+      type: "boolean",
+      default: "import.meta.env.DEV",
+      description: "Controls whether the debug card is rendered.",
+    },
+    {
+      prop: "maxHeight",
+      type: "string",
+      default: '"300px"',
+      description: "Maximum height of the scrollable preview area.",
+    },
+    {
+      prop: "shikiTheme",
+      type: "BundledTheme | (string & {})",
+      default: '"github-light"',
+      description: "Light-mode Shiki theme (or single theme across both modes when <code>darkShikiTheme</code> is omitted).",
+    },
+    {
+      prop: "title",
+      type: "string",
+      default: '"Debug"',
+      description: "Header label shown in the top-left of the card.",
+    },
+  ];
+
+  const devToolbarProps: PropDocRow[] = [
+    {
+      prop: "children",
+      type: "Snippet",
+      description: "Extra custom controls rendered alongside <code>links</code>.",
+    },
+    {
+      prop: "elementRef",
+      type: "HTMLDivElement | null",
+      default: "null",
+      isBindable: true,
+      description: "Reference to the root toolbar element.",
+    },
+    {
+      prop: "hasMqHelper",
+      type: "boolean",
+      default: "true",
+      description: "Renders <code>&lt;BeDevMqHelper /&gt;</code> when the toolbar is visible.",
+    },
+    {
+      prop: "isCollapsible",
+      type: "boolean",
+      default: "true",
+      description: "Collapses the toolbar into a slim hover/focus strip at the top of the viewport.",
+    },
+    {
+      prop: "isShown",
+      type: "boolean",
+      default: "import.meta.env.DEV",
+      description: "Controls whether the toolbar is rendered.",
+    },
+    {
+      prop: "isSticky",
+      type: "boolean",
+      default: "true",
+      description: "Sticks the toolbar to the top edge of the viewport.",
+    },
+    {
+      prop: "links",
+      type: "DevToolbarLink[]",
+      default: "[]",
+      description: "Quick links rendered as small buttons on the right side.",
+    },
+    {
+      prop: "offset",
+      type: "string | false",
+      default: '"16px"',
+      description: "Sets <code>--dev-toolbar-offset</code> on <code>body</code>, or <code>false</code> to skip.",
+    },
+    {
+      prop: "title",
+      type: "string | Snippet",
+      default: '"Development"',
+      description: "Label or custom snippet on the left side of the toolbar.",
+    },
+    {
+      prop: "zIndex",
+      type: "number",
+      default: "1030",
+      description: "CSS <code>z-index</code> applied when sticky or layered above content.",
+    },
+  ];
+
+  const devMqHelperProps: PropDocRow[] = [
+    {
+      prop: "elementRef",
+      type: "HTMLDivElement | null",
+      default: "null",
+      isBindable: true,
+      description: "Reference to the root helper element.",
+    },
+    {
+      prop: "isShown",
+      type: "boolean",
+      default: "import.meta.env.DEV",
+      description: "Controls whether the breakpoint badge is rendered.",
+    },
+  ];
+
+  const variables: VariableDocRow[] = [
+    { name: "$dev", kind: "Sass", default: "$red", description: "Primary accent color used for dev tool borders and highlights." },
+    { name: "$dev-note-text", kind: "Sass", default: '"Dev Note"', description: "Default header label for <code>DevNote</code>." },
+    { name: "$dev-secondary", kind: "Sass", default: "shade-color($dev, 50%)", description: "Secondary accent color for dev tool surfaces." },
+    { name: "$dev-toolbar-height", kind: "Sass", default: "$spacer", description: "Base height unit for <code>DevToolbar</code>." },
+    { name: "--bse-dev", kind: "CSS", default: "$dev", description: "Runtime override for the primary dev accent color." },
+    { name: "--bse-dev-note-title", kind: "CSS", default: "$dev-note-text", description: "Runtime override for the <code>DevNote</code> header label." },
+    { name: "--bse-dev-rgb", kind: "CSS", default: "to-rgb($dev)", description: "RGB channel triplet for alpha-blended dev accent styles." },
+    { name: "--bse-dev-secondary", kind: "CSS", default: "$dev-secondary", description: "Runtime override for the secondary dev accent color." },
+    { name: "--bse-dev-secondary-rgb", kind: "CSS", default: "to-rgb($dev-secondary)", description: "RGB channel triplet for alpha-blended secondary dev styles." },
+    { name: "--dev-toolbar-offset", kind: "CSS", default: "16px", description: "Body offset set by <code>DevToolbar</code> when <code>offset</code> is enabled." },
+  ];
 </script>
 
 <svelte:head>
@@ -17,44 +192,7 @@
 
 <h2>DevNote (<code>BeDevNote</code>)</h2>
 <ComponentDoc example="DevNoteExample" />
-
-<h3>Props</h3>
-<table class="table mb-5">
-  <thead>
-    <tr>
-      <th>Prop</th>
-      <th>Type</th>
-      <th>Default</th>
-      <th>Description</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><code>title</code></td>
-      <td><code>string</code></td>
-      <td><code>"Dev Note"</code></td>
-      <td>Header label rendered via <code>--bse-dev-note-title</code>.</td>
-    </tr>
-    <tr>
-      <td><code>icon</code></td>
-      <td><code>BseIcon | false</code></td>
-      <td><code>"mdi:tools"</code></td>
-      <td>Leading Iconify icon in the header, or <code>false</code> to hide it.</td>
-    </tr>
-    <tr>
-      <td><code>isShown</code></td>
-      <td><code>boolean</code></td>
-      <td><code>import.meta.env.DEV</code></td>
-      <td>Controls whether the note is rendered.</td>
-    </tr>
-    <tr>
-      <td><code>elementRef</code></td>
-      <td><code>HTMLDivElement | null</code></td>
-      <td><code>null</code></td>
-      <td>Bindable reference to the root note element.</td>
-    </tr>
-  </tbody>
-</table>
+<PropsTable props={devNoteProps} headingTag="h3" class="mb-5" />
 
 <h2>Debug (<code>BeDebug</code>)</h2>
 <ComponentDoc example="DebugExample">
@@ -67,68 +205,7 @@
     </p>
   {/snippet}
 </ComponentDoc>
-
-<h3>Props</h3>
-<table class="table mb-5">
-  <thead>
-    <tr>
-      <th>Prop</th>
-      <th>Type</th>
-      <th>Default</th>
-      <th>Description</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><code>data</code></td>
-      <td><code>unknown</code></td>
-      <td>Required</td>
-      <td>Value to serialize and highlight.</td>
-    </tr>
-    <tr>
-      <td><code>title</code></td>
-      <td><code>string</code></td>
-      <td><code>"Debug"</code></td>
-      <td>Header label shown in the top-left of the card.</td>
-    </tr>
-    <tr>
-      <td><code>icon</code></td>
-      <td><code>BseIcon | false</code></td>
-      <td><code>"mdi:bug-outline"</code></td>
-      <td>Leading Iconify icon in the header, or <code>false</code> to hide it.</td>
-    </tr>
-    <tr>
-      <td><code>shikiTheme</code></td>
-      <td><code>BundledTheme | (string &amp; &#123;&#125;)</code></td>
-      <td><code>"github-light"</code></td>
-      <td>Light-mode Shiki theme (or single theme across both modes when <code>darkShikiTheme</code> is omitted).</td>
-    </tr>
-    <tr>
-      <td><code>darkShikiTheme</code></td>
-      <td><code>BundledTheme | (string &amp; &#123;&#125;)</code></td>
-      <td><code>"github-dark"</code></td>
-      <td>Shiki theme used under <code>[data-bs-theme="dark"]</code>.</td>
-    </tr>
-    <tr>
-      <td><code>maxHeight</code></td>
-      <td><code>string</code></td>
-      <td><code>"300px"</code></td>
-      <td>Maximum height of the scrollable preview area.</td>
-    </tr>
-    <tr>
-      <td><code>isShown</code></td>
-      <td><code>boolean</code></td>
-      <td><code>import.meta.env.DEV</code></td>
-      <td>Controls whether the debug card is rendered.</td>
-    </tr>
-    <tr>
-      <td><code>elementRef</code></td>
-      <td><code>HTMLDivElement | null</code></td>
-      <td><code>null</code></td>
-      <td>Bindable reference to the root element.</td>
-    </tr>
-  </tbody>
-</table>
+<PropsTable props={debugProps} headingTag="h3" class="mb-5" />
 
 <h2>DevToolbar (<code>BeDevToolbar</code>)</h2>
 <ComponentDoc example="DevToolbarExample">
@@ -140,106 +217,12 @@
     </p>
   {/snippet}
 </ComponentDoc>
-
-<h3>Props</h3>
-<table class="table mb-5">
-  <thead>
-    <tr>
-      <th>Prop</th>
-      <th>Type</th>
-      <th>Default</th>
-      <th>Description</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><code>title</code></td>
-      <td><code>string | Snippet</code></td>
-      <td><code>"Development"</code></td>
-      <td>Label or custom snippet on the left side of the toolbar.</td>
-    </tr>
-    <tr>
-      <td><code>links</code></td>
-      <td><code>DevToolbarLink[]</code></td>
-      <td><code>[]</code></td>
-      <td>Quick links rendered as small buttons on the right side.</td>
-    </tr>
-    <tr>
-      <td><code>children</code></td>
-      <td><code>Snippet</code></td>
-      <td>—</td>
-      <td>Extra custom controls rendered alongside <code>links</code>.</td>
-    </tr>
-    <tr>
-      <td><code>isCollapsible</code></td>
-      <td><code>boolean</code></td>
-      <td><code>true</code></td>
-      <td>Collapses the toolbar into a slim hover/focus strip at the top of the viewport.</td>
-    </tr>
-    <tr>
-      <td><code>isSticky</code></td>
-      <td><code>boolean</code></td>
-      <td><code>true</code></td>
-      <td>Sticks the toolbar to the top edge of the viewport.</td>
-    </tr>
-    <tr>
-      <td><code>zIndex</code></td>
-      <td><code>number</code></td>
-      <td><code>1030</code></td>
-      <td>CSS <code>z-index</code> applied when sticky or layered above content.</td>
-    </tr>
-    <tr>
-      <td><code>offset</code></td>
-      <td><code>string | false</code></td>
-      <td><code>"16px"</code></td>
-      <td>Sets <code>--dev-toolbar-offset</code> on <code>body</code>, or <code>false</code> to skip.</td>
-    </tr>
-    <tr>
-      <td><code>hasMqHelper</code></td>
-      <td><code>boolean</code></td>
-      <td><code>true</code></td>
-      <td>Renders <code>&lt;BeDevMqHelper /&gt;</code> when the toolbar is visible.</td>
-    </tr>
-    <tr>
-      <td><code>isShown</code></td>
-      <td><code>boolean</code></td>
-      <td><code>import.meta.env.DEV</code></td>
-      <td>Controls whether the toolbar is rendered.</td>
-    </tr>
-    <tr>
-      <td><code>elementRef</code></td>
-      <td><code>HTMLDivElement | null</code></td>
-      <td><code>null</code></td>
-      <td>Bindable reference to the root toolbar element.</td>
-    </tr>
-  </tbody>
-</table>
+<PropsTable props={devToolbarProps} headingTag="h3" class="mb-5" />
 
 <h2>DevMqHelper (<code>BeDevMqHelper</code>)</h2>
 <ComponentDoc example="DevMqHelperExample" />
+<PropsTable props={devMqHelperProps} headingTag="h3" />
 
-<h3>Props</h3>
-<table class="table">
-  <thead>
-    <tr>
-      <th>Prop</th>
-      <th>Type</th>
-      <th>Default</th>
-      <th>Description</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><code>isShown</code></td>
-      <td><code>boolean</code></td>
-      <td><code>import.meta.env.DEV</code></td>
-      <td>Controls whether the breakpoint badge is rendered.</td>
-    </tr>
-    <tr>
-      <td><code>elementRef</code></td>
-      <td><code>HTMLDivElement | null</code></td>
-      <td><code>null</code></td>
-      <td>Bindable reference to the root helper element.</td>
-    </tr>
-  </tbody>
-</table>
+<StylesSection partials={["dev-tools"]} />
+
+<VariablesTable {variables} headingLevel="h3" class="mt-4" />

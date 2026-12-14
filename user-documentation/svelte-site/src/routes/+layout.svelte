@@ -8,18 +8,36 @@
   type NavHref =
     | "/"
     | "/configuration"
+    | "/app-nav"
+    | "/avatar"
     | "/button"
     | "/container"
+    | "/data-table"
     | "/dev-tools"
+    | "/rich-text-input"
+    | "/safe-html"
+    | "/segmented-control"
+    | "/select"
+    | "/side-nav"
+    | "/sortable-cards"
     | "/theme-switch"
     | "/toaster";
 
   const NAV_ITEMS: { href: NavHref; label: string }[] = [
     { href: "/", label: "Home" },
     { href: "/configuration", label: "Configuration" },
+    { href: "/app-nav", label: "AppNav" },
+    { href: "/avatar", label: "Avatar" },
     { href: "/button", label: "Button" },
     { href: "/container", label: "Container" },
+    { href: "/data-table", label: "DataTable" },
     { href: "/dev-tools", label: "Dev Tools" },
+    { href: "/rich-text-input", label: "RichTextInput" },
+    { href: "/safe-html", label: "SafeHtml" },
+    { href: "/segmented-control", label: "SegmentedControl" },
+    { href: "/select", label: "Select" },
+    { href: "/side-nav", label: "SideNav" },
+    { href: "/sortable-cards", label: "SortableCards" },
     { href: "/theme-switch", label: "Theme Switch" },
     { href: "/toaster", label: "Toaster" },
   ];
@@ -29,6 +47,34 @@
   let cssType = $state<"default" | "custom">("default");
   let sidebarOpen = $state(false);
   let docsMenuOpen = $state(false);
+  let docsMenuBtnRef = $state<HTMLButtonElement | null>(null);
+  let docsMenuListRef = $state<HTMLUListElement | null>(null);
+
+  function handleDocsMenuKeydown(event: KeyboardEvent) {
+    if (!docsMenuOpen && (event.key === "ArrowDown" || event.key === "ArrowUp")) {
+      event.preventDefault();
+      docsMenuOpen = true;
+      return;
+    }
+    if (!docsMenuOpen || !docsMenuListRef) return;
+
+    const items = Array.from(
+      docsMenuListRef.querySelectorAll<HTMLAnchorElement>("a.dropdown-item"),
+    );
+    if (items.length === 0) return;
+    const currentIdx = items.indexOf(document.activeElement as HTMLAnchorElement);
+
+    if (event.key === "ArrowDown") {
+      event.preventDefault();
+      const nextIdx = currentIdx < 0 ? 0 : (currentIdx + 1) % items.length;
+      items[nextIdx]?.focus();
+    } else if (event.key === "ArrowUp") {
+      event.preventDefault();
+      const prevIdx =
+        currentIdx <= 0 ? items.length - 1 : (currentIdx - 1 + items.length) % items.length;
+      items[prevIdx]?.focus();
+    }
+  }
   let vanillaDocsUrl = $derived(
     import.meta.env.DEV ? "http://localhost:8080/" : "/bootstrap-extensions/",
   );
@@ -71,7 +117,10 @@
 <svelte:window
   onkeydown={(e) => {
     if (e.key === "Escape") {
-      docsMenuOpen = false;
+      if (docsMenuOpen) {
+        docsMenuOpen = false;
+        docsMenuBtnRef?.focus();
+      }
       sidebarOpen = false;
     }
   }}
@@ -110,12 +159,17 @@
 </svelte:head>
 
 <div class="d-flex flex-column min-vh-100">
+  <a
+    href="#main-content"
+    class="visually-hidden-focusable position-fixed top-0 start-0 m-2 z-3 btn btn-primary btn-sm"
+    >Skip to main content</a
+  >
   <BeDevToolbar
     title="Development (Svelte Docs)"
     links={[
       {
-        label: "GitHub",
-        href: "https://github.com/ngblaylock/bootstrap-extensions",
+        label: "GitHub Project",
+        href: "https://github.com/users/ngblaylock/projects/20",
         icon: "mdi:github",
       },
       {
@@ -132,42 +186,43 @@
     ]}
   />
 
-  <div
-    class="bse-docs-layout flex-fill"
-    style:--bse-docs-top={import.meta.env.DEV ? "1rem" : undefined}
+  <BeSideNav
+    bind:isOpen={sidebarOpen}
+    class="flex-fill"
+    style="--bse-side-nav-width: 260px; --bse-side-nav-bg: var(--bse-base-1)"
   >
-    <aside
-      class={[
-        "bse-docs-sidebar offcanvas-md offcanvas-start border-end border-base-4 bg-base-1",
-        sidebarOpen && "show",
-      ]}
-      tabindex="-1"
-      aria-label="Svelte extensions"
-    >
-      <div class="offcanvas-header border-bottom border-base-4">
-        <h5 class="offcanvas-title">Bootstrap Extensions</h5>
-        <button
-          type="button"
-          class="btn-close"
-          aria-label="Close"
-          onclick={() => (sidebarOpen = false)}
-        ></button>
-      </div>
-      <div class="offcanvas-body flex-column p-3">
-        <a
-          href={resolve("/")}
-          class="d-none d-md-flex align-items-center gap-2 mb-3 link-base-i1 text-decoration-none"
-        >
-          <img
-            src={asset("favicon.svg")}
-            alt="Bootstrap Extensions Logo"
-            style="max-width: 32px"
-          />
-          <span class="h6 m-0">Bootstrap Extensions</span>
-        </a>
+    {#snippet header()}
+      <a
+        href={resolve("/")}
+        class="d-flex align-items-center gap-2 link-base-i1 text-decoration-none"
+      >
+        <img
+          src={asset("favicon.svg")}
+          alt="Bootstrap Extensions Logo"
+          style="max-width: 28px"
+        />
+        <span class="h6 m-0">Bootstrap Extensions</span>
+      </a>
+    {/snippet}
 
-        <div class="dropdown mb-3 bse-docs-switcher">
+    {#snippet tools()}
+      <BeThemeSwitch
+        order={["dark", "light"]}
+        size="sm"
+        id="mobile-theme-switch"
+        class="d-lg-none flex-shrink-0"
+      />
+    {/snippet}
+
+    {#snippet navContent()}
+      <div class="px-3">
+        <div
+          class="dropdown mb-3 bse-docs-switcher"
+          role="presentation"
+          onkeydown={handleDocsMenuKeydown}
+        >
           <button
+            bind:this={docsMenuBtnRef}
             class="btn btn-base-4 btn-sm w-100 d-flex align-items-center justify-content-between py-2 px-3"
             type="button"
             aria-expanded={docsMenuOpen}
@@ -186,7 +241,10 @@
               <path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708"/>
             </svg>
           </button>
-          <ul class={["dropdown-menu w-100", docsMenuOpen && "show"]}>
+          <ul
+            bind:this={docsMenuListRef}
+            class={["dropdown-menu w-100", docsMenuOpen && "show"]}
+          >
             <li>
               <a
                 class="dropdown-item d-flex align-items-center gap-2 py-2"
@@ -246,14 +304,13 @@
             <a
               href={resolve(item.href)}
               class={["nav-link", isActiveRoute(item.href) && "active"]}
-              onclick={() => (sidebarOpen = false)}
             >
               {item.label}
             </a>
           {/each}
         </nav>
 
-        <div class="border-top p-3">
+        <div class="border-top pt-3">
           <fieldset>
             <legend class="h6">CSS Type</legend>
             <div class="form-check">
@@ -287,68 +344,37 @@
           </fieldset>
         </div>
       </div>
-    </aside>
+    {/snippet}
 
-    {#if sidebarOpen}
-      <div
-        class="offcanvas-backdrop fade show d-md-none"
-        aria-hidden="true"
-        onclick={() => (sidebarOpen = false)}
-      ></div>
-    {/if}
+    <header
+      class="navbar sticky-top d-none d-lg-flex bg-base-1 border-bottom border-base-4 px-3 px-md-4"
+      style:top={import.meta.env.DEV ? "1rem" : undefined}
+      style:z-index="1020"
+    >
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb mb-0 small">
+          {#if !activeNavItem || activeNavItem.href === "/"}
+            <li class="breadcrumb-item active" aria-current="page">Svelte 5</li>
+          {:else}
+            <li class="breadcrumb-item">
+              <a href={resolve("/")} class="link-base-i2 text-decoration-none">Svelte 5</a>
+            </li>
+            <li class="breadcrumb-item active" aria-current="page">
+              {activeNavItem.label}
+            </li>
+          {/if}
+        </ol>
+      </nav>
 
-    <div class="d-flex flex-column min-w-0">
-      <header
-        class="navbar sticky-top bg-base-1 border-bottom border-base-4 px-3 px-md-4"
-        style:top={import.meta.env.DEV ? "1rem" : undefined}
-        style:z-index="1020"
-      >
-        <div class="d-flex align-items-center gap-2">
-          <BeButton
-            colorVariant="outline-base-i2"
-            size="sm"
-            icon="mdi:menu"
-            class="d-md-none"
-            aria-label="Toggle navigation"
-            aria-expanded={sidebarOpen}
-            onclick={() => (sidebarOpen = !sidebarOpen)}
-          />
-          <a
-            href={resolve("/")}
-            class="navbar-brand d-flex d-md-none align-items-center gap-2 m-0 link-base-i1"
-          >
-            <img
-              src={asset("favicon.svg")}
-              alt="Bootstrap Extensions Logo"
-              style="max-width: 28px"
-            />
-            <span class="h6 m-0">Bootstrap Extensions</span>
-          </a>
-          <nav aria-label="breadcrumb" class="d-none d-md-block">
-            <ol class="breadcrumb mb-0 small">
-              {#if !activeNavItem || activeNavItem.href === "/"}
-                <li class="breadcrumb-item active" aria-current="page">Svelte 5</li>
-              {:else}
-                <li class="breadcrumb-item">
-                  <a href={resolve("/")} class="link-base-i2 text-decoration-none">Svelte 5</a>
-                </li>
-                <li class="breadcrumb-item active" aria-current="page">
-                  {activeNavItem.label}
-                </li>
-              {/if}
-            </ol>
-          </nav>
-        </div>
+      <BeThemeSwitch
+        order={["dark", "light"]}
+        size="sm"
+        id="main-theme-switch"
+        class="flex-shrink-0"
+      />
+    </header>
 
-        <BeThemeSwitch
-          order={["dark", "light"]}
-          size="sm"
-          id="main-theme-switch"
-          class="flex-shrink-0"
-        />
-      </header>
-
-      <main class="flex-fill px-3 px-md-4 py-4">
+      <main id="main-content" tabindex="-1" class="flex-fill px-3 px-md-4 py-4">
         {@render children()}
       </main>
 
@@ -437,8 +463,7 @@
           </div>
         </div>
       </footer>
-    </div>
-  </div>
+  </BeSideNav>
 
   <BeToaster />
 </div>
@@ -448,21 +473,7 @@
     fill: var(--bse-base-i1);
   }
 
-  .bse-docs-sidebar :global(.nav-link) {
+  :global(.side-nav .nav-link) {
     transition: none;
-  }
-
-  @media (min-width: 768px) {
-    .bse-docs-layout {
-      display: grid;
-      grid-template-columns: 260px minmax(0, 1fr);
-    }
-
-    .bse-docs-sidebar {
-      position: sticky;
-      top: var(--bse-docs-top, 0px);
-      height: calc(100vh - var(--bse-docs-top, 0px));
-      overflow-y: auto;
-    }
   }
 </style>

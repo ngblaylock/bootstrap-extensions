@@ -59,43 +59,45 @@ $enable-btn-base: true !default;
   --#{$bse-prefix}base-i4-active: #{shade-color($base-i4-light, 72%)};
 }
 
-[data-bs-theme="dark"] {
-  // STANDARD
-  --#{$bse-prefix}base-1: #{$base-1-dark};
-  --#{$bse-prefix}base-2: #{$base-2-dark};
-  --#{$bse-prefix}base-3: #{$base-3-dark};
-  --#{$bse-prefix}base-4: #{$base-4-dark};
-  --#{$bse-prefix}base-i1: #{$base-i1-dark};
-  --#{$bse-prefix}base-i2: #{$base-i2-dark};
-  --#{$bse-prefix}base-i3: #{$base-i3-dark};
-  --#{$bse-prefix}base-i4: #{$base-i4-dark};
-  // RGB
-  --#{$bse-prefix}base-1-rgb: #{to-rgb($base-1-dark)};
-  --#{$bse-prefix}base-2-rgb: #{to-rgb($base-2-dark)};
-  --#{$bse-prefix}base-3-rgb: #{to-rgb($base-3-dark)};
-  --#{$bse-prefix}base-4-rgb: #{to-rgb($base-4-dark)};
-  --#{$bse-prefix}base-i1-rgb: #{to-rgb($base-i1-dark)};
-  --#{$bse-prefix}base-i2-rgb: #{to-rgb($base-i2-dark)};
-  --#{$bse-prefix}base-i3-rgb: #{to-rgb($base-i3-dark)};
-  --#{$bse-prefix}base-i4-rgb: #{to-rgb($base-i4-dark)};
-  // HOVER
-  --#{$bse-prefix}base-1-hover: #{shade-color($base-1-dark, 12%)};
-  --#{$bse-prefix}base-2-hover: #{shade-color($base-2-dark, 12%)};
-  --#{$bse-prefix}base-3-hover: #{shade-color($base-3-dark, 12%)};
-  --#{$bse-prefix}base-4-hover: #{shade-color($base-4-dark, 12%)};
-  --#{$bse-prefix}base-i1-hover: #{tint-color($base-i1-dark, 24%)};
-  --#{$bse-prefix}base-i2-hover: #{tint-color($base-i2-dark, 24%)};
-  --#{$bse-prefix}base-i3-hover: #{tint-color($base-i3-dark, 24%)};
-  --#{$bse-prefix}base-i4-hover: #{tint-color($base-i4-dark, 24%)};
-  // ACTIVE
-  --#{$bse-prefix}base-1-active: #{shade-color($base-1-dark, 20%)};
-  --#{$bse-prefix}base-2-active: #{shade-color($base-2-dark, 20%)};
-  --#{$bse-prefix}base-3-active: #{shade-color($base-3-dark, 20%)};
-  --#{$bse-prefix}base-4-active: #{shade-color($base-4-dark, 20%)};
-  --#{$bse-prefix}base-i1-active: #{tint-color($base-i1-dark, 36%)};
-  --#{$bse-prefix}base-i2-active: #{tint-color($base-i2-dark, 36%)};
-  --#{$bse-prefix}base-i3-active: #{tint-color($base-i3-dark, 36%)};
-  --#{$bse-prefix}base-i4-active: #{tint-color($base-i4-dark, 36%)};
+@if $enable-dark-mode {
+  @include color-mode(dark) {
+    // STANDARD
+    --#{$bse-prefix}base-1: #{$base-1-dark};
+    --#{$bse-prefix}base-2: #{$base-2-dark};
+    --#{$bse-prefix}base-3: #{$base-3-dark};
+    --#{$bse-prefix}base-4: #{$base-4-dark};
+    --#{$bse-prefix}base-i1: #{$base-i1-dark};
+    --#{$bse-prefix}base-i2: #{$base-i2-dark};
+    --#{$bse-prefix}base-i3: #{$base-i3-dark};
+    --#{$bse-prefix}base-i4: #{$base-i4-dark};
+    // RGB
+    --#{$bse-prefix}base-1-rgb: #{to-rgb($base-1-dark)};
+    --#{$bse-prefix}base-2-rgb: #{to-rgb($base-2-dark)};
+    --#{$bse-prefix}base-3-rgb: #{to-rgb($base-3-dark)};
+    --#{$bse-prefix}base-4-rgb: #{to-rgb($base-4-dark)};
+    --#{$bse-prefix}base-i1-rgb: #{to-rgb($base-i1-dark)};
+    --#{$bse-prefix}base-i2-rgb: #{to-rgb($base-i2-dark)};
+    --#{$bse-prefix}base-i3-rgb: #{to-rgb($base-i3-dark)};
+    --#{$bse-prefix}base-i4-rgb: #{to-rgb($base-i4-dark)};
+    // HOVER
+    --#{$bse-prefix}base-1-hover: #{shade-color($base-1-dark, 12%)};
+    --#{$bse-prefix}base-2-hover: #{shade-color($base-2-dark, 12%)};
+    --#{$bse-prefix}base-3-hover: #{shade-color($base-3-dark, 12%)};
+    --#{$bse-prefix}base-4-hover: #{shade-color($base-4-dark, 12%)};
+    --#{$bse-prefix}base-i1-hover: #{tint-color($base-i1-dark, 24%)};
+    --#{$bse-prefix}base-i2-hover: #{tint-color($base-i2-dark, 24%)};
+    --#{$bse-prefix}base-i3-hover: #{tint-color($base-i3-dark, 24%)};
+    --#{$bse-prefix}base-i4-hover: #{tint-color($base-i4-dark, 24%)};
+    // ACTIVE
+    --#{$bse-prefix}base-1-active: #{shade-color($base-1-dark, 20%)};
+    --#{$bse-prefix}base-2-active: #{shade-color($base-2-dark, 20%)};
+    --#{$bse-prefix}base-3-active: #{shade-color($base-3-dark, 20%)};
+    --#{$bse-prefix}base-4-active: #{shade-color($base-4-dark, 20%)};
+    --#{$bse-prefix}base-i1-active: #{tint-color($base-i1-dark, 36%)};
+    --#{$bse-prefix}base-i2-active: #{tint-color($base-i2-dark, 36%)};
+    --#{$bse-prefix}base-i3-active: #{tint-color($base-i3-dark, 36%)};
+    --#{$bse-prefix}base-i4-active: #{tint-color($base-i4-dark, 36%)};
+  }
 }
 
 $base-variants: "1", "2", "3", "4", "i1", "i2", "i3", "i4";

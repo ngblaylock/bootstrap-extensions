@@ -64,18 +64,8 @@
       .bse-use-custom .show-on-custom {
         display: initial;
       }
-      @media (min-width: 768px) {
-        .bse-docs-layout {
-          display: grid;
-          grid-template-columns: 260px minmax(0, 1fr);
-          flex: 1 1 auto;
-        }
-        .bse-docs-sidebar {
-          position: sticky;
-          top: var(--bse-docs-top, 0px);
-          height: calc(100vh - var(--bse-docs-top, 0px));
-          overflow-y: auto;
-        }
+      .side-nav .nav-link {
+        transition: none;
       }
     </style>
     <script>
@@ -88,6 +78,11 @@
     </script>
   </head>
   <body>
+    <a
+      href="#main-content"
+      class="visually-hidden-focusable position-fixed top-0 start-0 m-2 z-3 btn btn-primary btn-sm"
+      >Skip to main content</a
+    >
     <div style="min-height: 100vh" class="d-flex flex-column">
       {% if global.env === 'dev' %}
       <div
@@ -101,9 +96,9 @@
               <span class="flex-fill"></span>
               <div class="hstack gap-2">
                 <a
-                  href="https://github.com/ngblaylock/bootstrap-extensions"
+                  href="https://github.com/users/ngblaylock/projects/20"
                   class="link-light"
-                  >GitHub</a
+                  >GitHub Project</a
                 >
                 <a
                   href="https://ngblaylock.github.io/bootstrap-extensions/"
@@ -117,31 +112,61 @@
       </div>
       {% endif %}
       <div
-        class="bse-docs-layout"
-        {% if global.env === 'dev' %}style="--bse-docs-top: 1rem"{% endif %}
+        class="side-nav-container flex-fill"
+        style="--bse-side-nav-width: 260px; --bse-side-nav-bg: var(--bse-base-1);{% if global.env === 'dev' %} --dev-toolbar-offset: 1rem;{% endif %}"
       >
-        <aside
-          class="bse-docs-sidebar offcanvas-md offcanvas-start border-end border-base-4 bg-base-1"
-          tabindex="-1"
-          id="bseDocsSidebar"
-          aria-labelledby="bseDocsSidebarLabel"
-        >
-          <div class="offcanvas-header border-bottom border-base-4">
-            <h5 class="offcanvas-title" id="bseDocsSidebarLabel">Bootstrap Extensions</h5>
-            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#bseDocsSidebar" aria-label="Close"></button>
-          </div>
-          <div class="offcanvas-body flex-column p-3">
+        <div class="side-nav navbar">
+          <div class="side-nav-toolbar">
+            <button
+              class="navbar-toggler d-lg-none"
+              type="button"
+              data-bs-toggle="offcanvas"
+              data-bs-target="#bseDocsSidebar"
+              aria-controls="bseDocsSidebar"
+              aria-label="Toggle navigation"
+            >
+              <span class="navbar-toggler-icon"></span>
+            </button>
             <a
               href="/"
-              class="d-none d-md-flex align-items-center gap-2 mb-3 link-base-i1 text-decoration-none"
+              id="bseDocsSidebarLabel"
+              class="side-nav-header d-flex align-items-center gap-2 link-base-i1 text-decoration-none"
             >
               <img
                 src="/favicon.svg"
                 alt="Bootstrap Extensions Logo"
-                style="max-width: 32px"
+                style="max-width: 28px"
               />
               <span class="h6 m-0">Bootstrap Extensions</span>
             </a>
+            <div class="side-nav-tools d-lg-none">
+              <input
+                type="checkbox"
+                class="theme-switch theme-switch-sm flex-shrink-0"
+                data-bse-theme-switch="dark,light"
+                id="mobile-theme-switch"
+                aria-label="Switch Theme"
+              />
+            </div>
+          </div>
+
+          <aside
+            class="offcanvas-lg offcanvas-start"
+            tabindex="-1"
+            id="bseDocsSidebar"
+            aria-labelledby="bseDocsSidebarLabel"
+          >
+            <div class="offcanvas-header d-lg-none border-bottom">
+              <div class="offcanvas-title h5 mb-0">Bootstrap Extensions</div>
+              <button
+                type="button"
+                class="btn-close"
+                data-bs-dismiss="offcanvas"
+                data-bs-target="#bseDocsSidebar"
+                aria-label="Close"
+              ></button>
+            </div>
+            <div class="offcanvas-body px-3">
 
             <div class="dropdown mb-3">
               <button
@@ -247,49 +272,25 @@
             {% include "toggleCss.njk" %}
           </div>
         </aside>
+        </div>
 
-        <div class="d-flex flex-column min-w-0">
+        <div class="side-nav-main">
           <header
-            class="navbar sticky-top bg-base-1 border-bottom border-base-4 px-3 px-md-4"
+            class="navbar sticky-top d-none d-lg-flex bg-base-1 border-bottom border-base-4 px-3 px-md-4"
             style="{% if global.env === 'dev' %}top: 1rem; {% endif %}z-index: 1020;"
           >
-            <div class="d-flex align-items-center gap-2">
-              <button
-                class="btn btn-sm btn-outline-base-i2 d-md-none d-inline-flex align-items-center"
-                type="button"
-                data-bs-toggle="offcanvas"
-                data-bs-target="#bseDocsSidebar"
-                aria-controls="bseDocsSidebar"
-                aria-label="Toggle navigation"
-              >
-                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true">
-                  <path fill-rule="evenodd" d="M2.5 12a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5m0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5m0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5"/>
-                </svg>
-              </button>
-              <a
-                href="/"
-                class="navbar-brand d-flex d-md-none align-items-center gap-2 m-0 link-base-i1"
-              >
-                <img
-                  src="/favicon.svg"
-                  alt="Bootstrap Extensions Logo"
-                  style="max-width: 28px"
-                />
-                <span class="h6 m-0">Bootstrap Extensions</span>
-              </a>
-              <nav aria-label="breadcrumb" class="d-none d-md-block">
-                <ol class="breadcrumb mb-0 small">
-                  {% if page.url == '/' %}
-                  <li class="breadcrumb-item active" aria-current="page">Vanilla Bootstrap</li>
-                  {% else %}
-                  <li class="breadcrumb-item">
-                    <a href="/" class="link-base-i2 text-decoration-none">Vanilla Bootstrap</a>
-                  </li>
-                  <li class="breadcrumb-item active" aria-current="page">{{ title }}</li>
-                  {% endif %}
-                </ol>
-              </nav>
-            </div>
+            <nav aria-label="breadcrumb">
+              <ol class="breadcrumb mb-0 small">
+                {% if page.url == '/' %}
+                <li class="breadcrumb-item active" aria-current="page">Vanilla Bootstrap</li>
+                {% else %}
+                <li class="breadcrumb-item">
+                  <a href="/" class="link-base-i2 text-decoration-none">Vanilla Bootstrap</a>
+                </li>
+                <li class="breadcrumb-item active" aria-current="page">{{ title }}</li>
+                {% endif %}
+              </ol>
+            </nav>
 
             <input
               type="checkbox"
@@ -300,7 +301,7 @@
             />
           </header>
 
-          <main class="flex-fill px-3 px-md-4 py-4">
+          <main id="main-content" tabindex="-1" class="flex-fill px-3 px-md-4 py-4">
             <h1>{{ title }}</h1>
             {{ content | safe }}
           </main>
@@ -324,6 +325,7 @@
                     xmlns="http://www.w3.org/2000/svg"
                     style="width: 35px; height: auto"
                     class="nb-logo"
+                    aria-hidden="true"
                   >
                     <path
                       d="M244.315 158.873C238.31 165.152 228.483 168.427 214.561 168.427H164.333V96.9072H205.825C237.218 96.9072 253.051 109.464 253.051 134.578C253.051 144.405 250.048 152.322 244.315 158.873ZM164.333 16.6517H208.828C233.942 16.6517 246.499 27.0248 246.499 47.7711C246.499 57.8713 242.677 66.0607 235.307 72.0662C227.937 78.0717 217.017 80.8015 202.55 80.8015H164.333V16.6517ZM145.77 168.154H130.756V16.6517H145.77V168.154ZM260.421 103.186C253.869 95.2693 245.134 90.0827 234.488 87.3529C243.496 84.0772 250.594 78.8906 255.78 72.0662C260.967 65.2417 263.697 57.3254 263.697 48.0441C263.697 34.3952 259.329 22.9301 250.321 13.6489C241.312 4.64063 227.118 0 207.19 0H112.194V91.4476L56.2335 0H37.398L112.194 124.478V152.868C110.01 148.773 18.8355 0 18.8355 0H0V184.806H18.5625V34.1222C19.1085 34.9412 111.921 184.806 111.921 184.806H211.285C232.031 184.806 247.045 179.892 256.326 169.792C265.608 159.692 270.248 147.681 270.248 133.213C270.248 120.929 266.972 111.102 260.421 103.186Z"

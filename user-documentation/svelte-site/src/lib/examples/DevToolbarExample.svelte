@@ -1,3 +1,6 @@
+<script lang="ts">
+</script>
+
 <BeDevToolbar
   isShown
   title="Preview Toolbar"

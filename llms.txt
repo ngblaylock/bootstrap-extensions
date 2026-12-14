@@ -17,13 +17,21 @@ Import **after** Bootstrap's core (`functions`, `variables`, `variables-dark`, `
 // or: @import "@ngblaylock/bootstrap-extensions/src/scss/bootstrap-extensions.scss";
 
 // Individual partials (shorthand @ngblaylock/bootstrap-extensions/scss/_<name> or full path)
+@import "@ngblaylock/bootstrap-extensions/scss/_app-nav";
+@import "@ngblaylock/bootstrap-extensions/scss/_avatar";
 @import "@ngblaylock/bootstrap-extensions/scss/_base-theme";
 @import "@ngblaylock/bootstrap-extensions/scss/_btn-contrast";
 @import "@ngblaylock/bootstrap-extensions/scss/_btn-loading";
 @import "@ngblaylock/bootstrap-extensions/scss/_container-max-widths";
+@import "@ngblaylock/bootstrap-extensions/scss/_data-table";
 @import "@ngblaylock/bootstrap-extensions/scss/_dev-tools";
 @import "@ngblaylock/bootstrap-extensions/scss/_icon-buttons";
+@import "@ngblaylock/bootstrap-extensions/scss/_rich-text-input";
+@import "@ngblaylock/bootstrap-extensions/scss/_segmented-control";
+@import "@ngblaylock/bootstrap-extensions/scss/_select";
+@import "@ngblaylock/bootstrap-extensions/scss/_side-nav";
 @import "@ngblaylock/bootstrap-extensions/scss/_slim-select-bse";
+@import "@ngblaylock/bootstrap-extensions/scss/_sortable-cards";
 @import "@ngblaylock/bootstrap-extensions/scss/_theme-switch";
 ```
 
@@ -34,31 +42,40 @@ Override `!default` Sass variables **before** importing the partial(s).
 Load after Bootstrap 5 CSS:
 
 - **Full bundle**: `@ngblaylock/bootstrap-extensions/css` (or `dist/css/bootstrap-extensions.min.css` / `.css`)
-- **Individual files** (`@ngblaylock/bootstrap-extensions/css/<file>` or `dist/css/<file>`): `base-theme.min.css`, `btn-contrast.min.css`, `btn-loading.min.css`, `container-max-widths.min.css`, `dev-tools.min.css`, `icon-buttons.min.css`, `slim-select-bse.min.css`, `theme-switch.min.css`
+- **Individual files** (`@ngblaylock/bootstrap-extensions/css/<file>` or `dist/css/<file>`): `app-nav.min.css`, `avatar.min.css`, `base-theme.min.css`, `btn-contrast.min.css`, `btn-loading.min.css`, `container-max-widths.min.css`, `data-table.min.css`, `dev-tools.min.css`, `icon-buttons.min.css`, `rich-text-input.min.css`, `segmented-control.min.css`, `select.min.css`, `side-nav.min.css`, `slim-select-bse.min.css`, `sortable-cards.min.css`, `theme-switch.min.css`
 
 ### JavaScript
 
-- **ESM**: `import { themeSwitcher } from "@ngblaylock/bootstrap-extensions";` (or standalone: `import * as themeSwitcher from "@ngblaylock/bootstrap-extensions/theme-switcher";`)
-- **CJS**: `const { themeSwitcher } = require("@ngblaylock/bootstrap-extensions");` (or standalone: `const themeSwitcher = require("@ngblaylock/bootstrap-extensions/theme-switcher");`)
-- **Browser UMD (full bundle)**: `dist/js/bootstrap-extensions.min.js` (global `bse`, auto-initializes theme switcher)
-- **Browser UMD (standalone)**: `dist/js/theme-switcher/theme-switcher.min.js` (global `themeSwitcher`, auto-initializes)
-- **Types**: `types/bootstrap-extensions.d.ts`, `types/theme-switcher.d.ts`
+- **ESM**: `import { appNav, themeSwitcher } from "@ngblaylock/bootstrap-extensions";` (or standalone: `@ngblaylock/bootstrap-extensions/theme-switcher`, `@ngblaylock/bootstrap-extensions/app-nav`)
+- **CJS**: `const { appNav, themeSwitcher } = require("@ngblaylock/bootstrap-extensions");` (or standalone: `require("@ngblaylock/bootstrap-extensions/theme-switcher")`, `require("@ngblaylock/bootstrap-extensions/app-nav")`)
+- **Browser UMD (full bundle)**: `dist/js/bootstrap-extensions.min.js` (global `bse`, auto-initializes `themeSwitcher` and `appNav`)
+- **Browser UMD (standalone)**: `dist/js/theme-switcher/theme-switcher.min.js` (global `themeSwitcher`), `dist/js/app-nav/app-nav.min.js` (global `bseAppNav`)
+- **Types**: `types/bootstrap-extensions.d.ts`, `types/theme-switcher.d.ts`, `types/app-nav.d.ts`
 
 ### Svelte 5 & Vite Plugin (Optional)
 
-Optional peer dependencies when using Svelte/Vite features: `svelte` (`^5`), `@winkintel/bootstrap-svelte` (`^2`), `@iconify/svelte` (`^5`), `shiki` (`^3 || ^4`, optional for `Debug`), and `vite`.
+Optional peer dependencies when using Svelte/Vite features: `svelte` (`^5`), `@winkintel/bootstrap-svelte` (`^2`), `@iconify/svelte` (`^5`), `shiki` (`^3 || ^4`, optional for `Debug`), `@tiptap/core` / `@tiptap/starter-kit` / `@tiptap/extension-highlight` / `@tiptap/extensions` (`^3`, optional for `RichTextInput`), `sortablejs` (`^1.15`, optional for `SortableCards`), and `vite`.
 
-- **All Svelte components & types**: `import { Button, Container, Debug, Toaster, toaster$, ThemeSwitch, DevToolbar, DevNote, DevMqHelper } from "@ngblaylock/bootstrap-extensions/svelte";`
+- **All Svelte components & types**: `import { AppNav, Avatar, Button, Container, DataTable, Debug, DevMqHelper, DevNote, DevToolbar, RichTextInput, SafeHtml, SegmentedControl, Select, SideNav, SortableCards, ThemeSwitch, Toaster, toaster$ } from "@ngblaylock/bootstrap-extensions/svelte";`
 - **Per-component subpath imports (tree-shaken)**:
+  - `import AppNav from "@ngblaylock/bootstrap-extensions/svelte/AppNav.svelte";`
+  - `import Avatar from "@ngblaylock/bootstrap-extensions/svelte/Avatar.svelte";`
   - `import Button from "@ngblaylock/bootstrap-extensions/svelte/Button.svelte";`
   - `import Container from "@ngblaylock/bootstrap-extensions/svelte/Container.svelte";`
+  - `import { DataTable } from "@ngblaylock/bootstrap-extensions/svelte/DataTable";`
   - `import Debug from "@ngblaylock/bootstrap-extensions/svelte/Debug.svelte";`
-  - `import ThemeSwitch from "@ngblaylock/bootstrap-extensions/svelte/ThemeSwitch.svelte";`
-  - `import DevToolbar from "@ngblaylock/bootstrap-extensions/svelte/DevToolbar.svelte";`
-  - `import DevNote from "@ngblaylock/bootstrap-extensions/svelte/DevNote.svelte";`
   - `import DevMqHelper from "@ngblaylock/bootstrap-extensions/svelte/DevMqHelper.svelte";`
+  - `import DevNote from "@ngblaylock/bootstrap-extensions/svelte/DevNote.svelte";`
+  - `import DevToolbar from "@ngblaylock/bootstrap-extensions/svelte/DevToolbar.svelte";`
+  - `import { RichTextInput } from "@ngblaylock/bootstrap-extensions/svelte/RichTextInput";`
+  - `import SafeHtml from "@ngblaylock/bootstrap-extensions/svelte/SafeHtml.svelte";`
+  - `import SegmentedControl from "@ngblaylock/bootstrap-extensions/svelte/SegmentedControl.svelte";`
+  - `import Select from "@ngblaylock/bootstrap-extensions/svelte/Select.svelte";`
+  - `import SideNav from "@ngblaylock/bootstrap-extensions/svelte/SideNav.svelte";`
+  - `import { SortableCards } from "@ngblaylock/bootstrap-extensions/svelte/SortableCards";`
+  - `import ThemeSwitch from "@ngblaylock/bootstrap-extensions/svelte/ThemeSwitch.svelte";`
   - `import { Toaster, toaster$ } from "@ngblaylock/bootstrap-extensions/svelte/Toaster";`
-- **Shared types**: `import type { BseBaseVariant, BseButtonVariant, BseMaxBreakpoint, BseButtonLoading } from "@ngblaylock/bootstrap-extensions/svelte/types";`
+- **Shared types**: `import type { AppNavBrand, AppNavItems, AppNavLink, BseBaseScale, BsColorVariant, BseBaseVariant, BseButtonVariant, BseMaxBreakpoint, BseButtonLoading, BseIcon, DataTableField, DataTableSortDirection, DataTableSortItem, DataTableSortState, DevToolbarLink, RichTextFormat, RichTextInputIcons, SegmentedControlItem, SelectOption, SelectOptionGroup, SelectOptionInput, TipTapJsonMark, TipTapJsonNode } from "@ngblaylock/bootstrap-extensions/svelte/types";` (plus `ToastInput`, `ToastItem`, `ToastOptions`, `ToastVariant` from `@ngblaylock/bootstrap-extensions/svelte` or `./svelte/Toaster`).
 - **Vite auto-import plugin**: `import { autoImportComponents } from "@ngblaylock/bootstrap-extensions/vite";`
 
 ---
@@ -195,7 +212,41 @@ Overlays a centered Bootstrap 5 spinner (`border` or `grow`) on any `.btn` while
 
 ---
 
-## Svelte 5 Components & Vite Plugin
+### 9. App Navigation (`_app-nav.scss` + `appNav` JS)
+
+Responsive navigation shell (`.app-nav-container` > `<nav class="app-nav">` + `.app-nav-main`): sticky bottom bar on `< lg`, sticky left icon rail on `lg+`, and expandable sidebar on `xl+` via `.expanded`.
+
+- **JavaScript API (`appNav`)**:
+  - `initAppNav()` — registers delegated click handling for `[data-bse-toggle="app-nav"]` triggers (auto-runs in browser environments, idempotent & SSR-safe). Optional `data-bse-target="#selector"` targets an external `.app-nav-container`.
+  - `toggleAppNav(container, force?)` — toggles `.expanded` and syncs `aria-expanded` on associated triggers.
+- **CSS variables**: `--bse-app-nav-bg`, `--bse-app-nav-width`, `--bse-app-nav-expanded-width`, `--bse-navbar-offset`, `--dev-toolbar-offset`.
+
+---
+
+### 10. Side Navigation (`_side-nav.scss`)
+
+Responsive sidebar layout (`.side-nav-container` > `<nav class="side-nav navbar">` + `.side-nav-main`) pairing a mobile offcanvas drawer (`< lg`) with a sticky, independently scrolling desktop sidebar (`lg+`). Supports `.side-nav-expand-{sm,md,lg,xl,xxl}` and `--bse-side-nav-width`, `--bse-side-nav-bg`, `--bse-navbar-offset`, `--dev-toolbar-offset`.
+
+---
+
+### 11. Avatar & Segmented Control (`_avatar.scss`, `_segmented-control.scss`)
+
+- **Avatar (`_avatar.scss`)**: `.avatar` circular `48px` (`--bse-avatar-size`) container with built-in fallback silhouette; `.avatar-img` for `<img>` (`object-fit: cover`, `--bse-avatar-position`).
+- **Segmented Control (`_segmented-control.scss`)**: `.segmented-control` wrapping Bootstrap `.btn-check` radio inputs and `.btn` labels; supports `.rounded-pill`, `.btn-icon`, `--bse-segmented-control-active-bg`, and `--bse-segmented-control-active-color`.
+
+---
+
+### 12. Component Styles (`_select.scss`, `_rich-text-input.scss`, `_sortable-cards.scss`, `_data-table.scss`)
+
+Companion stylesheets for the `Select`, `RichTextInput` / `SafeHtml`, `SortableCards`, and `DataTable` Svelte 5 components (bundled in `bootstrap-extensions.min.css` and emitted as standalone CSS files in `dist/css/`).
+
+---
+
+## Svelte 5 & Components
+
+> **Important:**
+> - **Import styles separately:** Svelte components do not bundle Bootstrap or BSE SCSS. Load `@ngblaylock/bootstrap-extensions/scss` (or `@ngblaylock/bootstrap-extensions/css`, or the component's individual partial such as `_data-table`, `_rich-text-input`, `_select`, `_sortable-cards`).
+> - **`Be*` / `B*` prefixes require the Vite plugin:** `<BeButton>`, `<BeDataTable>`, `<BButton>`, etc. are only auto-imported when `autoImportComponents()` is configured in `vite.config.ts`. Without the Vite plugin, import unprefixed names (`import { Button, DataTable } from "@ngblaylock/bootstrap-extensions/svelte"` or per-component subpaths).
 
 ### Auto-Import Vite Plugin (`@ngblaylock/bootstrap-extensions/vite`)
 
@@ -216,8 +267,41 @@ autoImportComponents({
 
 - **Options**: `bootstrapPrefix` (`"B" | false`), `extensionsPrefix` (`"Be" | false`), `globalDir` (`"src/lib/components/global" | false`), `globalImportPrefix` (`"#lib/components/global"`, or `"$lib/components/global"` for SvelteKit 2), `dts` (`"src/auto-imports.d.ts" | false`), `defaults`, `types` (`{ themeColors?, gridBreakpoints?, spacers?, gridColumns?, allowArbitrary? }` where list options accept `readonly T[]` or `{ extend?, replace?, exclude? }`). Defaults to strict stock Bootstrap types when `types` is omitted; add `base-1`–`base-i4` / `contrast` via `themeColors.extend`.
 
+### Key Type & Snippet Shapes
+
+```ts
+// AppNav
+interface AppNavItems {
+  brand?: { label?: string; href?: string; src?: string; alt?: string; icon?: BseIcon };
+  links: Array<{ label: string; href: string; icon?: BseIcon; src?: string; alt?: string; isActive?: boolean; target?: string; rel?: string }>;
+}
+
+// SegmentedControl
+interface SegmentedControlItem<T = unknown> { label: string; value: T; icon?: BseIcon; disabled?: boolean; }
+
+// Select
+interface SelectOption<T = unknown> { label: string; value: T; description?: string; disabled?: boolean; }
+interface SelectOptionGroup<T = unknown> { label: string; options: (SelectOption<T> | string | number)[]; isCollapsible?: boolean; isOpen?: boolean; hasSelectAll?: boolean; isCreatable?: boolean; }
+// Select snippets: optionSnippet({ option, isSelected, isHighlighted }), valueSnippet({ option }), emptySnippet({ query })
+
+// DataTable snippets:
+// cell({ item, field, value, formattedValue, index }), header({ field, sortDirection }), empty({ filter }), loading()
+
+// SideNav snippets:
+// header(), offcanvasHeader(), navContent(), tools(), toggler({ toggle, isOpen }), closeButton({ close }), children()
+```
+
 ### Core BSE Components
 
+- **`AppNav` (`BeAppNav`, `AppNav.svelte`)**: Responsive navigation shell (`.app-nav-container`) with a sticky mobile bottom bar (`< lg`), sticky desktop left icon rail (`lg+`), and optional `xl+` expand/collapse toggle (`isCollapsible`, bindable `isExpanded`). Accepts `navItems` (`AppNavItems`), `navContent` snippet, `colorVariant`, `colorScheme` (`"light" | "dark"`, auto-inferred for dark surfaces), `topOffset` (`--bse-navbar-offset`), and `children`.
+- **`Avatar` (`BeAvatar`, `Avatar.svelte`)**: Circular `.avatar` image/silhouette component accepting `src`, `alt`, `size` (number in px or CSS length, default `48`), `position` (CSS `background-position`, defaults to `--bse-avatar-position` / `"top center"`), and `elementRef`. Renders the fallback silhouette behind `src` so missing/broken images still show cleanly.
+- **`SegmentedControl` (`BeSegmentedControl`, `SegmentedControl.svelte`)**: Radio-backed `.segmented-control` (`role="radiogroup"`) accepting `items` (`SegmentedControlItem<T>[]`), bindable `value`, `size` (`"sm" | "lg" | ""`), `colorVariant`, `isPill` (defaults to `true` when all items have `icon`), `disabled`, `name`, and `elementRef`.
+- **`Select` (`BeSelect`, `Select.svelte`)**: Native Svelte 5 Bootstrap-styled searchable single/multi-select (`.bse-select`, replacing Slim Select). Accepts `options` (`SelectOptionInput<T>[]` with primitives, option objects, or collapsible `SelectOptionGroup<T>`), bindable `value`, `isMultiple`, `isSearchable`, `isClearable`, `isCreatable` (`oncreate`), `isDisabled`, `isValid`, `isInvalid`, `isLoading`, `size`, `colorVariant`, `maxSelected`, `openDirection`, `positionStrategy`, `name`, `required`, and `optionSnippet` / `valueSnippet` / `emptySnippet`.
+- **`DataTable` (`BeDataTable`, `DataTable/DataTable.svelte`, `./svelte/DataTable`)**: BootstrapVue/Vuetify-inspired Bootstrap 5 data table. Accepts `items`, optional `fields` (`key`, `label`, `sortable`, `formatter`, `sortCompare`, `width`, `align`, `thClass`, `tdClass`, `searchable`; auto-derived from item keys when omitted), bindable `sortBy` / `sortDirection` / `multiSortBy` (`isSortable`, `isMultiSort`, `isMustSort`, `isNoLocalSorting`, `onsort`) with stacked caret sort icons, bindable `filter` (`filterIncludedFields`, `filterFunction`), `height`, `isStickyHeader`, Bootstrap modifiers (`isStriped`, `isStripedColumns`, `isHoverable`, `isBordered`, `isBorderless`, `size="sm"`, `verticalAlign`, `isResponsive`, `colorVariant`, `theadColorScheme`, `isLoading`), and Svelte 5 `cell`, `header`, `empty`, and `loading` snippets.
+- **`RichTextInput` (`BeRichTextInput`, `@ngblaylock/bootstrap-extensions/svelte/RichTextInput`)**: Optional-peer TipTap rich text editor (`@tiptap/core`, `@tiptap/starter-kit`, `@tiptap/extension-highlight`, `@tiptap/extensions`) isolated on its own subpath so non-TipTap apps never bundle it. Supports `format="html" | "json"`, bindable `value`, `icons` (`RichTextInputIcons`), Link toolbar dropdown with `target="_blank"` option, `placeholder`, `isDisabled`, `isValid`, `isInvalid`, `minHeight`, `maxHeight`, `name`, and `required`. **Security note:** `format="html"` outputs raw HTML—always sanitize user-supplied HTML (e.g., render via `SafeHtml` or DOMPurify) rather than passing it directly to `{@html ...}`.
+- **`SafeHtml` (`BeSafeHtml`, `SafeHtml.svelte`)**: Safely renders either an HTML string (allowlist-sanitized, stripping `<script>`, `on*`, and `javascript:` URLs, enforcing `rel="noopener noreferrer"` on `target="_blank"`) or a `TipTapJsonNode` document via native Svelte templates (no TipTap dependency needed for display). Accepts `allowedTags?: string[]` to override `DEFAULT_ALLOWED_TAGS`—keep any custom `allowedTags` list minimal, as expanding it weakens the default allowlist.
+- **`SortableCards` (`BeSortableCards`, `@ngblaylock/bootstrap-extensions/svelte/SortableCards`)**: Optional-peer SortableJS drag-and-drop card list (`sortablejs`) isolated on its own subpath so non-SortableJS apps never bundle it. Accepts bindable `items`, `children(item, index)` snippet, `handleIcon`, `isDisabled`, `animation`, `colorVariant`, `onchange`, and `elementRef`. Supports keyboard reordering (`ArrowUp`/`ArrowDown`/`ArrowLeft`/`ArrowRight`/`Home`/`End` on the handle button) with `aria-live="polite"` announcements.
+- **`SideNav` (`BeSideNav`, `SideNav.svelte`)**: Responsive sidebar layout (`.side-nav-container`) pairing a mobile `.navbar` toolbar + responsive `.offcanvas-<bp>` drawer (`< lg`) with a sticky, independently scrolling desktop sidebar (`lg+`). Uses Bootstrap's `.navbar-toggler` and `.offcanvas-header` (`offcanvasHeader`, defaulting to `header`) with `CloseButton` by default (overridable via `toggler` and `closeButton` snippets) and supports `header`, `navContent` snippet, `tools` snippet, `colorVariant`, `colorScheme` (`"light" | "dark"`), bindable `isOpen`, `expandBreakpoint`, `topOffset` (`--bse-navbar-offset`), and `children`.
 - **`ThemeSwitch` (`BeThemeSwitch`, `ThemeSwitch.svelte`)**: Renders `<input type="checkbox" class="theme-switch" />` by default, calls `themeSwitcher.initTheme()` safely inside `onMount()`, and accepts `order` (`string | (string | null)[]`), `colorScheme` (`"auto" | "light" | "dark"`, default `"auto"`), and `size` (`"sm" | "lg" | ""`). Optionally pass `icons` (`{ light?, dark?, system? }`, plus `colorVariant`) for a one-line `BeButton` switcher, or a `children` snippet receiving `{ theme, resolvedTheme, toggle }`.
 - **`DevToolbar` (`BeDevToolbar`, `DevToolbar.svelte`)**: Collapsible `.dev-toolbar-collapse-container` bar controlled by `isShown` (defaults to `import.meta.env.DEV`). Sets `--dev-toolbar-offset` (default `"16px"`), optionally includes `<DevMqHelper />` (`hasMqHelper`, default `true`), and accepts `title` (string or Snippet), `links` (`DevToolbarLink[]`), `isCollapsible`, `isSticky`, `zIndex`, and `children`.
 - **`DevNote` (`BeDevNote`, `DevNote.svelte`)**: Renders `.dev-note` with `title` (`--bse-dev-note-title`), `@iconify/svelte` header `icon` (default `"mdi:tools"`, or `false`), and `isShown` (defaults to `import.meta.env.DEV`).

@@ -1,6 +1,6 @@
 {
   "name": "@ngblaylock/bootstrap-extensions",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "description": "Commonly used code to extend or modify Bootstrap 5",
   "repository": "github:ngblaylock/bootstrap-extensions",
   "sass": "src/scss/bootstrap-extensions.scss",
@@ -26,6 +26,11 @@
       "types": "./types/theme-switcher.d.ts",
       "import": "./dist/js/theme-switcher/theme-switcher.min.mjs",
       "require": "./dist/js/theme-switcher/theme-switcher.min.cjs"
+    },
+    "./app-nav": {
+      "types": "./types/app-nav.d.ts",
+      "import": "./dist/js/app-nav/app-nav.min.mjs",
+      "require": "./dist/js/app-nav/app-nav.min.cjs"
     },
     "./svelte": {
       "types": "./dist/svelte/index.d.ts",
@@ -90,14 +95,31 @@
   "license": "ISC",
   "peerDependencies": {
     "@iconify/svelte": "^5.0.0",
+    "@tiptap/core": "^3.0.0",
+    "@tiptap/extension-highlight": "^3.0.0",
+    "@tiptap/extensions": "^3.0.0",
+    "@tiptap/starter-kit": "^3.0.0",
     "@winkintel/bootstrap-svelte": "^2.0.0",
     "bootstrap": "^5.3.0",
     "shiki": "^3.0.0 || ^4.0.0",
+    "sortablejs": "^1.15.0",
     "svelte": "^5.0.0",
     "vite": "^5.0.0 || ^6.0.0 || ^7.0.0 || ^8.0.0"
   },
   "peerDependenciesMeta": {
     "@iconify/svelte": {
+      "optional": true
+    },
+    "@tiptap/core": {
+      "optional": true
+    },
+    "@tiptap/extension-highlight": {
+      "optional": true
+    },
+    "@tiptap/extensions": {
+      "optional": true
+    },
+    "@tiptap/starter-kit": {
       "optional": true
     },
     "@winkintel/bootstrap-svelte": {
@@ -107,6 +129,9 @@
       "optional": true
     },
     "shiki": {
+      "optional": true
+    },
+    "sortablejs": {
       "optional": true
     },
     "svelte": {
@@ -120,10 +145,15 @@
     "@11ty/eleventy": "^3.1.1",
     "@11ty/eleventy-plugin-syntaxhighlight": "^5.0.0",
     "@iconify/svelte": "^5.2.5",
-    "@rollup/plugin-terser": "^0.4.4",
+    "@rollup/plugin-terser": "^1.1.0",
     "@sveltejs/package": "^3.0.3",
     "@sveltejs/vite-plugin-svelte": "^7.3.3",
+    "@tiptap/core": "^3.35.2",
+    "@tiptap/extension-highlight": "^3.35.2",
+    "@tiptap/extensions": "^3.35.2",
+    "@tiptap/starter-kit": "^3.35.2",
     "@types/node": "^24.19.4",
+    "@types/sortablejs": "^1.15.9",
     "@winkintel/bootstrap-svelte": "^2.4.2",
     "bootstrap": "^5.3.3",
     "chokidar": "^3.6.0",
@@ -132,6 +162,7 @@
     "rollup": "^4.19.0",
     "sass": "^1.75.0",
     "shiki": "^4.6.1",
+    "sortablejs": "^1.15.7",
     "svelte": "^5.60.2",
     "svelte-check": "^4.7.9",
     "typescript": "^6.0.3",

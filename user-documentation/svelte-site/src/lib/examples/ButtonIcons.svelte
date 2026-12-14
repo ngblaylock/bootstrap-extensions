@@ -1,3 +1,6 @@
+<script lang="ts">
+</script>
+
 <div class="hstack gap-2 flex-wrap align-items-center">
   <BeButton
     colorVariant="primary"

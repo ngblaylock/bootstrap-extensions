@@ -1,0 +1,144 @@
+$bse-prefix: "bse-" !default;
+$side-nav-bg: var(--#{$bse-prefix}base-2, var(--#{$prefix}tertiary-bg)) !default;
+$side-nav-width: $offcanvas-horizontal-width !default;
+
+.side-nav-container {
+  --#{$bse-prefix}side-nav-top-offset: calc(
+    var(--dev-toolbar-offset, 0px) + var(--#{$bse-prefix}navbar-offset, 0px)
+  );
+
+  min-height: calc(100dvh - var(--#{$bse-prefix}side-nav-top-offset));
+  display: flex;
+  flex-direction: column;
+
+  .app-nav-main & {
+    // Allow nested SideNav inside AppNav without exceeding viewport height on mobile
+    min-height: 1px;
+    flex: 1 1 auto;
+  }
+
+  > * {
+    min-width: 1px;
+  }
+
+  .side-nav {
+    border-bottom: $border-width solid var(--#{$prefix}border-color);
+    min-height: 3.25rem;
+    padding: 0;
+    display: flex;
+    align-items: stretch;
+
+    .side-nav-toolbar {
+      display: flex;
+      align-items: center;
+      flex: 1 1 0;
+      padding: 0 $spacer;
+      gap: $spacer * 0.5;
+
+      .side-nav-header {
+        font-weight: 600;
+      }
+
+      .side-nav-tools {
+        flex: 1 1 0;
+        display: flex;
+        align-items: center;
+        gap: $spacer * 0.25;
+        justify-content: flex-end;
+      }
+    }
+
+    .navbar-toggler {
+      padding: ($spacer * 0.25) ($spacer * 0.5);
+    }
+
+    :where(
+      .offcanvas,
+      .offcanvas-sm,
+      .offcanvas-md,
+      .offcanvas-lg,
+      .offcanvas-xl,
+      .offcanvas-xxl
+    ):not([class*="bg-"]) {
+      background-color: var(--#{$bse-prefix}side-nav-bg, #{$side-nav-bg});
+    }
+
+    :where(
+      .offcanvas,
+      .offcanvas-sm,
+      .offcanvas-md,
+      .offcanvas-lg,
+      .offcanvas-xl,
+      .offcanvas-xxl
+    ) {
+      .offcanvas-body {
+        display: block;
+        overflow-y: auto;
+        padding: $spacer 0;
+      }
+    }
+  }
+
+  .side-nav-main {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 0;
+    min-width: 1px;
+  }
+}
+
+@mixin side-nav-expanded($bp) {
+  flex-direction: row;
+
+  .side-nav {
+    &:not([class*="bg-"]) {
+      background-color: var(--#{$bse-prefix}side-nav-bg, #{$side-nav-bg});
+    }
+    height: calc(100dvh - var(--#{$bse-prefix}side-nav-top-offset));
+    border-bottom: none;
+    border-right: $border-width solid var(--#{$prefix}border-color);
+    min-width: var(--#{$bse-prefix}side-nav-width, #{$side-nav-width});
+    max-width: var(--#{$bse-prefix}side-nav-width, #{$side-nav-width});
+    flex-direction: column;
+    padding: ($spacer * 1.5) 0 0;
+    position: sticky;
+    top: var(--#{$bse-prefix}side-nav-top-offset);
+
+    .side-nav-header {
+      font-size: $h4-font-size;
+    }
+
+    .side-nav-toolbar {
+      width: 100%;
+      flex: 0 0 auto;
+      padding-bottom: $spacer * 0.5;
+    }
+
+    :where(.offcanvas, .offcanvas-#{$bp}) {
+      width: 100% !important;
+      flex: 1 1 0;
+      display: flex;
+      min-height: 0;
+      background-color: transparent;
+
+      .offcanvas-body {
+        flex: 1 1 0;
+        padding-top: $spacer * 0.5;
+      }
+    }
+  }
+}
+
+@include media-breakpoint-up(lg) {
+  .side-nav-container:not([class*="side-nav-expand-"]) {
+    @include side-nav-expanded(lg);
+  }
+}
+
+@each $bp in (sm, md, lg, xl, xxl) {
+  .side-nav-container.side-nav-expand-#{$bp} {
+    @include media-breakpoint-up($bp) {
+      @include side-nav-expanded($bp);
+    }
+  }
+}

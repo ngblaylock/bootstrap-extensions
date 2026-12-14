@@ -1,5 +1,10 @@
+<script lang="ts">
+</script>
+
 <div class="vstack gap-3">
-  <BContainer class="container-max-md bg-base-2 border border-base-4 rounded p-3">
+  <BContainer
+    class="container-max-md bg-base-2 border border-base-4 rounded p-3"
+  >
     <strong>BContainer</strong> with <code>class="container-max-md"</code>
     (caps max-width at 720px on md+ viewports)
   </BContainer>

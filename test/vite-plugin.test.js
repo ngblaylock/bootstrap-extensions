@@ -272,6 +272,24 @@ test("transforms B*, Be* subpath imports, local globals, script blocks, and SCSS
     options,
   );
   assert.ok(noScriptRes?.code.startsWith("<script>\n  import { Badge as BBadge }"));
+
+  // 5. Commented-out imports/identifiers in <script> are ignored
+  const jsCommentSource = `<script lang="ts">
+  // import { BButton } from '@winkintel/bootstrap-svelte';
+  /* <BeButton /> BAlert */
+  const note = "literal";
+</script>
+<BButton>Active</BButton>`;
+  const jsCommentRes = transformSvelteCode(
+    jsCommentSource,
+    "/project/src/routes/comments.svelte",
+    components,
+    options,
+  );
+  assert.ok(jsCommentRes, "should still auto-import <BButton> when import is commented out");
+  assert.match(jsCommentRes.code, /import \{ Button as BButton \} from '@winkintel\/bootstrap-svelte';/);
+  assert.doesNotMatch(jsCommentRes.code, /Alert as BAlert/);
+  assert.doesNotMatch(jsCommentRes.code, /Button as BeButton/);
 });
 
 test("injects compile-time defaults before spread with explicit overrides and class merging", () => {

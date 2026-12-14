@@ -116,3 +116,10 @@
   transition: all 0.2s ease-in-out;
   opacity: 0;
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .dev-toolbar-collapse-container .dev-toolbar-collapse,
+  .dev-toolbar-collapse-container .dev-toolbar-collapse .dev-toolbar-body {
+    transition: none;
+  }
+}

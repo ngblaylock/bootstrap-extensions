@@ -1,0 +1,194 @@
+$bse-prefix: "bse-" !default;
+$app-nav-bg: var(--#{$prefix}primary) !default;
+$app-nav-color: color-contrast($primary) !default;
+$app-nav-hover-bg: color-mix(in srgb, currentColor 8%, transparent) !default;
+$app-nav-active-bg: color-mix(in srgb, currentColor 14%, transparent) !default;
+$app-nav-expanded-width: 276px !default;
+
+.app-nav-container {
+  --#{$bse-prefix}app-nav-top-offset: calc(
+    var(--dev-toolbar-offset, 0px) + var(--#{$bse-prefix}navbar-offset, 0px)
+  );
+
+  min-height: calc(100dvh - var(--#{$bse-prefix}app-nav-top-offset));
+  display: flex;
+  flex-direction: column-reverse;
+  width: 100%;
+  flex: 1 0 auto;
+
+  .app-nav {
+    &:not([class*="bg-"]) {
+      background: var(--#{$bse-prefix}app-nav-bg, #{$app-nav-bg});
+      color: var(--#{$bse-prefix}app-nav-color, #{$app-nav-color});
+    }
+    position: sticky;
+    bottom: 0;
+    display: flex;
+    justify-content: center;
+    gap: $spacer * 0.5;
+    padding: ($spacer * 0.5) $spacer;
+    padding-bottom: calc(#{$spacer * 0.5} + env(safe-area-inset-bottom, 0px));
+    z-index: 900; // below dropdowns (1000), sticky navbars (1020), and offcanvas (1045)
+  }
+
+  .app-nav-brand {
+    display: none;
+    color: inherit;
+    text-decoration: none;
+    border: $border-width solid transparent;
+    border-radius: $border-radius;
+
+    &:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 2px;
+    }
+
+    .app-nav-brand-text {
+      display: none;
+    }
+  }
+
+  .app-nav-link {
+    color: inherit;
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    flex: 1 1 0;
+    border-radius: $border-radius;
+    padding: $spacer * 0.35;
+    white-space: nowrap;
+    transition: background-color 0.15s ease-in-out;
+    border: $border-width solid transparent;
+
+    svg,
+    img,
+    .app-nav-avatar {
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+
+    .app-nav-avatar {
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    &:hover {
+      background-color: var(
+        --#{$bse-prefix}app-nav-hover-bg,
+        #{$app-nav-hover-bg}
+      );
+    }
+
+    &:active,
+    &.active {
+      background-color: var(
+        --#{$bse-prefix}app-nav-active-bg,
+        #{$app-nav-active-bg}
+      );
+    }
+
+    &:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 2px;
+    }
+  }
+
+  .app-nav-main {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 0;
+    width: 100%;
+    min-width: 1px;
+    max-width: 100%;
+  }
+}
+
+@include media-breakpoint-up(lg) {
+  .app-nav-container {
+    flex-direction: row;
+
+    .app-nav {
+      top: var(--#{$bse-prefix}app-nav-top-offset);
+      bottom: auto;
+      height: calc(100dvh - var(--#{$bse-prefix}app-nav-top-offset));
+      flex-direction: column;
+      justify-content: flex-start;
+      padding: ($spacer * 1.5) ($spacer * 0.75);
+      overflow-y: auto;
+    }
+
+    .app-nav-brand {
+      display: block;
+      margin: 0 auto ($spacer * 0.5);
+
+      > img,
+      > svg {
+        width: 2.5rem;
+        height: 2.5rem;
+        object-fit: contain;
+      }
+    }
+
+    .app-nav-link {
+      flex: 0 0 auto;
+      min-width: 3.5rem;
+
+      .app-nav-avatar {
+        width: 2rem;
+        height: 2rem;
+        margin-bottom: $spacer * 0.25;
+      }
+    }
+  }
+}
+
+@include media-breakpoint-up(xl) {
+  .app-nav-container.expanded {
+    .app-nav {
+      width: var(--#{$bse-prefix}app-nav-expanded-width, #{$app-nav-expanded-width});
+    }
+
+    .app-nav-brand {
+      margin: 0 0 ($spacer * 0.5);
+      display: flex;
+      align-items: center;
+      gap: $spacer * 0.75;
+
+      .app-nav-brand-text {
+        display: block;
+        flex: 1 1 0;
+        font-size: 1.25rem;
+        font-weight: 600;
+        color: inherit;
+      }
+    }
+
+    .app-nav-link {
+      flex-direction: row;
+      justify-content: flex-start;
+      font-size: 1rem;
+      gap: $spacer * 0.75;
+      padding: ($spacer * 0.5) ($spacer * 0.75);
+
+      svg,
+      img,
+      .app-nav-avatar {
+        width: 1.5rem;
+        height: 1.5rem;
+        margin-bottom: 0;
+      }
+    }
+  }
+}
+
+@if $enable-reduced-motion {
+  @media (prefers-reduced-motion: reduce) {
+    .app-nav-container .app-nav {
+      transition: none;
+    }
+  }
+}
